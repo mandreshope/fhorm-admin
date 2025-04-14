@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+import 'flutter_flow/flutter_flow_util.dart';
+
+abstract class FFAppConstants {
+  static const double borderRadius = 60.0;
+  static Map<String, DebugDataField> toDebugSerializableMap() => {
+        'borderRadius': debugSerializeParam(
+          borderRadius,
+          ParamType.double,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=Eh4KFgoMYm9yZGVyUmFkaXVzEgYxYzk0cTlyAggCegBaDGJvcmRlclJhZGl1cw==',
+          name: 'double',
+          nullable: false,
+        )
+      };
+}

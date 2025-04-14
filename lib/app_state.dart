@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'flutter_flow/flutter_flow_util.dart';
+
+class FFAppState extends ChangeNotifier {
+  static FFAppState _instance = FFAppState._internal();
+
+  factory FFAppState() {
+    return _instance;
+  }
+
+  FFAppState._internal();
+
+  static void reset() {
+    _instance = FFAppState._internal();
+  }
+
+  Future initializePersistedState() async {
+    prefs = await SharedPreferences.getInstance();
+    _safeInit(() {
+      _token = prefs.getString('ff_token') ?? _token;
+    });
+  }
+
+  void update(VoidCallback callback) {
+    callback();
+    notifyListeners();
+  }
+
+  late SharedPreferences prefs;
+
+  String _token = '';
+  String get token => _token;
+  set token(String value) {
+    _token = value;
+    prefs.setString('ff_token', value);
+    debugLogAppState(this);
+  }
+
+  Map<String, DebugDataField> toDebugSerializableMap() => {
+        'token': debugSerializeParam(
+          token,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=ChkKEQoFdG9rZW4SCDd6ZHhyaWNtcgIIA3oAWgV0b2tlbg==',
+          name: 'String',
+          nullable: false,
+        )
+      };
+}
+
+void _safeInit(Function() initializeField) {
+  try {
+    initializeField();
+  } catch (_) {}
+}
+
+Future _safeInitAsync(Function() initializeField) async {
+  try {
+    await initializeField();
+  } catch (_) {}
+}
