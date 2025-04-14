@@ -22,12 +22,14 @@ const kTransitionInfoKey = '__transition_info__';
 GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
 const debugRouteLinkMap = {
-  '/homePage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=HomePage',
   '/loginPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=LoginPage',
   '/splashPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=SplashPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=SplashPage',
+  '/dashboardPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=DashboardPage',
+  '/establishmentsPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -77,11 +79,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : SplashPageWidget(),
         ),
         FFRoute(
-          name: HomePageWidget.routeName,
-          path: HomePageWidget.routePath,
-          builder: (context, params) => HomePageWidget(),
-        ),
-        FFRoute(
           name: LoginPageWidget.routeName,
           path: LoginPageWidget.routePath,
           builder: (context, params) => LoginPageWidget(),
@@ -90,6 +87,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: SplashPageWidget.routeName,
           path: SplashPageWidget.routePath,
           builder: (context, params) => SplashPageWidget(),
+        ),
+        FFRoute(
+          name: DashboardPageWidget.routeName,
+          path: DashboardPageWidget.routePath,
+          builder: (context, params) => DashboardPageWidget(),
+        ),
+        FFRoute(
+          name: EstablishmentsPageWidget.routeName,
+          path: EstablishmentsPageWidget.routePath,
+          builder: (context, params) => EstablishmentsPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],

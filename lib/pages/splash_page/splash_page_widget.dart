@@ -34,7 +34,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> with RouteAware {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (FFAppState().token != null && FFAppState().token != '') {
         context.goNamed(
-          HomePageWidget.routeName,
+          DashboardPageWidget.routeName,
           extra: <String, dynamic>{
             kTransitionInfoKey: TransitionInfo(
               hasTransition: true,
