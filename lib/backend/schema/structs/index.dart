@@ -1,0 +1,12 @@
+export '/backend/schema/util/schema_util.dart';
+
+export 'etablissement_struct.dart';
+export 'prix_plat_struct.dart';
+export 'categorie_etablissement_struct.dart';
+export 'prix_chambres_struct.dart';
+export 'prix_menus_struct.dart';
+export 'promotions_struct.dart';
+export 'region_struct.dart';
+export 'type_chambre_struct.dart';
+export 'type_promotion_struct.dart';
+export 'types_cuisine_struct.dart';

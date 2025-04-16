@@ -167,66 +167,30 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         body: SafeArea(
           top: true,
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
+          child: Stack(
             children: [
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8.0),
-                      child: Image.asset(
-                        'assets/images/FHORM_LOGO1_1.png',
-                        width: 150.0,
-                        height: 118.0,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    Container(
-                      width: 194.5,
-                      height: 118.0,
-                      decoration: BoxDecoration(),
-                      child: Align(
-                        alignment: AlignmentDirectional(-1.0, 0.0),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8.0),
-                          child: SvgPicture.asset(
-                            'assets/images/fhorm_logo.svg',
-                            width: 200.0,
-                            height: 118.0,
-                            fit: BoxFit.cover,
-                            alignment: Alignment(1.0, 0.0),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional(0.0, 0.0),
-                  child: Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 12.0),
-                    child: Container(
-                      width: double.infinity,
-                      height: MediaQuery.sizeOf(context).height * 0.8,
-                      constraints: BoxConstraints(
-                        maxWidth: 530.0,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional(0.0, -1.0),
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              24.0, 16.0, 24.0, 0.0),
-                          child: SingleChildScrollView(
-                            child: Column(
+              Align(
+                alignment: AlignmentDirectional(0.0, 0.0),
+                child: Container(
+                  height: MediaQuery.sizeOf(context).height * 1.0,
+                  constraints: BoxConstraints(
+                    maxWidth: 530.0,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional(0.0, 0.0),
+                    child: Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 0.0),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Column(
                               mainAxisSize: MainAxisSize.max,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -475,12 +439,62 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                 ),
                               ],
                             ),
-                          ).animateOnPageLoad(
-                              animationsMap['columnOnPageLoadAnimation']!),
+                          ],
                         ),
+                      ).animateOnPageLoad(
+                          animationsMap['columnOnPageLoadAnimation']!),
+                    ),
+                  ),
+                ).animateOnPageLoad(
+                    animationsMap['containerOnPageLoadAnimation']!),
+              ),
+              Container(
+                width: double.infinity,
+                height: 118.0,
+                decoration: BoxDecoration(),
+                alignment: AlignmentDirectional(-1.0, 0.0),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(50.0, 0.0, 50.0, 0.0),
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(),
+                    alignment: AlignmentDirectional(-1.0, 0.0),
+                    child: Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8.0),
+                            child: Image.asset(
+                              'assets/images/FHORM_LOGO1_1.png',
+                              width: 93.16,
+                              height: 118.0,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          Container(
+                            width: 194.5,
+                            height: 118.0,
+                            decoration: BoxDecoration(),
+                            child: Align(
+                              alignment: AlignmentDirectional(-1.0, 0.0),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(8.0),
+                                child: SvgPicture.asset(
+                                  'assets/images/fhorm_logo.svg',
+                                  width: 131.0,
+                                  height: 118.0,
+                                  fit: BoxFit.cover,
+                                  alignment: Alignment(1.0, 0.0),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ).animateOnPageLoad(
-                        animationsMap['containerOnPageLoadAnimation']!),
+                    ),
                   ),
                 ),
               ),

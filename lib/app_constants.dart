@@ -3,6 +3,7 @@ import 'flutter_flow/flutter_flow_util.dart';
 
 abstract class FFAppConstants {
   static const double borderRadius = 60.0;
+  static const double pagePadding = 16.0;
   static Map<String, DebugDataField> toDebugSerializableMap() => {
         'borderRadius': debugSerializeParam(
           borderRadius,
@@ -11,6 +12,16 @@ abstract class FFAppConstants {
               'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
           searchReference:
               'reference=Eh4KFgoMYm9yZGVyUmFkaXVzEgYxYzk0cTlyAggCegBaDGJvcmRlclJhZGl1cw==',
+          name: 'double',
+          nullable: false,
+        ),
+        'pagePadding': debugSerializeParam(
+          pagePadding,
+          ParamType.double,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=Eh0KFQoLcGFnZVBhZGRpbmcSBjRid3FianICCAJ6AFoLcGFnZVBhZGRpbmc=',
           name: 'double',
           nullable: false,
         )

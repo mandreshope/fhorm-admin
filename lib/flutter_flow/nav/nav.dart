@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 
+import '/backend/schema/structs/index.dart';
+
 import '/main.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/lat_lng.dart';
@@ -29,7 +31,11 @@ const debugRouteLinkMap = {
   '/dashboardPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=DashboardPage',
   '/establishmentsPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
+  '/establishmentDetailsPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentDetailsPage',
+  '/establishmentAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -97,6 +103,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: EstablishmentsPageWidget.routeName,
           path: EstablishmentsPageWidget.routePath,
           builder: (context, params) => EstablishmentsPageWidget(),
+        ),
+        FFRoute(
+          name: EstablishmentDetailsPageWidget.routeName,
+          path: EstablishmentDetailsPageWidget.routePath,
+          builder: (context, params) => EstablishmentDetailsPageWidget(),
+        ),
+        FFRoute(
+          name: EstablishmentAddPageWidget.routeName,
+          path: EstablishmentAddPageWidget.routePath,
+          builder: (context, params) => EstablishmentAddPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],
@@ -169,6 +185,7 @@ class FFParameters {
     String paramName,
     ParamType type, {
     bool isList = false,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -186,6 +203,7 @@ class FFParameters {
       param,
       type,
       isList,
+      structBuilder: structBuilder,
     );
   }
 }
