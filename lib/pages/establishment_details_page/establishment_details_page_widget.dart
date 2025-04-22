@@ -183,9 +183,6 @@ class _EstablishmentDetailsPageWidgetState
                 alignment: AlignmentDirectional(0.0, -1.0),
                 child: Container(
                   width: double.infinity,
-                  constraints: BoxConstraints(
-                    maxWidth: 1370.0,
-                  ),
                   decoration: BoxDecoration(),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

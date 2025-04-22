@@ -20,6 +20,16 @@ class FFAppState extends ChangeNotifier {
   Future initializePersistedState() async {
     prefs = await SharedPreferences.getInstance();
     _safeInit(() {
+      if (prefs.containsKey('ff_user')) {
+        try {
+          final serializedData = prefs.getString('ff_user') ?? '{}';
+          _user = AuthStruct.fromSerializableMap(jsonDecode(serializedData));
+        } catch (e) {
+          print("Can't decode persisted data type. Error: $e.");
+        }
+      }
+    });
+    _safeInit(() {
       _token = prefs.getString('ff_token') ?? _token;
     });
   }
@@ -31,6 +41,20 @@ class FFAppState extends ChangeNotifier {
 
   late SharedPreferences prefs;
 
+  AuthStruct _user = AuthStruct();
+  AuthStruct get user => _user?..logger = () => debugLogAppState(this);
+  set user(AuthStruct value) {
+    _user = value;
+    prefs.setString('ff_user', value.serialize());
+    debugLogAppState(this);
+  }
+
+  void updateUserStruct(Function(AuthStruct) updateFn) {
+    updateFn(_user);
+    prefs.setString('ff_user', _user.serialize());
+    debugLogAppState(this);
+  }
+
   String _token = '';
   String get token => _token;
   set token(String value) {
@@ -40,13 +64,23 @@ class FFAppState extends ChangeNotifier {
   }
 
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'user': debugSerializeParam(
+          user,
+          ParamType.DataStruct,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CikKEAoEdXNlchIIZ3pjNmJxZmVyEwgUKg8SDQoEQXV0aBIFeG5vMmV6AFoEdXNlcg==',
+          name: 'Auth',
+          nullable: false,
+        ),
         'token': debugSerializeParam(
           token,
           ParamType.String,
           link:
               'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
           searchReference:
-              'reference=ChkKEQoFdG9rZW4SCDd6ZHhyaWNtcgIIA3oAWgV0b2tlbg==',
+              'reference=ChkKEQoFdG9rZW4SCGc1dXBsem5scgIIA3oAWgV0b2tlbg==',
           name: 'String',
           nullable: false,
         )

@@ -742,34 +742,34 @@ class EtablissementStruct extends BaseStruct {
         'categorieEtablissement': debugSerializeParam(
           _categorieEtablissement,
           ParamType.DataStruct,
-          name: 'categorieEtablissement',
+          name: 'CategorieEtablissement',
           nullable: false,
         ),
         'region': debugSerializeParam(
           _region,
           ParamType.DataStruct,
-          name: 'region',
+          name: 'Region',
           nullable: false,
         ),
         'typesCuisine': debugSerializeParam(
           _typesCuisine,
           ParamType.DataStruct,
           isList: true,
-          name: 'typesCuisine',
+          name: 'TypesCuisine',
           nullable: false,
         ),
         'typeChambre': debugSerializeParam(
           _typeChambre,
           ParamType.DataStruct,
           isList: true,
-          name: 'typeChambre',
+          name: 'TypeChambre',
           nullable: false,
         ),
         'prixMenus': debugSerializeParam(
           _prixMenus,
           ParamType.DataStruct,
           isList: true,
-          name: 'prixMenus',
+          name: 'PrixMenus',
           nullable: false,
         ),
         'prixPlats': debugSerializeParam(
@@ -783,7 +783,7 @@ class EtablissementStruct extends BaseStruct {
           _promotions,
           ParamType.DataStruct,
           isList: true,
-          name: 'promotions',
+          name: 'Promotions',
           nullable: false,
         ),
       };

@@ -1,11 +1,17 @@
 import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
+import '/components/back_button/back_button_widget.dart';
+import '/components/boolean_field_component/boolean_field_component_widget.dart';
+import '/components/dropdown_field_component/dropdown_field_component_widget.dart';
+import '/components/dropdown_multi_select_field_component/dropdown_multi_select_field_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
@@ -160,7 +166,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
         body: Row(
           mainAxisSize: MainAxisSize.max,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,290 +188,81 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                 alignment: AlignmentDirectional(0.0, -1.0),
                 child: Container(
                   width: double.infinity,
-                  constraints: BoxConstraints(
-                    maxWidth: 1370.0,
-                  ),
                   decoration: BoxDecoration(),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisSize: MainAxisSize.max,
                     children: [
-                      Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            16.0, 16.0, 16.0, 0.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 5.0, 0.0, 0.0),
-                                    child: FlutterFlowIconButton(
-                                      borderRadius: 60.0,
-                                      buttonSize: 40.0,
-                                      fillColor: FlutterFlowTheme.of(context)
-                                          .secondary,
-                                      icon: Icon(
-                                        Icons.arrow_back_ios_sharp,
-                                        color:
-                                            FlutterFlowTheme.of(context).info,
-                                        size: 24.0,
-                                      ),
-                                      onPressed: () {
-                                        print('IconButton pressed ...');
-                                      },
+                      Container(
+                        decoration: BoxDecoration(
+                          color: FlutterFlowTheme.of(context).primaryBackground,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              16.0, 16.0, 16.0, 0.0),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    wrapWithModel(
+                                      model: _model.backButtonModel,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: Builder(builder: (_) {
+                                        return DebugFlutterFlowModelContext(
+                                          rootModel: _model.rootModel,
+                                          child: BackButtonWidget(),
+                                        );
+                                      }),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.max,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Etablissement',
-                                          style: FlutterFlowTheme.of(context)
-                                              .headlineMedium
-                                              .override(
-                                                fontFamily: 'Poppins',
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
-                                        Row(
-                                          mainAxisSize: MainAxisSize.max,
-                                          children: [
-                                            Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(0.0, 4.0, 0.0, 0.0),
-                                              child: Text(
-                                                'Etablissements / ',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .labelMedium
-                                                        .override(
-                                                          fontFamily: 'Poppins',
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primary,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(0.0, 4.0, 0.0, 0.0),
-                                              child: Text(
-                                                'Ajout',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .labelMedium
-                                                        .override(
-                                                          fontFamily: 'Poppins',
-                                                          letterSpacing: 0.0,
-                                                        ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ].divide(SizedBox(width: 10.0)),
-                              ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 12.0, 0.0),
-                                  child: InkWell(
-                                    splashColor: Colors.transparent,
-                                    focusColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
-                                    highlightColor: Colors.transparent,
-                                    onTap: () async {
-                                      if ((Theme.of(context).brightness ==
-                                              Brightness.light) ==
-                                          true) {
-                                        setDarkModeSetting(
-                                            context, ThemeMode.dark);
-                                        if (animationsMap[
-                                                'containerOnActionTriggerAnimation'] !=
-                                            null) {
-                                          animationsMap[
-                                                  'containerOnActionTriggerAnimation']!
-                                              .controller
-                                              .forward(from: 0.0);
-                                        }
-                                      } else {
-                                        setDarkModeSetting(
-                                            context, ThemeMode.light);
-                                        if (animationsMap[
-                                                'containerOnActionTriggerAnimation'] !=
-                                            null) {
-                                          animationsMap[
-                                                  'containerOnActionTriggerAnimation']!
-                                              .controller
-                                              .reverse();
-                                        }
-                                      }
-                                    },
-                                    child: Container(
-                                      width: 80.0,
-                                      height: 40.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .accent1,
-                                        borderRadius:
-                                            BorderRadius.circular(20.0),
-                                        border: Border.all(
-                                          color: FlutterFlowTheme.of(context)
-                                              .accent1,
-                                          width: 1.0,
-                                        ),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.all(2.0),
-                                        child: Stack(
-                                          alignment:
-                                              AlignmentDirectional(0.0, 0.0),
-                                          children: [
-                                            Align(
-                                              alignment: AlignmentDirectional(
-                                                  -0.9, 0.0),
-                                              child: Padding(
+                                    Expanded(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Etablissement',
+                                            style: FlutterFlowTheme.of(context)
+                                                .headlineMedium
+                                                .override(
+                                                  fontFamily: 'Poppins',
+                                                  letterSpacing: 0.0,
+                                                ),
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            children: [
+                                              Padding(
                                                 padding: EdgeInsetsDirectional
                                                     .fromSTEB(
-                                                        6.0, 0.0, 0.0, 0.0),
-                                                child: Icon(
-                                                  Icons.wb_sunny_rounded,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .info,
-                                                  size: 24.0,
-                                                ),
-                                              ),
-                                            ),
-                                            Align(
-                                              alignment: AlignmentDirectional(
-                                                  1.0, 0.0),
-                                              child: Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        0.0, 0.0, 6.0, 0.0),
-                                                child: Icon(
-                                                  Icons.mode_night_rounded,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .info,
-                                                  size: 24.0,
-                                                ),
-                                              ),
-                                            ),
-                                            Align(
-                                              alignment: AlignmentDirectional(
-                                                  1.0, 0.0),
-                                              child: Container(
-                                                width: 36.0,
-                                                height: 36.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .info,
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      blurRadius: 4.0,
-                                                      color: Color(0x430B0D0F),
-                                                      offset: Offset(
-                                                        0.0,
-                                                        2.0,
-                                                      ),
-                                                    )
-                                                  ],
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          30.0),
-                                                  shape: BoxShape.rectangle,
-                                                ),
-                                              ).animateOnActionTrigger(
-                                                animationsMap[
-                                                    'containerOnActionTriggerAnimation']!,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                if (true == false)
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        16.0, 12.0, 16.0, 12.0),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      children: [
-                                        Container(
-                                          width: 50.0,
-                                          height: 50.0,
-                                          decoration: BoxDecoration(
-                                            color: FlutterFlowTheme.of(context)
-                                                .accent1,
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
-                                            border: Border.all(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primary,
-                                              width: 2.0,
-                                            ),
-                                          ),
-                                          child: Padding(
-                                            padding: EdgeInsets.all(2.0),
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(8.0),
-                                              child: Image.asset(
-                                                'assets/images/FHORM_LOGO1_1.png',
-                                                width: 44.0,
-                                                height: 44.0,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        if (responsiveVisibility(
-                                          context: context,
-                                          phone: false,
-                                        ))
-                                          Padding(
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    12.0, 0.0, 0.0, 0.0),
-                                            child: Column(
-                                              mainAxisSize: MainAxisSize.max,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  'Fhorm Admin',
+                                                        0.0, 4.0, 0.0, 0.0),
+                                                child: Text(
+                                                  'Etablissements / ',
                                                   style: FlutterFlowTheme.of(
                                                           context)
-                                                      .bodyLarge
+                                                      .labelMedium
                                                       .override(
                                                         fontFamily: 'Poppins',
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
                                                         letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FontWeight.bold,
                                                       ),
                                                 ),
-                                                Text(
-                                                  'fhorm@gmail.com',
+                                              ),
+                                              Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        0.0, 4.0, 0.0, 0.0),
+                                                child: Text(
+                                                  'Ajout',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .labelMedium
@@ -474,15 +271,268 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                         letterSpacing: 0.0,
                                                       ),
                                                 ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           ),
-                                      ],
+                                        ],
+                                      ),
+                                    ),
+                                  ].divide(SizedBox(width: 10.0)),
+                                ),
+                              ),
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 12.0, 0.0),
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        if ((Theme.of(context).brightness ==
+                                                Brightness.light) ==
+                                            true) {
+                                          setDarkModeSetting(
+                                              context, ThemeMode.dark);
+                                          if (animationsMap[
+                                                  'containerOnActionTriggerAnimation'] !=
+                                              null) {
+                                            animationsMap[
+                                                    'containerOnActionTriggerAnimation']!
+                                                .controller
+                                                .forward(from: 0.0);
+                                          }
+                                        } else {
+                                          setDarkModeSetting(
+                                              context, ThemeMode.light);
+                                          if (animationsMap[
+                                                  'containerOnActionTriggerAnimation'] !=
+                                              null) {
+                                            animationsMap[
+                                                    'containerOnActionTriggerAnimation']!
+                                                .controller
+                                                .reverse();
+                                          }
+                                        }
+                                      },
+                                      child: Container(
+                                        width: 80.0,
+                                        height: 40.0,
+                                        decoration: BoxDecoration(
+                                          color: FlutterFlowTheme.of(context)
+                                              .accent1,
+                                          borderRadius:
+                                              BorderRadius.circular(20.0),
+                                          border: Border.all(
+                                            color: FlutterFlowTheme.of(context)
+                                                .accent1,
+                                            width: 1.0,
+                                          ),
+                                        ),
+                                        child: Padding(
+                                          padding: EdgeInsets.all(2.0),
+                                          child: Stack(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            children: [
+                                              Align(
+                                                alignment: AlignmentDirectional(
+                                                    -0.9, 0.0),
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          6.0, 0.0, 0.0, 0.0),
+                                                  child: Icon(
+                                                    Icons.wb_sunny_rounded,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .info,
+                                                    size: 24.0,
+                                                  ),
+                                                ),
+                                              ),
+                                              Align(
+                                                alignment: AlignmentDirectional(
+                                                    1.0, 0.0),
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 0.0, 6.0, 0.0),
+                                                  child: Icon(
+                                                    Icons.mode_night_rounded,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .info,
+                                                    size: 24.0,
+                                                  ),
+                                                ),
+                                              ),
+                                              Align(
+                                                alignment: AlignmentDirectional(
+                                                    1.0, 0.0),
+                                                child: Container(
+                                                  width: 36.0,
+                                                  height: 36.0,
+                                                  decoration: BoxDecoration(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .info,
+                                                    boxShadow: [
+                                                      BoxShadow(
+                                                        blurRadius: 4.0,
+                                                        color:
+                                                            Color(0x430B0D0F),
+                                                        offset: Offset(
+                                                          0.0,
+                                                          2.0,
+                                                        ),
+                                                      )
+                                                    ],
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            30.0),
+                                                    shape: BoxShape.rectangle,
+                                                  ),
+                                                ).animateOnActionTrigger(
+                                                  animationsMap[
+                                                      'containerOnActionTriggerAnimation']!,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   ),
-                              ],
+                                  if (true == false)
+                                    Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 12.0, 16.0, 12.0),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.max,
+                                        children: [
+                                          Container(
+                                            width: 50.0,
+                                            height: 50.0,
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .accent1,
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                              border: Border.all(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primary,
+                                                width: 2.0,
+                                              ),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsets.all(2.0),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                                child: Image.asset(
+                                                  'assets/images/FHORM_LOGO1_1.png',
+                                                  width: 44.0,
+                                                  height: 44.0,
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          if (responsiveVisibility(
+                                            context: context,
+                                            phone: false,
+                                          ))
+                                            Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      12.0, 0.0, 0.0, 0.0),
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.max,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    'Fhorm Admin',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyLarge
+                                                        .override(
+                                                          fontFamily: 'Poppins',
+                                                          letterSpacing: 0.0,
+                                                        ),
+                                                  ),
+                                                  Text(
+                                                    'fhorm@gmail.com',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          fontFamily: 'Poppins',
+                                                          letterSpacing: 0.0,
+                                                        ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: FlutterFlowTheme.of(context).primaryBackground,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              valueOrDefault<double>(
+                                FFAppConstants.pagePadding,
+                                0.0,
+                              ),
+                              10.0,
+                              valueOrDefault<double>(
+                                FFAppConstants.pagePadding,
+                                0.0,
+                              ),
+                              10.0),
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(),
+                            alignment: AlignmentDirectional(1.0, 0.0),
+                            child: FFButtonWidget(
+                              onPressed: () {
+                                print('Button pressed ...');
+                              },
+                              text: 'Enregistrer',
+                              options: FFButtonOptions(
+                                height: 40.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    16.0, 0.0, 16.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).primary,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .override(
+                                      fontFamily: 'Poppins',
+                                      color: Colors.white,
+                                      letterSpacing: 0.0,
+                                    ),
+                                elevation: 0.0,
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
                             ),
-                          ],
+                          ),
                         ),
                       ),
                       Expanded(
@@ -501,17 +551,1237 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                           child: SingleChildScrollView(
                             primary: false,
                             child: Column(
-                              mainAxisSize: MainAxisSize.min,
+                              mainAxisSize: MainAxisSize.max,
                               children: [
                                 Container(
                                   width: double.infinity,
-                                  height: 100.0,
-                                  decoration: BoxDecoration(),
-                                ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [],
+                                  child: Form(
+                                    key: _model.formKey,
+                                    autovalidateMode: AutovalidateMode.disabled,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          flex: 2,
+                                          child: Card(
+                                            clipBehavior:
+                                                Clip.antiAliasWithSaveLayer,
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryBackground,
+                                            elevation: 2.0,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsets.all(20.0),
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          'Informations générales',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .titleSmall
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Poppins',
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .nomTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label: 'Nom',
+                                                                  hintText:
+                                                                      'Nom',
+                                                                  isRequired:
+                                                                      true,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .phoneTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Phone',
+                                                                  hintText:
+                                                                      'Phone',
+                                                                  isRequired:
+                                                                      true,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 20.0)),
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .adresseTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Adresse',
+                                                                  hintText:
+                                                                      'Adresse',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .emailTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Email',
+                                                                  hintText:
+                                                                      'Email',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 20.0)),
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .siteTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Site web',
+                                                                  hintText:
+                                                                      'Site web',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .nbrChambreTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Nombre chambre',
+                                                                  hintText:
+                                                                      'Nombre chambre',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 20.0)),
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .latitudeTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Latitude',
+                                                                  hintText:
+                                                                      'Latitude',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .longitudeTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Longitude',
+                                                                  hintText:
+                                                                      'Longitude',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 20.0)),
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .ouvertureTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Ouverture',
+                                                                  hintText:
+                                                                      'Ouverture',
+                                                                  isRequired:
+                                                                      false,
+                                                                  maxLines: 5,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .descriptionTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Description',
+                                                                  hintText:
+                                                                      'Description',
+                                                                  isRequired:
+                                                                      false,
+                                                                  maxLines: 5,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 20.0)),
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: wrapWithModel(
+                                                            model: _model
+                                                                .nbrEtoileTextFieldComponentModel,
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    TextFieldComponentWidget(
+                                                                  label:
+                                                                      'Nombre étoile',
+                                                                  hintText:
+                                                                      'Nombre étoile',
+                                                                  isRequired:
+                                                                      false,
+                                                                ),
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(),
+                                                          child: Container(
+                                                            decoration:
+                                                                BoxDecoration(),
+                                                            child:
+                                                                wrapWithModel(
+                                                              model: _model
+                                                                  .booleanFieldComponentModel,
+                                                              updateCallback: () =>
+                                                                  safeSetState(
+                                                                      () {}),
+                                                              child: Builder(
+                                                                  builder: (_) {
+                                                                return DebugFlutterFlowModelContext(
+                                                                  rootModel: _model
+                                                                      .rootModel,
+                                                                  child:
+                                                                      BooleanFieldComponentWidget(
+                                                                    label:
+                                                                        'Parking privé',
+                                                                    hintText:
+                                                                        'Parking privé',
+                                                                    isRequired:
+                                                                        false,
+                                                                  ),
+                                                                );
+                                                              }),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 20.0)),
+                                                  ),
+                                                  Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Align(
+                                                        alignment:
+                                                            AlignmentDirectional(
+                                                                -1.0, 0.0),
+                                                        child: Text(
+                                                          'Photos',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .titleSmall
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Poppins',
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                      Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Row(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Align(
+                                                                alignment:
+                                                                    AlignmentDirectional(
+                                                                        -1.0,
+                                                                        0.0),
+                                                                child: Text(
+                                                                  'Photo de profil',
+                                                                  style: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .override(
+                                                                        fontFamily:
+                                                                            'Poppins',
+                                                                        letterSpacing:
+                                                                            0.0,
+                                                                        fontWeight:
+                                                                            FontWeight.w500,
+                                                                      ),
+                                                                ),
+                                                              ),
+                                                              Align(
+                                                                alignment:
+                                                                    AlignmentDirectional(
+                                                                        -1.0,
+                                                                        0.0),
+                                                                child: Text(
+                                                                  '*',
+                                                                  style: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .override(
+                                                                        fontFamily:
+                                                                            'Poppins',
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .error,
+                                                                        letterSpacing:
+                                                                            0.0,
+                                                                        fontWeight:
+                                                                            FontWeight.bold,
+                                                                      ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                          InkWell(
+                                                            splashColor: Colors
+                                                                .transparent,
+                                                            focusColor: Colors
+                                                                .transparent,
+                                                            hoverColor: Colors
+                                                                .transparent,
+                                                            highlightColor:
+                                                                Colors
+                                                                    .transparent,
+                                                            onTap: () async {
+                                                              final selectedMedia =
+                                                                  await selectMedia(
+                                                                mediaSource:
+                                                                    MediaSource
+                                                                        .photoGallery,
+                                                                multiImage:
+                                                                    false,
+                                                              );
+                                                              if (selectedMedia !=
+                                                                      null &&
+                                                                  selectedMedia.every((m) =>
+                                                                      validateFileFormat(
+                                                                          m.storagePath,
+                                                                          context))) {
+                                                                safeSetState(() =>
+                                                                    _model.isDataUploading1 =
+                                                                        true);
+                                                                var selectedUploadedFiles =
+                                                                    <FFUploadedFile>[];
+
+                                                                try {
+                                                                  selectedUploadedFiles =
+                                                                      selectedMedia
+                                                                          .map((m) =>
+                                                                              FFUploadedFile(
+                                                                                name: m.storagePath.split('/').last,
+                                                                                bytes: m.bytes,
+                                                                                height: m.dimensions?.height,
+                                                                                width: m.dimensions?.width,
+                                                                                blurHash: m.blurHash,
+                                                                              ))
+                                                                          .toList();
+                                                                } finally {
+                                                                  _model.isDataUploading1 =
+                                                                      false;
+                                                                }
+                                                                if (selectedUploadedFiles
+                                                                        .length ==
+                                                                    selectedMedia
+                                                                        .length) {
+                                                                  safeSetState(
+                                                                      () {
+                                                                    _model.uploadedLocalFile1 =
+                                                                        selectedUploadedFiles
+                                                                            .first;
+                                                                  });
+                                                                } else {
+                                                                  safeSetState(
+                                                                      () {});
+                                                                  return;
+                                                                }
+                                                              }
+
+                                                              _model.photoProfileFile =
+                                                                  _model
+                                                                      .uploadedLocalFile1;
+                                                              safeSetState(
+                                                                  () {});
+                                                            },
+                                                            child: Container(
+                                                              width: double
+                                                                  .infinity,
+                                                              height: 200.0,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .secondaryBackground,
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            8.0),
+                                                              ),
+                                                              alignment:
+                                                                  AlignmentDirectional(
+                                                                      0.0, 0.0),
+                                                              child: Column(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .min,
+                                                                children: [
+                                                                  Container(
+                                                                    width:
+                                                                        100.0,
+                                                                    height:
+                                                                        100.0,
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .primaryBackground,
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              8.0),
+                                                                    ),
+                                                                    child:
+                                                                        Visibility(
+                                                                      visible: _model.photoProfileFile ==
+                                                                              null ||
+                                                                          (_model.photoProfileFile?.bytes?.isEmpty ??
+                                                                              true),
+                                                                      child:
+                                                                          Column(
+                                                                        mainAxisSize:
+                                                                            MainAxisSize.max,
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.add_photo_alternate_outlined,
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).primaryText,
+                                                                            size:
+                                                                                24.0,
+                                                                          ),
+                                                                          Text(
+                                                                            'Cliquez pour ajouter une image',
+                                                                            textAlign:
+                                                                                TextAlign.center,
+                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                  fontFamily: 'Poppins',
+                                                                                  letterSpacing: 0.0,
+                                                                                ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                  Container(
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .primaryBackground,
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              8.0),
+                                                                    ),
+                                                                    child:
+                                                                        Visibility(
+                                                                      visible: _model.photoProfileFile !=
+                                                                              null &&
+                                                                          (_model.photoProfileFile?.bytes?.isNotEmpty ??
+                                                                              false),
+                                                                      child:
+                                                                          ClipRRect(
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(8.0),
+                                                                        child: Image
+                                                                            .memory(
+                                                                          _model.photoProfileFile?.bytes ??
+                                                                              Uint8List.fromList([]),
+                                                                          width:
+                                                                              100.0,
+                                                                          height:
+                                                                              100.0,
+                                                                          fit: BoxFit
+                                                                              .cover,
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ].divide(SizedBox(
+                                                            height: 5.0)),
+                                                      ),
+                                                      Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Align(
+                                                            alignment:
+                                                                AlignmentDirectional(
+                                                                    -1.0, 0.0),
+                                                            child: Text(
+                                                              'Gallerie photo',
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    fontFamily:
+                                                                        'Poppins',
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                  ),
+                                                            ),
+                                                          ),
+                                                          Container(
+                                                            width:
+                                                                double.infinity,
+                                                            height: 200.0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .secondaryBackground,
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          8.0),
+                                                            ),
+                                                            alignment:
+                                                                AlignmentDirectional(
+                                                                    0.0, 0.0),
+                                                            child: Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Builder(
+                                                                  builder:
+                                                                      (context) {
+                                                                    final galleryPhoto = _model
+                                                                        .galleryPhotos
+                                                                        .toList();
+                                                                    _model.debugGeneratorVariables[
+                                                                            'galleryPhoto${galleryPhoto.length > 100 ? ' (first 100)' : ''}'] =
+                                                                        debugSerializeParam(
+                                                                      galleryPhoto
+                                                                          .take(
+                                                                              100),
+                                                                      ParamType
+                                                                          .FFUploadedFile,
+                                                                      isList:
+                                                                          true,
+                                                                      link:
+                                                                          'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+                                                                      name:
+                                                                          'FFUploadedFile',
+                                                                      nullable:
+                                                                          false,
+                                                                    );
+                                                                    debugLogWidgetClass(
+                                                                        _model);
+
+                                                                    return Row(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .min,
+                                                                      children: List.generate(
+                                                                          galleryPhoto
+                                                                              .length,
+                                                                          (galleryPhotoIndex) {
+                                                                        final galleryPhotoItem =
+                                                                            galleryPhoto[galleryPhotoIndex];
+                                                                        return Padding(
+                                                                          padding:
+                                                                              EdgeInsets.all(10.0),
+                                                                          child:
+                                                                              Container(
+                                                                            width:
+                                                                                100.0,
+                                                                            height:
+                                                                                100.0,
+                                                                            decoration:
+                                                                                BoxDecoration(
+                                                                              color: FlutterFlowTheme.of(context).primaryBackground,
+                                                                              borderRadius: BorderRadius.circular(8.0),
+                                                                            ),
+                                                                            child:
+                                                                                Stack(
+                                                                              children: [
+                                                                                ClipRRect(
+                                                                                  borderRadius: BorderRadius.circular(8.0),
+                                                                                  child: Image.memory(
+                                                                                    galleryPhotoItem.bytes ?? Uint8List.fromList([]),
+                                                                                    width: 200.0,
+                                                                                    height: 200.0,
+                                                                                    fit: BoxFit.cover,
+                                                                                  ),
+                                                                                ),
+                                                                                Align(
+                                                                                  alignment: AlignmentDirectional(1.0, -1.0),
+                                                                                  child: FlutterFlowIconButton(
+                                                                                    borderRadius: 8.0,
+                                                                                    buttonSize: 40.0,
+                                                                                    fillColor: FlutterFlowTheme.of(context).error,
+                                                                                    icon: Icon(
+                                                                                      Icons.delete_outline,
+                                                                                      color: FlutterFlowTheme.of(context).info,
+                                                                                      size: 24.0,
+                                                                                    ),
+                                                                                    onPressed: () async {
+                                                                                      _model.removeFromGalleryPhotos(galleryPhotoItem);
+                                                                                      safeSetState(() {});
+                                                                                    },
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ),
+                                                                        );
+                                                                      }),
+                                                                    );
+                                                                  },
+                                                                ),
+                                                                Padding(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .all(
+                                                                              10.0),
+                                                                  child:
+                                                                      InkWell(
+                                                                    splashColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    focusColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    hoverColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    highlightColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    onTap:
+                                                                        () async {
+                                                                      final selectedMedia =
+                                                                          await selectMedia(
+                                                                        mediaSource:
+                                                                            MediaSource.photoGallery,
+                                                                        multiImage:
+                                                                            false,
+                                                                      );
+                                                                      if (selectedMedia !=
+                                                                              null &&
+                                                                          selectedMedia.every((m) => validateFileFormat(
+                                                                              m.storagePath,
+                                                                              context))) {
+                                                                        safeSetState(() =>
+                                                                            _model.isDataUploading2 =
+                                                                                true);
+                                                                        var selectedUploadedFiles =
+                                                                            <FFUploadedFile>[];
+
+                                                                        try {
+                                                                          selectedUploadedFiles = selectedMedia
+                                                                              .map((m) => FFUploadedFile(
+                                                                                    name: m.storagePath.split('/').last,
+                                                                                    bytes: m.bytes,
+                                                                                    height: m.dimensions?.height,
+                                                                                    width: m.dimensions?.width,
+                                                                                    blurHash: m.blurHash,
+                                                                                  ))
+                                                                              .toList();
+                                                                        } finally {
+                                                                          _model.isDataUploading2 =
+                                                                              false;
+                                                                        }
+                                                                        if (selectedUploadedFiles.length ==
+                                                                            selectedMedia.length) {
+                                                                          safeSetState(
+                                                                              () {
+                                                                            _model.uploadedLocalFile2 =
+                                                                                selectedUploadedFiles.first;
+                                                                          });
+                                                                        } else {
+                                                                          safeSetState(
+                                                                              () {});
+                                                                          return;
+                                                                        }
+                                                                      }
+
+                                                                      _model.addToGalleryPhotos(
+                                                                          _model
+                                                                              .uploadedLocalFile2);
+                                                                      safeSetState(
+                                                                          () {});
+                                                                    },
+                                                                    child:
+                                                                        Container(
+                                                                      width:
+                                                                          100.0,
+                                                                      height:
+                                                                          100.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .primaryBackground,
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(8.0),
+                                                                      ),
+                                                                      child:
+                                                                          Column(
+                                                                        mainAxisSize:
+                                                                            MainAxisSize.max,
+                                                                        mainAxisAlignment:
+                                                                            MainAxisAlignment.center,
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.add_photo_alternate_outlined,
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).primaryText,
+                                                                            size:
+                                                                                24.0,
+                                                                          ),
+                                                                          Text(
+                                                                            'Cliquez pour ajouter une image',
+                                                                            textAlign:
+                                                                                TextAlign.center,
+                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                  fontFamily: 'Poppins',
+                                                                                  letterSpacing: 0.0,
+                                                                                ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ].divide(SizedBox(
+                                                            height: 5.0)),
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(height: 10.0)),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 20.0)),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Card(
+                                            clipBehavior:
+                                                Clip.antiAliasWithSaveLayer,
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryBackground,
+                                            elevation: 2.0,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsets.all(20.0),
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          'Autres',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .titleSmall
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Poppins',
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownFieldComponentModel1,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownFieldComponentWidget(
+                                                            label: 'Region',
+                                                            hintText: 'Region',
+                                                            isRequired: true,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownFieldComponentModel2,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownFieldComponentWidget(
+                                                            label: 'Catégorie',
+                                                            hintText:
+                                                                'Catégorie',
+                                                            isRequired: true,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownMultiSelectFieldComponentModel1,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownMultiSelectFieldComponentWidget(
+                                                            label:
+                                                                'Type de cuisine',
+                                                            hintText:
+                                                                'Type de cuisine',
+                                                            isRequired: false,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownMultiSelectFieldComponentModel2,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownMultiSelectFieldComponentWidget(
+                                                            label:
+                                                                'Type de chambre',
+                                                            hintText:
+                                                                'Type de chambre',
+                                                            isRequired: false,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownMultiSelectFieldComponentModel3,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownMultiSelectFieldComponentWidget(
+                                                            label:
+                                                                'Prix chambre',
+                                                            hintText:
+                                                                'Prix chambre',
+                                                            isRequired: false,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownMultiSelectFieldComponentModel4,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownMultiSelectFieldComponentWidget(
+                                                            label: 'Prix menu',
+                                                            hintText:
+                                                                'Prix menu',
+                                                            isRequired: false,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownMultiSelectFieldComponentModel5,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownMultiSelectFieldComponentWidget(
+                                                            label: 'Prix plat',
+                                                            hintText:
+                                                                'Prix plat',
+                                                            isRequired: false,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    decoration: BoxDecoration(),
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .dropdownMultiSelectFieldComponentModel6,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              DropdownMultiSelectFieldComponentWidget(
+                                                            label: 'Promotions',
+                                                            hintText:
+                                                                'Promotions',
+                                                            isRequired: false,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 20.0)),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ].divide(SizedBox(width: 20.0)),
+                                    ),
                                   ),
                                 ),
                               ].addToStart(SizedBox(height: 20.0)),

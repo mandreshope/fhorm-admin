@@ -1,0 +1,209 @@
+// ignore_for_file: unnecessary_getters_setters
+
+import '/backend/schema/util/schema_util.dart';
+
+import 'index.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+
+class AuthStruct extends BaseStruct {
+  AuthStruct({
+    String? token,
+    int? id,
+    String? nomUtilisateur,
+    String? email,
+    String? role,
+  })  : _token = token,
+        _id = id,
+        _nomUtilisateur = nomUtilisateur,
+        _email = email,
+        _role = role;
+
+  // "token" field.
+  String? _token;
+  String get token => _token ?? '';
+  set token(String? val) {
+    _token = val;
+    debugLog();
+  }
+
+  bool hasToken() => _token != null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
+
+  // "nomUtilisateur" field.
+  String? _nomUtilisateur;
+  String get nomUtilisateur => _nomUtilisateur ?? '';
+  set nomUtilisateur(String? val) {
+    _nomUtilisateur = val;
+    debugLog();
+  }
+
+  bool hasNomUtilisateur() => _nomUtilisateur != null;
+
+  // "email" field.
+  String? _email;
+  String get email => _email ?? '';
+  set email(String? val) {
+    _email = val;
+    debugLog();
+  }
+
+  bool hasEmail() => _email != null;
+
+  // "role" field.
+  String? _role;
+  String get role => _role ?? '';
+  set role(String? val) {
+    _role = val;
+    debugLog();
+  }
+
+  bool hasRole() => _role != null;
+
+  static AuthStruct fromMap(Map<String, dynamic> data) => AuthStruct(
+        token: data['token'] as String?,
+        id: castToType<int>(data['id']),
+        nomUtilisateur: data['nomUtilisateur'] as String?,
+        email: data['email'] as String?,
+        role: data['role'] as String?,
+      );
+
+  static AuthStruct? maybeFromMap(dynamic data) =>
+      data is Map ? AuthStruct.fromMap(data.cast<String, dynamic>()) : null;
+
+  Map<String, dynamic> toMap() => {
+        'token': _token,
+        'id': _id,
+        'nomUtilisateur': _nomUtilisateur,
+        'email': _email,
+        'role': _role,
+      }.withoutNulls;
+
+  @override
+  Map<String, dynamic> toSerializableMap() => {
+        'token': serializeParam(
+          _token,
+          ParamType.String,
+        ),
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
+        'nomUtilisateur': serializeParam(
+          _nomUtilisateur,
+          ParamType.String,
+        ),
+        'email': serializeParam(
+          _email,
+          ParamType.String,
+        ),
+        'role': serializeParam(
+          _role,
+          ParamType.String,
+        ),
+      }.withoutNulls;
+
+  static AuthStruct fromSerializableMap(Map<String, dynamic> data) =>
+      AuthStruct(
+        token: deserializeParam(
+          data['token'],
+          ParamType.String,
+          false,
+        ),
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
+        nomUtilisateur: deserializeParam(
+          data['nomUtilisateur'],
+          ParamType.String,
+          false,
+        ),
+        email: deserializeParam(
+          data['email'],
+          ParamType.String,
+          false,
+        ),
+        role: deserializeParam(
+          data['role'],
+          ParamType.String,
+          false,
+        ),
+      );
+  @override
+  Map<String, DebugDataField> toDebugSerializableMap() => {
+        'token': debugSerializeParam(
+          token,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
+        'nomUtilisateur': debugSerializeParam(
+          nomUtilisateur,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'email': debugSerializeParam(
+          email,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'role': debugSerializeParam(
+          role,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+      };
+
+  @override
+  String toString() => 'AuthStruct(${toMap()})';
+
+  @override
+  bool operator ==(Object other) {
+    return other is AuthStruct &&
+        token == other.token &&
+        id == other.id &&
+        nomUtilisateur == other.nomUtilisateur &&
+        email == other.email &&
+        role == other.role;
+  }
+
+  @override
+  int get hashCode =>
+      const ListEquality().hash([token, id, nomUtilisateur, email, role]);
+}
+
+AuthStruct createAuthStruct({
+  String? token,
+  int? id,
+  String? nomUtilisateur,
+  String? email,
+  String? role,
+}) =>
+    AuthStruct(
+      token: token,
+      id: id,
+      nomUtilisateur: nomUtilisateur,
+      email: email,
+      role: role,
+    );

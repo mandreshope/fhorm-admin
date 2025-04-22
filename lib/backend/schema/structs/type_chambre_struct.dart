@@ -210,7 +210,7 @@ class TypeChambreStruct extends BaseStruct {
           _prixChambres,
           ParamType.DataStruct,
           isList: true,
-          name: 'prixChambres',
+          name: 'PrixChambres',
           nullable: false,
         ),
         'imageTypeChambre': debugSerializeParam(

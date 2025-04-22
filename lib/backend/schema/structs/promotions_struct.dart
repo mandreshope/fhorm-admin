@@ -355,7 +355,7 @@ class PromotionsStruct extends BaseStruct {
         'typePromotion': debugSerializeParam(
           _typePromotion,
           ParamType.DataStruct,
-          name: 'typePromotion',
+          name: 'TypePromotion',
           nullable: false,
         ),
         'idEtablissement': debugSerializeParam(
