@@ -1,3 +1,6 @@
 {
-  "dart.flutterSdkPaths": ["/Users/mandresy/Library/Application Support/io.flutterflow.prod.mac/flutter"],
+  "dart.flutterSdkPaths": [
+    "/Users/mandresy/Library/Application Support/io.flutterflow.prod.mac/flutter"
+  ],
+  "dart.flutterSdkPath": "/opt/homebrew/Caskroom/flutter/3.29.0/flutter"
 }
