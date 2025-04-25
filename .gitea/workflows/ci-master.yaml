@@ -44,7 +44,7 @@ jobs:
           context: .
           push: true
           tags: |
-            registry.ethumada.com/fhorm/fhorm-admin:${{ gitea.sha }}
+            registry.ethumada.com/fhorm/fhorm-admin:${{ github.sha }}
             registry.ethumada.com/fhorm/fhorm-admin:latest
 
       - name: Update Helm values in infrastructure repo
@@ -56,9 +56,9 @@ jobs:
           git config --global user.name ${{ gitea.actor }}
           git clone --depth 1 https://$USER_TOKEN@gitea.ethumada.com/fhorm/fhorm-infra.git --branch fhorm-dev --single-branch
           cd fhorm-infra
-          sed -i 's/tag: .*/tag: "${{ gitea.sha }}"/' helm/fhorm-admin/values.yaml
+          sed -i 's/tag: .*/tag: "${{ github.sha }}"/' helm/fhorm-admin/values.yaml
           git add .
-          git commit --allow-empty -m "ci: update flutter web app image tag to ${{ gitea.sha }}"
+          git commit --allow-empty -m "ci: update flutter web app image tag to ${{ github.sha }}"
           git pull --rebase
           git push
 
