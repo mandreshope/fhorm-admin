@@ -1,0 +1,66 @@
+name: Build, Test, Push Flutter - Fhorm Admin Docker Image and Update GitOps repo
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.3'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Flutter web
+        run: flutter build web --release
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to Docker Registry
+        uses: docker/login-action@v2
+        with:
+          registry: registry.ethumada.com
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          tags: |
+            registry.ethumada.com/fhorm/fhorm-admin:${{ gitea.sha }}
+            registry.ethumada.com/fhorm/fhorm-admin:latest
+
+      - name: Update Helm values in infrastructure repo
+        env:
+          USER_TOKEN: ${{ secrets.USER_TOKEN }}
+        run: |
+          git config --unset-all http.https://gitea.ethumada.com/.extraheader
+          git config --global user.email ${{ gitea.actor }}@no-reply.ethumada.com
+          git config --global user.name ${{ gitea.actor }}
+          git clone --depth 1 https://$USER_TOKEN@gitea.ethumada.com/fhorm/fhorm-infra.git --branch fhorm-dev --single-branch
+          cd fhorm-infra
+          sed -i 's/tag: .*/tag: "${{ gitea.sha }}"/' helm/fhorm-admin/values.yaml
+          git add .
+          git commit --allow-empty -m "ci: update flutter web app image tag to ${{ gitea.sha }}"
+          git pull --rebase
+          git push
+
+      - name: Log out from Docker Registry
+        run: docker logout registry.ethumada.com
