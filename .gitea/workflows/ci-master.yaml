@@ -28,6 +28,42 @@ jobs:
       - name: Build Flutter web
         run: flutter build web --release
 
+      - name: Create Nginx config and Dockerfile
+        run: |
+          mkdir -p nginx
+          cat > nginx/default.conf << 'EOL'
+          server {
+            listen 80;
+            server_name _;
+            root /usr/share/nginx/html;
+            index index.html;
+
+            gzip on;
+            gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+            location / {
+              try_files $uri $uri/ /index.html;
+            }
+
+            location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
+              expires 1y;
+              add_header Cache-Control "public, max-age=31536000";
+            }
+          }
+          EOL
+
+          # Create Dockerfile
+          cat > Dockerfile << 'EOL'
+          FROM nginx:alpine
+          # Copy the built app
+          COPY build/web /usr/share/nginx/html
+          # Copy custom nginx config
+          COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+          EXPOSE 80
+          CMD ["nginx", "-g", "daemon off;"]
+          EOL
+          echo "Created Dockerfile and Nginx config for Flutter web app"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
 
@@ -52,8 +88,8 @@ jobs:
           USER_TOKEN: ${{ secrets.USER_TOKEN }}
         run: |
           git config --unset-all http.https://gitea.ethumada.com/.extraheader
-          git config --global user.email ${{ gitea.actor }}@no-reply.ethumada.com
-          git config --global user.name ${{ gitea.actor }}
+          git config --global user.email "${{ gitea.actor }}@no-reply.ethumada.com"
+          git config --global user.name "${{ gitea.actor }}"
           git clone --depth 1 https://$USER_TOKEN@gitea.ethumada.com/fhorm/fhorm-infra.git --branch fhorm-dev --single-branch
           cd fhorm-infra
           sed -i 's/tag: .*/tag: "${{ github.sha }}"/' helm/fhorm-admin/values.yaml
