@@ -62,7 +62,7 @@ jobs:
           EXPOSE 80
           CMD ["nginx", "-g", "daemon off;"]
           EOL
-          echo "Created Dockerfile and Nginx config for Flutter web app"
+          echo "Created Dockerfile and Nginx config for Fhorm web app"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
