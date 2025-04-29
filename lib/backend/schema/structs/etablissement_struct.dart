@@ -26,9 +26,9 @@ class EtablissementStruct extends BaseStruct {
     RegionStruct? region,
     List<TypesCuisineStruct>? typesCuisine,
     List<TypeChambreStruct>? typeChambre,
-    List<PrixMenusStruct>? prixMenus,
+    List<PrixMenuStruct>? prixMenus,
     List<PrixPlatStruct>? prixPlats,
-    List<PromotionsStruct>? promotions,
+    List<PromotionStruct>? promotions,
   })  : _idEtablissement = idEtablissement,
         _nomEtablissement = nomEtablissement,
         _adresseEtablissement = adresseEtablissement,
@@ -292,10 +292,10 @@ class EtablissementStruct extends BaseStruct {
   bool hasTypeChambre() => _typeChambre != null;
 
   // "prixMenus" field.
-  LoggableList<PrixMenusStruct>? _prixMenus;
-  List<PrixMenusStruct> get prixMenus =>
+  LoggableList<PrixMenuStruct>? _prixMenus;
+  List<PrixMenuStruct> get prixMenus =>
       (_prixMenus ?? LoggableList(const []))..logger = logger;
-  set prixMenus(List<PrixMenusStruct>? val) {
+  set prixMenus(List<PrixMenuStruct>? val) {
     if (val != null) {
       _prixMenus = LoggableList(val);
     } else {
@@ -304,7 +304,7 @@ class EtablissementStruct extends BaseStruct {
     debugLog();
   }
 
-  void updatePrixMenus(Function(List<PrixMenusStruct>) updateFn) {
+  void updatePrixMenus(Function(List<PrixMenuStruct>) updateFn) {
     updateFn(_prixMenus ??= LoggableList([]));
     debugLog();
   }
@@ -332,10 +332,10 @@ class EtablissementStruct extends BaseStruct {
   bool hasPrixPlats() => _prixPlats != null;
 
   // "promotions" field.
-  LoggableList<PromotionsStruct>? _promotions;
-  List<PromotionsStruct> get promotions =>
+  LoggableList<PromotionStruct>? _promotions;
+  List<PromotionStruct> get promotions =>
       (_promotions ?? LoggableList(const []))..logger = logger;
-  set promotions(List<PromotionsStruct>? val) {
+  set promotions(List<PromotionStruct>? val) {
     if (val != null) {
       _promotions = LoggableList(val);
     } else {
@@ -344,7 +344,7 @@ class EtablissementStruct extends BaseStruct {
     debugLog();
   }
 
-  void updatePromotions(Function(List<PromotionsStruct>) updateFn) {
+  void updatePromotions(Function(List<PromotionStruct>) updateFn) {
     updateFn(_promotions ??= LoggableList([]));
     debugLog();
   }
@@ -389,7 +389,7 @@ class EtablissementStruct extends BaseStruct {
         ),
         prixMenus: getStructList(
           data['prixMenus'],
-          PrixMenusStruct.fromMap,
+          PrixMenuStruct.fromMap,
         ),
         prixPlats: getStructList(
           data['prixPlats'],
@@ -397,7 +397,7 @@ class EtablissementStruct extends BaseStruct {
         ),
         promotions: getStructList(
           data['promotions'],
-          PromotionsStruct.fromMap,
+          PromotionStruct.fromMap,
         ),
       );
 
@@ -628,11 +628,11 @@ class EtablissementStruct extends BaseStruct {
           true,
           structBuilder: TypeChambreStruct.fromSerializableMap,
         ),
-        prixMenus: deserializeStructParam<PrixMenusStruct>(
+        prixMenus: deserializeStructParam<PrixMenuStruct>(
           data['prixMenus'],
           ParamType.DataStruct,
           true,
-          structBuilder: PrixMenusStruct.fromSerializableMap,
+          structBuilder: PrixMenuStruct.fromSerializableMap,
         ),
         prixPlats: deserializeStructParam<PrixPlatStruct>(
           data['prixPlats'],
@@ -640,11 +640,11 @@ class EtablissementStruct extends BaseStruct {
           true,
           structBuilder: PrixPlatStruct.fromSerializableMap,
         ),
-        promotions: deserializeStructParam<PromotionsStruct>(
+        promotions: deserializeStructParam<PromotionStruct>(
           data['promotions'],
           ParamType.DataStruct,
           true,
-          structBuilder: PromotionsStruct.fromSerializableMap,
+          structBuilder: PromotionStruct.fromSerializableMap,
         ),
       );
   @override
@@ -769,7 +769,7 @@ class EtablissementStruct extends BaseStruct {
           _prixMenus,
           ParamType.DataStruct,
           isList: true,
-          name: 'PrixMenus',
+          name: 'PrixMenu',
           nullable: false,
         ),
         'prixPlats': debugSerializeParam(
@@ -783,7 +783,7 @@ class EtablissementStruct extends BaseStruct {
           _promotions,
           ParamType.DataStruct,
           isList: true,
-          name: 'Promotions',
+          name: 'Promotion',
           nullable: false,
         ),
       };

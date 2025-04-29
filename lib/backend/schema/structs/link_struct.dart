@@ -7,60 +7,89 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class LinkStruct extends BaseStruct {
   LinkStruct({
-    SelfStruct? self,
-  }) : _self = self;
+    SelfStruct? rel,
+    String? href,
+  })  : _rel = rel,
+        _href = href;
 
-  // "self" field.
-  SelfStruct? _self;
-  SelfStruct get self => (_self ?? SelfStruct())..logger = logger;
-  set self(SelfStruct? val) {
-    _self = val;
+  // "rel" field.
+  SelfStruct? _rel;
+  SelfStruct get rel => (_rel ?? SelfStruct())..logger = logger;
+  set rel(SelfStruct? val) {
+    _rel = val;
     debugLog();
   }
 
-  void updateSelf(Function(SelfStruct) updateFn) {
-    updateFn(_self ??= SelfStruct());
+  void updateRel(Function(SelfStruct) updateFn) {
+    updateFn(_rel ??= SelfStruct());
     debugLog();
   }
 
-  bool hasSelf() => _self != null;
+  bool hasRel() => _rel != null;
+
+  // "href" field.
+  String? _href;
+  String get href => _href ?? '';
+  set href(String? val) {
+    _href = val;
+    debugLog();
+  }
+
+  bool hasHref() => _href != null;
 
   static LinkStruct fromMap(Map<String, dynamic> data) => LinkStruct(
-        self: data['self'] is SelfStruct
-            ? data['self']
-            : SelfStruct.maybeFromMap(data['self']),
+        rel: data['rel'] is SelfStruct
+            ? data['rel']
+            : SelfStruct.maybeFromMap(data['rel']),
+        href: data['href'] as String?,
       );
 
   static LinkStruct? maybeFromMap(dynamic data) =>
       data is Map ? LinkStruct.fromMap(data.cast<String, dynamic>()) : null;
 
   Map<String, dynamic> toMap() => {
-        'self': _self?.toMap(),
+        'rel': _rel?.toMap(),
+        'href': _href,
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
-        'self': serializeParam(
-          _self,
+        'rel': serializeParam(
+          _rel,
           ParamType.DataStruct,
+        ),
+        'href': serializeParam(
+          _href,
+          ParamType.String,
         ),
       }.withoutNulls;
 
   static LinkStruct fromSerializableMap(Map<String, dynamic> data) =>
       LinkStruct(
-        self: deserializeStructParam(
-          data['self'],
+        rel: deserializeStructParam(
+          data['rel'],
           ParamType.DataStruct,
           false,
           structBuilder: SelfStruct.fromSerializableMap,
         ),
+        href: deserializeParam(
+          data['href'],
+          ParamType.String,
+          false,
+        ),
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
-        'self': debugSerializeParam(
-          _self,
+        'rel': debugSerializeParam(
+          _rel,
           ParamType.DataStruct,
           name: 'Self',
+          nullable: false,
+        ),
+        'href': debugSerializeParam(
+          href,
+          ParamType.String,
+          name: 'String',
           nullable: false,
         ),
       };
@@ -70,16 +99,18 @@ class LinkStruct extends BaseStruct {
 
   @override
   bool operator ==(Object other) {
-    return other is LinkStruct && self == other.self;
+    return other is LinkStruct && rel == other.rel && href == other.href;
   }
 
   @override
-  int get hashCode => const ListEquality().hash([self]);
+  int get hashCode => const ListEquality().hash([rel, href]);
 }
 
 LinkStruct createLinkStruct({
-  SelfStruct? self,
+  SelfStruct? rel,
+  String? href,
 }) =>
     LinkStruct(
-      self: self ?? SelfStruct(),
+      rel: rel ?? SelfStruct(),
+      href: href,
     );

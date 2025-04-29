@@ -7,24 +7,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class RegionStruct extends BaseStruct {
   RegionStruct({
-    int? idRegion,
     String? nomRegion,
-    int? idEtablissement,
-  })  : _idRegion = idRegion,
-        _nomRegion = nomRegion,
-        _idEtablissement = idEtablissement;
-
-  // "idRegion" field.
-  int? _idRegion;
-  int get idRegion => _idRegion ?? 0;
-  set idRegion(int? val) {
-    _idRegion = val;
-    debugLog();
-  }
-
-  void incrementIdRegion(int amount) => idRegion = idRegion + amount;
-
-  bool hasIdRegion() => _idRegion != null;
+    List<LinkStruct>? links,
+  })  : _nomRegion = nomRegion,
+        _links = links != null ? LoggableList(links) : null;
 
   // "nomRegion" field.
   String? _nomRegion;
@@ -36,86 +22,82 @@ class RegionStruct extends BaseStruct {
 
   bool hasNomRegion() => _nomRegion != null;
 
-  // "idEtablissement" field.
-  int? _idEtablissement;
-  int get idEtablissement => _idEtablissement ?? 0;
-  set idEtablissement(int? val) {
-    _idEtablissement = val;
+  // "links" field.
+  LoggableList<LinkStruct>? _links;
+  List<LinkStruct> get links =>
+      (_links ?? LoggableList(const []))..logger = logger;
+  set links(List<LinkStruct>? val) {
+    if (val != null) {
+      _links = LoggableList(val);
+    } else {
+      _links = null;
+    }
     debugLog();
   }
 
-  void incrementIdEtablissement(int amount) =>
-      idEtablissement = idEtablissement + amount;
+  void updateLinks(Function(List<LinkStruct>) updateFn) {
+    updateFn(_links ??= LoggableList([]));
+    debugLog();
+  }
 
-  bool hasIdEtablissement() => _idEtablissement != null;
+  bool hasLinks() => _links != null;
 
   static RegionStruct fromMap(Map<String, dynamic> data) => RegionStruct(
-        idRegion: castToType<int>(data['idRegion']),
         nomRegion: data['nomRegion'] as String?,
-        idEtablissement: castToType<int>(data['idEtablissement']),
+        links: getStructList(
+          data['links'],
+          LinkStruct.fromMap,
+        ),
       );
 
   static RegionStruct? maybeFromMap(dynamic data) =>
       data is Map ? RegionStruct.fromMap(data.cast<String, dynamic>()) : null;
 
   Map<String, dynamic> toMap() => {
-        'idRegion': _idRegion,
         'nomRegion': _nomRegion,
-        'idEtablissement': _idEtablissement,
+        'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
-        'idRegion': serializeParam(
-          _idRegion,
-          ParamType.int,
-        ),
         'nomRegion': serializeParam(
           _nomRegion,
           ParamType.String,
         ),
-        'idEtablissement': serializeParam(
-          _idEtablissement,
-          ParamType.int,
+        'links': serializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
         ),
       }.withoutNulls;
 
   static RegionStruct fromSerializableMap(Map<String, dynamic> data) =>
       RegionStruct(
-        idRegion: deserializeParam(
-          data['idRegion'],
-          ParamType.int,
-          false,
-        ),
         nomRegion: deserializeParam(
           data['nomRegion'],
           ParamType.String,
           false,
         ),
-        idEtablissement: deserializeParam(
-          data['idEtablissement'],
-          ParamType.int,
-          false,
+        links: deserializeStructParam<LinkStruct>(
+          data['links'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: LinkStruct.fromSerializableMap,
         ),
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
-        'idRegion': debugSerializeParam(
-          idRegion,
-          ParamType.int,
-          name: 'int',
-          nullable: false,
-        ),
         'nomRegion': debugSerializeParam(
           nomRegion,
           ParamType.String,
           name: 'String',
           nullable: false,
         ),
-        'idEtablissement': debugSerializeParam(
-          idEtablissement,
-          ParamType.int,
-          name: 'int',
+        'links': debugSerializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Link',
           nullable: false,
         ),
       };
@@ -125,24 +107,19 @@ class RegionStruct extends BaseStruct {
 
   @override
   bool operator ==(Object other) {
+    const listEquality = ListEquality();
     return other is RegionStruct &&
-        idRegion == other.idRegion &&
         nomRegion == other.nomRegion &&
-        idEtablissement == other.idEtablissement;
+        listEquality.equals(links, other.links);
   }
 
   @override
-  int get hashCode =>
-      const ListEquality().hash([idRegion, nomRegion, idEtablissement]);
+  int get hashCode => const ListEquality().hash([nomRegion, links]);
 }
 
 RegionStruct createRegionStruct({
-  int? idRegion,
   String? nomRegion,
-  int? idEtablissement,
 }) =>
     RegionStruct(
-      idRegion: idRegion,
       nomRegion: nomRegion,
-      idEtablissement: idEtablissement,
     );

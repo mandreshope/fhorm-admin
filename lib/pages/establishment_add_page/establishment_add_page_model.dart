@@ -1,19 +1,22 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/back_button/back_button_widget.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/dropdown_field_component/dropdown_field_component_widget.dart';
 import '/components/dropdown_multi_select_field_component/dropdown_multi_select_field_component_widget.dart';
+import '/components/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'establishment_add_page_widget.dart' show EstablishmentAddPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -80,18 +83,22 @@ class EstablishmentAddPageModel
           int index, Function(FFUploadedFile) updateFn) =>
       galleryPhotos[index] = updateFn(galleryPhotos[index]);
 
-  ///  State fields for stateful widgets in this page.
-
-  final formKey = GlobalKey<FormState>();
-  // Stores action output result for [Backend Call - API (getEstablishments)] action in EstablishmentAddPage widget.
-  ApiCallResponse? _apiResultEstablishments;
-  set apiResultEstablishments(ApiCallResponse? value) {
-    _apiResultEstablishments = value;
+  RegionPageStruct? _regionsState;
+  set regionsState(RegionPageStruct? value) {
+    _regionsState = value;
     debugLogWidgetClass(this);
   }
 
-  ApiCallResponse? get apiResultEstablishments => _apiResultEstablishments;
+  RegionPageStruct? get regionsState =>
+      _regionsState?..logger = () => debugLogWidgetClass(this);
+  void updateRegionsStateStruct(Function(RegionPageStruct) updateFn) {
+    updateFn(regionsState ??= RegionPageStruct());
+    debugLogWidgetClass(this);
+  }
 
+  ///  State fields for stateful widgets in this page.
+
+  final formKey = GlobalKey<FormState>();
   // Model for NavBar component.
   late NavBarModel navBarModel;
   // Model for BackButton component.
@@ -128,10 +135,20 @@ class EstablishmentAddPageModel
   FFUploadedFile uploadedLocalFile2 =
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel;
+  // State field(s) for DropDown widget.
+  String? _dropDownValue;
+  set dropDownValue(String? value) {
+    _dropDownValue = value;
+    debugLogWidgetClass(this);
+  }
+
+  String? get dropDownValue => _dropDownValue;
+
+  FormFieldController<String>? dropDownValueController;
   // Model for DropdownFieldComponent component.
-  late DropdownFieldComponentModel dropdownFieldComponentModel1;
-  // Model for DropdownFieldComponent component.
-  late DropdownFieldComponentModel dropdownFieldComponentModel2;
+  late DropdownFieldComponentModel dropdownFieldComponentModel;
   // Model for DropdownMultiSelectFieldComponent component.
   late DropdownMultiSelectFieldComponentModel
       dropdownMultiSelectFieldComponentModel1;
@@ -147,9 +164,6 @@ class EstablishmentAddPageModel
   // Model for DropdownMultiSelectFieldComponent component.
   late DropdownMultiSelectFieldComponentModel
       dropdownMultiSelectFieldComponentModel5;
-  // Model for DropdownMultiSelectFieldComponent component.
-  late DropdownMultiSelectFieldComponentModel
-      dropdownMultiSelectFieldComponentModel6;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -182,9 +196,8 @@ class EstablishmentAddPageModel
         createModel(context, () => TextFieldComponentModel());
     booleanFieldComponentModel =
         createModel(context, () => BooleanFieldComponentModel());
-    dropdownFieldComponentModel1 =
-        createModel(context, () => DropdownFieldComponentModel());
-    dropdownFieldComponentModel2 =
+    labelFormModel = createModel(context, () => LabelFormModel());
+    dropdownFieldComponentModel =
         createModel(context, () => DropdownFieldComponentModel());
     dropdownMultiSelectFieldComponentModel1 =
         createModel(context, () => DropdownMultiSelectFieldComponentModel());
@@ -195,8 +208,6 @@ class EstablishmentAddPageModel
     dropdownMultiSelectFieldComponentModel4 =
         createModel(context, () => DropdownMultiSelectFieldComponentModel());
     dropdownMultiSelectFieldComponentModel5 =
-        createModel(context, () => DropdownMultiSelectFieldComponentModel());
-    dropdownMultiSelectFieldComponentModel6 =
         createModel(context, () => DropdownMultiSelectFieldComponentModel());
 
     debugLogWidgetClass(this);
@@ -218,14 +229,13 @@ class EstablishmentAddPageModel
     descriptionTextFieldComponentModel.dispose();
     nbrEtoileTextFieldComponentModel.dispose();
     booleanFieldComponentModel.dispose();
-    dropdownFieldComponentModel1.dispose();
-    dropdownFieldComponentModel2.dispose();
+    labelFormModel.dispose();
+    dropdownFieldComponentModel.dispose();
     dropdownMultiSelectFieldComponentModel1.dispose();
     dropdownMultiSelectFieldComponentModel2.dispose();
     dropdownMultiSelectFieldComponentModel3.dispose();
     dropdownMultiSelectFieldComponentModel4.dispose();
     dropdownMultiSelectFieldComponentModel5.dispose();
-    dropdownMultiSelectFieldComponentModel6.dispose();
   }
 
   @override
@@ -262,15 +272,25 @@ class EstablishmentAddPageModel
                 'reference=Qh4KFgoNZ2FsbGVyeVBob3RvcxIFdm90cXByBBICCBhQAVoNZ2FsbGVyeVBob3Rvc2IURXN0YWJsaXNobWVudEFkZFBhZ2U=',
             name: 'FFUploadedFile',
             nullable: false,
-          )
-        },
-        actionOutputs: {
-          'apiResultEstablishments': debugSerializeParam(
-            apiResultEstablishments,
-            ParamType.ApiResponse,
+          ),
+          'regionsState': debugSerializeParam(
+            regionsState,
+            ParamType.DataStruct,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'ApiCallResponse',
+            searchReference:
+                'reference=QjIKFQoMcmVnaW9uc1N0YXRlEgUyY3AycXIZCBQqFRITCgpSZWdpb25QYWdlEgV5MHV3NFABWgxyZWdpb25zU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'RegionPage',
+            nullable: true,
+          )
+        },
+        widgetStates: {
+          'dropDownValue': debugSerializeParam(
+            dropDownValue,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'String',
             nullable: true,
           )
         },
@@ -304,10 +324,10 @@ class EstablishmentAddPageModel
               nbrEtoileTextFieldComponentModel?.toWidgetClassDebugData(),
           'booleanFieldComponentModel (BooleanFieldComponent)':
               booleanFieldComponentModel?.toWidgetClassDebugData(),
-          'dropdownFieldComponentModel1 (DropdownFieldComponent)':
-              dropdownFieldComponentModel1?.toWidgetClassDebugData(),
-          'dropdownFieldComponentModel2 (DropdownFieldComponent)':
-              dropdownFieldComponentModel2?.toWidgetClassDebugData(),
+          'labelFormModel (LabelForm)':
+              labelFormModel?.toWidgetClassDebugData(),
+          'dropdownFieldComponentModel (DropdownFieldComponent)':
+              dropdownFieldComponentModel?.toWidgetClassDebugData(),
           'dropdownMultiSelectFieldComponentModel1 (DropdownMultiSelectFieldComponent)':
               dropdownMultiSelectFieldComponentModel1?.toWidgetClassDebugData(),
           'dropdownMultiSelectFieldComponentModel2 (DropdownMultiSelectFieldComponent)':
@@ -318,8 +338,6 @@ class EstablishmentAddPageModel
               dropdownMultiSelectFieldComponentModel4?.toWidgetClassDebugData(),
           'dropdownMultiSelectFieldComponentModel5 (DropdownMultiSelectFieldComponent)':
               dropdownMultiSelectFieldComponentModel5?.toWidgetClassDebugData(),
-          'dropdownMultiSelectFieldComponentModel6 (DropdownMultiSelectFieldComponent)':
-              dropdownMultiSelectFieldComponentModel6?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,

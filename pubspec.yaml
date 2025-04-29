@@ -39,6 +39,7 @@ dependencies:
     git:
       url: https://github.com/FlutterFlow/debug_panel_proto.git
       ref: v0.1.4
+  dio: ^5.8.0+1
   dropdown_button2: 2.3.9
   easy_debounce: 2.0.1
   equatable: 2.0.5

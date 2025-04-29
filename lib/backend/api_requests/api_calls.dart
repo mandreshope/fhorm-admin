@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'api_manager.dart';
+import 'interceptors.dart';
 
 export 'api_manager.dart' show ApiCallResponse;
 
@@ -13,22 +14,34 @@ const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 
 class GetEstablishmentsCall {
   static Future<ApiCallResponse> call() async {
-    return ApiManager.instance.makeApiCall(
-      callName: 'getEstablishments',
-      apiUrl: 'https://fohrm-dev.ethumada.com/api/v1/etablissements',
-      callType: ApiCallType.GET,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-      },
-      params: {},
-      returnBody: true,
-      encodeBodyUtf8: false,
-      decodeUtf8: true,
-      cache: false,
-      isStreamingApi: false,
-      alwaysAllowBody: false,
+    return FFApiInterceptor.makeApiCall(
+      // ignore: prefer_const_constructors - can be mutated by interceptors
+      ApiCallOptions(
+        callName: 'getEstablishments',
+        apiUrl: 'https://fohrm-dev.ethumada.com/api/v2/etablissements',
+        callType: ApiCallType.GET,
+        // ignore: prefer_const_literals_to_create_immutables - can be mutated by interceptors
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+        },
+        // ignore: prefer_const_literals_to_create_immutables - can be mutated by interceptors
+        params: {},
+
+        returnBody: true,
+        encodeBodyUtf8: false,
+        decodeUtf8: true,
+        cache: false,
+        isStreamingApi: false,
+        alwaysAllowBody: false,
+      ),
+
+      interceptors,
     );
   }
+
+  static final interceptors = [
+    AuthInterceptor(),
+  ];
 }
 
 class LoginCall {

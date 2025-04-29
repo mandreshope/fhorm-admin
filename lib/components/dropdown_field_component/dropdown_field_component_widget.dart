@@ -146,8 +146,11 @@ class _DropdownFieldComponentWidgetState
           decoration: BoxDecoration(),
           child: FlutterFlowDropDown<String>(
             controller: _model.dropDownValueController ??=
-                FormFieldController<String>(null),
-            options: ['Option 1', 'Option 2', 'Option 3'],
+                FormFieldController<String>(
+              _model.dropDownValue ??= '',
+            ),
+            options: List<String>.from(['Option 1', 'Option 2', 'Option 3']),
+            optionLabels: ['Option 1', 'Option 2', 'Option 3'],
             onChanged: (val) => safeSetState(() => _model.dropDownValue = val),
             width: 200.0,
             height: 40.0,

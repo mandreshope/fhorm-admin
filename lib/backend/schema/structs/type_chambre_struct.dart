@@ -10,7 +10,7 @@ class TypeChambreStruct extends BaseStruct {
     int? idTypeChambre,
     String? nomTypeChambre,
     String? descriptionTypeChambre,
-    List<PrixChambresStruct>? prixChambres,
+    List<PrixChambreStruct>? prixChambres,
     String? imageTypeChambre,
     int? idEtablissement,
   })  : _idTypeChambre = idTypeChambre,
@@ -55,10 +55,10 @@ class TypeChambreStruct extends BaseStruct {
   bool hasDescriptionTypeChambre() => _descriptionTypeChambre != null;
 
   // "prixChambres" field.
-  LoggableList<PrixChambresStruct>? _prixChambres;
-  List<PrixChambresStruct> get prixChambres =>
+  LoggableList<PrixChambreStruct>? _prixChambres;
+  List<PrixChambreStruct> get prixChambres =>
       (_prixChambres ?? LoggableList(const []))..logger = logger;
-  set prixChambres(List<PrixChambresStruct>? val) {
+  set prixChambres(List<PrixChambreStruct>? val) {
     if (val != null) {
       _prixChambres = LoggableList(val);
     } else {
@@ -67,7 +67,7 @@ class TypeChambreStruct extends BaseStruct {
     debugLog();
   }
 
-  void updatePrixChambres(Function(List<PrixChambresStruct>) updateFn) {
+  void updatePrixChambres(Function(List<PrixChambreStruct>) updateFn) {
     updateFn(_prixChambres ??= LoggableList([]));
     debugLog();
   }
@@ -104,7 +104,7 @@ class TypeChambreStruct extends BaseStruct {
         descriptionTypeChambre: data['descriptionTypeChambre'] as String?,
         prixChambres: getStructList(
           data['prixChambres'],
-          PrixChambresStruct.fromMap,
+          PrixChambreStruct.fromMap,
         ),
         imageTypeChambre: data['imageTypeChambre'] as String?,
         idEtablissement: castToType<int>(data['idEtablissement']),
@@ -169,11 +169,11 @@ class TypeChambreStruct extends BaseStruct {
           ParamType.String,
           false,
         ),
-        prixChambres: deserializeStructParam<PrixChambresStruct>(
+        prixChambres: deserializeStructParam<PrixChambreStruct>(
           data['prixChambres'],
           ParamType.DataStruct,
           true,
-          structBuilder: PrixChambresStruct.fromSerializableMap,
+          structBuilder: PrixChambreStruct.fromSerializableMap,
         ),
         imageTypeChambre: deserializeParam(
           data['imageTypeChambre'],
@@ -210,7 +210,7 @@ class TypeChambreStruct extends BaseStruct {
           _prixChambres,
           ParamType.DataStruct,
           isList: true,
-          name: 'PrixChambres',
+          name: 'PrixChambre',
           nullable: false,
         ),
         'imageTypeChambre': debugSerializeParam(

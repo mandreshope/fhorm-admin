@@ -5,8 +5,8 @@ import '/backend/schema/util/schema_util.dart';
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
-class PromotionsStruct extends BaseStruct {
-  PromotionsStruct({
+class PromotionStruct extends BaseStruct {
+  PromotionStruct({
     int? idPromotion,
     String? nomPromotion,
     String? descriptionPromotion,
@@ -154,8 +154,7 @@ class PromotionsStruct extends BaseStruct {
 
   bool hasIdEtablissement() => _idEtablissement != null;
 
-  static PromotionsStruct fromMap(Map<String, dynamic> data) =>
-      PromotionsStruct(
+  static PromotionStruct fromMap(Map<String, dynamic> data) => PromotionStruct(
         idPromotion: castToType<int>(data['idPromotion']),
         nomPromotion: data['nomPromotion'] as String?,
         descriptionPromotion: data['descriptionPromotion'] as String?,
@@ -171,8 +170,8 @@ class PromotionsStruct extends BaseStruct {
         idEtablissement: castToType<int>(data['idEtablissement']),
       );
 
-  static PromotionsStruct? maybeFromMap(dynamic data) => data is Map
-      ? PromotionsStruct.fromMap(data.cast<String, dynamic>())
+  static PromotionStruct? maybeFromMap(dynamic data) => data is Map
+      ? PromotionStruct.fromMap(data.cast<String, dynamic>())
       : null;
 
   Map<String, dynamic> toMap() => {
@@ -237,8 +236,8 @@ class PromotionsStruct extends BaseStruct {
         ),
       }.withoutNulls;
 
-  static PromotionsStruct fromSerializableMap(Map<String, dynamic> data) =>
-      PromotionsStruct(
+  static PromotionStruct fromSerializableMap(Map<String, dynamic> data) =>
+      PromotionStruct(
         idPromotion: deserializeParam(
           data['idPromotion'],
           ParamType.int,
@@ -367,11 +366,11 @@ class PromotionsStruct extends BaseStruct {
       };
 
   @override
-  String toString() => 'PromotionsStruct(${toMap()})';
+  String toString() => 'PromotionStruct(${toMap()})';
 
   @override
   bool operator ==(Object other) {
-    return other is PromotionsStruct &&
+    return other is PromotionStruct &&
         idPromotion == other.idPromotion &&
         nomPromotion == other.nomPromotion &&
         descriptionPromotion == other.descriptionPromotion &&
@@ -401,7 +400,7 @@ class PromotionsStruct extends BaseStruct {
       ]);
 }
 
-PromotionsStruct createPromotionsStruct({
+PromotionStruct createPromotionStruct({
   int? idPromotion,
   String? nomPromotion,
   String? descriptionPromotion,
@@ -414,7 +413,7 @@ PromotionsStruct createPromotionsStruct({
   TypePromotionStruct? typePromotion,
   int? idEtablissement,
 }) =>
-    PromotionsStruct(
+    PromotionStruct(
       idPromotion: idPromotion,
       nomPromotion: nomPromotion,
       descriptionPromotion: descriptionPromotion,

@@ -5,7 +5,15 @@ abstract class FFAppConstants {
   static const double borderRadius = 60.0;
   static const double pagePadding = 16.0;
   static const double dialogWidth = 100.0;
-  static const String baseUrl = 'http://fohrm-dev.ethumada.com';
+  static const String baseUrl = 'https://fohrm-dev.ethumada.com';
+  static const String regionEndpoint = 'regions';
+  static const String categoryEndpoint = 'categorieEtablissements';
+  static const String typeCuisineEndpoint = 'typeCuisines';
+  static const String typeChambreEndpoint = 'typeChambres';
+  static const String prixMenuEndpoint = 'prixMenus';
+  static const String prixPlatEndpoint = 'prixPlats';
+  static const String promotionEndpoint = 'promotions';
+  static const String etablissementEndpoint = 'etablissements';
   static Map<String, DebugDataField> toDebugSerializableMap() => {
         'borderRadius': debugSerializeParam(
           borderRadius,
@@ -44,6 +52,86 @@ abstract class FFAppConstants {
               'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
           searchReference:
               'reference=EhkKEQoHYmFzZVVybBIGaTB5ZmdhcgIIA3oAWgdiYXNlVXJs',
+          name: 'String',
+          nullable: false,
+        ),
+        'regionEndpoint': debugSerializeParam(
+          regionEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiAKGAoOcmVnaW9uRW5kcG9pbnQSBm5hdTg5ZnICCAN6AFoOcmVnaW9uRW5kcG9pbnQ=',
+          name: 'String',
+          nullable: false,
+        ),
+        'categoryEndpoint': debugSerializeParam(
+          categoryEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiIKGgoQY2F0ZWdvcnlFbmRwb2ludBIGYWJzajQycgIIA3oAWhBjYXRlZ29yeUVuZHBvaW50',
+          name: 'String',
+          nullable: false,
+        ),
+        'typeCuisineEndpoint': debugSerializeParam(
+          typeCuisineEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiUKHQoTdHlwZUN1aXNpbmVFbmRwb2ludBIGajJrbWdzcgIIA3oAWhN0eXBlQ3Vpc2luZUVuZHBvaW50',
+          name: 'String',
+          nullable: false,
+        ),
+        'typeChambreEndpoint': debugSerializeParam(
+          typeChambreEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiUKHQoTdHlwZUNoYW1icmVFbmRwb2ludBIGZWVwYjllcgIIA3oAWhN0eXBlQ2hhbWJyZUVuZHBvaW50',
+          name: 'String',
+          nullable: false,
+        ),
+        'prixMenuEndpoint': debugSerializeParam(
+          prixMenuEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiIKGgoQcHJpeE1lbnVFbmRwb2ludBIGZDdoc202cgIIA3oAWhBwcml4TWVudUVuZHBvaW50',
+          name: 'String',
+          nullable: false,
+        ),
+        'prixPlatEndpoint': debugSerializeParam(
+          prixPlatEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiIKGgoQcHJpeFBsYXRFbmRwb2ludBIGZ2JmeWlmcgIIA3oAWhBwcml4UGxhdEVuZHBvaW50',
+          name: 'String',
+          nullable: false,
+        ),
+        'promotionEndpoint': debugSerializeParam(
+          promotionEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiMKGwoRcHJvbW90aW9uRW5kcG9pbnQSBmo1ZHo3a3ICCAN6AFoRcHJvbW90aW9uRW5kcG9pbnQ=',
+          name: 'String',
+          nullable: false,
+        ),
+        'etablissementEndpoint': debugSerializeParam(
+          etablissementEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EicKHwoVZXRhYmxpc3NlbWVudEVuZHBvaW50EgYzcnhucXByAggDegBaFWV0YWJsaXNzZW1lbnRFbmRwb2ludA==',
           name: 'String',
           nullable: false,
         )

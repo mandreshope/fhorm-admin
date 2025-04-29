@@ -5,31 +5,28 @@ import '/backend/schema/util/schema_util.dart';
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
-class PrixChambresStruct extends BaseStruct {
-  PrixChambresStruct({
-    int? idPrixChambre,
+class PrixMenuStruct extends BaseStruct {
+  PrixMenuStruct({
+    int? idPrixMenu,
     String? typePrix,
     double? montantAriary,
-    int? idTypeChambre,
     int? idEtablissement,
-  })  : _idPrixChambre = idPrixChambre,
+  })  : _idPrixMenu = idPrixMenu,
         _typePrix = typePrix,
         _montantAriary = montantAriary,
-        _idTypeChambre = idTypeChambre,
         _idEtablissement = idEtablissement;
 
-  // "idPrixChambre" field.
-  int? _idPrixChambre;
-  int get idPrixChambre => _idPrixChambre ?? 0;
-  set idPrixChambre(int? val) {
-    _idPrixChambre = val;
+  // "idPrixMenu" field.
+  int? _idPrixMenu;
+  int get idPrixMenu => _idPrixMenu ?? 0;
+  set idPrixMenu(int? val) {
+    _idPrixMenu = val;
     debugLog();
   }
 
-  void incrementIdPrixChambre(int amount) =>
-      idPrixChambre = idPrixChambre + amount;
+  void incrementIdPrixMenu(int amount) => idPrixMenu = idPrixMenu + amount;
 
-  bool hasIdPrixChambre() => _idPrixChambre != null;
+  bool hasIdPrixMenu() => _idPrixMenu != null;
 
   // "typePrix" field.
   String? _typePrix;
@@ -54,19 +51,6 @@ class PrixChambresStruct extends BaseStruct {
 
   bool hasMontantAriary() => _montantAriary != null;
 
-  // "idTypeChambre" field.
-  int? _idTypeChambre;
-  int get idTypeChambre => _idTypeChambre ?? 0;
-  set idTypeChambre(int? val) {
-    _idTypeChambre = val;
-    debugLog();
-  }
-
-  void incrementIdTypeChambre(int amount) =>
-      idTypeChambre = idTypeChambre + amount;
-
-  bool hasIdTypeChambre() => _idTypeChambre != null;
-
   // "idEtablissement" field.
   int? _idEtablissement;
   int get idEtablissement => _idEtablissement ?? 0;
@@ -80,31 +64,27 @@ class PrixChambresStruct extends BaseStruct {
 
   bool hasIdEtablissement() => _idEtablissement != null;
 
-  static PrixChambresStruct fromMap(Map<String, dynamic> data) =>
-      PrixChambresStruct(
-        idPrixChambre: castToType<int>(data['idPrixChambre']),
+  static PrixMenuStruct fromMap(Map<String, dynamic> data) => PrixMenuStruct(
+        idPrixMenu: castToType<int>(data['idPrixMenu']),
         typePrix: data['typePrix'] as String?,
         montantAriary: castToType<double>(data['montantAriary']),
-        idTypeChambre: castToType<int>(data['idTypeChambre']),
         idEtablissement: castToType<int>(data['idEtablissement']),
       );
 
-  static PrixChambresStruct? maybeFromMap(dynamic data) => data is Map
-      ? PrixChambresStruct.fromMap(data.cast<String, dynamic>())
-      : null;
+  static PrixMenuStruct? maybeFromMap(dynamic data) =>
+      data is Map ? PrixMenuStruct.fromMap(data.cast<String, dynamic>()) : null;
 
   Map<String, dynamic> toMap() => {
-        'idPrixChambre': _idPrixChambre,
+        'idPrixMenu': _idPrixMenu,
         'typePrix': _typePrix,
         'montantAriary': _montantAriary,
-        'idTypeChambre': _idTypeChambre,
         'idEtablissement': _idEtablissement,
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
-        'idPrixChambre': serializeParam(
-          _idPrixChambre,
+        'idPrixMenu': serializeParam(
+          _idPrixMenu,
           ParamType.int,
         ),
         'typePrix': serializeParam(
@@ -115,20 +95,16 @@ class PrixChambresStruct extends BaseStruct {
           _montantAriary,
           ParamType.double,
         ),
-        'idTypeChambre': serializeParam(
-          _idTypeChambre,
-          ParamType.int,
-        ),
         'idEtablissement': serializeParam(
           _idEtablissement,
           ParamType.int,
         ),
       }.withoutNulls;
 
-  static PrixChambresStruct fromSerializableMap(Map<String, dynamic> data) =>
-      PrixChambresStruct(
-        idPrixChambre: deserializeParam(
-          data['idPrixChambre'],
+  static PrixMenuStruct fromSerializableMap(Map<String, dynamic> data) =>
+      PrixMenuStruct(
+        idPrixMenu: deserializeParam(
+          data['idPrixMenu'],
           ParamType.int,
           false,
         ),
@@ -142,11 +118,6 @@ class PrixChambresStruct extends BaseStruct {
           ParamType.double,
           false,
         ),
-        idTypeChambre: deserializeParam(
-          data['idTypeChambre'],
-          ParamType.int,
-          false,
-        ),
         idEtablissement: deserializeParam(
           data['idEtablissement'],
           ParamType.int,
@@ -155,8 +126,8 @@ class PrixChambresStruct extends BaseStruct {
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
-        'idPrixChambre': debugSerializeParam(
-          idPrixChambre,
+        'idPrixMenu': debugSerializeParam(
+          idPrixMenu,
           ParamType.int,
           name: 'int',
           nullable: false,
@@ -173,12 +144,6 @@ class PrixChambresStruct extends BaseStruct {
           name: 'double',
           nullable: false,
         ),
-        'idTypeChambre': debugSerializeParam(
-          idTypeChambre,
-          ParamType.int,
-          name: 'int',
-          nullable: false,
-        ),
         'idEtablissement': debugSerializeParam(
           idEtablissement,
           ParamType.int,
@@ -188,34 +153,31 @@ class PrixChambresStruct extends BaseStruct {
       };
 
   @override
-  String toString() => 'PrixChambresStruct(${toMap()})';
+  String toString() => 'PrixMenuStruct(${toMap()})';
 
   @override
   bool operator ==(Object other) {
-    return other is PrixChambresStruct &&
-        idPrixChambre == other.idPrixChambre &&
+    return other is PrixMenuStruct &&
+        idPrixMenu == other.idPrixMenu &&
         typePrix == other.typePrix &&
         montantAriary == other.montantAriary &&
-        idTypeChambre == other.idTypeChambre &&
         idEtablissement == other.idEtablissement;
   }
 
   @override
-  int get hashCode => const ListEquality().hash(
-      [idPrixChambre, typePrix, montantAriary, idTypeChambre, idEtablissement]);
+  int get hashCode => const ListEquality()
+      .hash([idPrixMenu, typePrix, montantAriary, idEtablissement]);
 }
 
-PrixChambresStruct createPrixChambresStruct({
-  int? idPrixChambre,
+PrixMenuStruct createPrixMenuStruct({
+  int? idPrixMenu,
   String? typePrix,
   double? montantAriary,
-  int? idTypeChambre,
   int? idEtablissement,
 }) =>
-    PrixChambresStruct(
-      idPrixChambre: idPrixChambre,
+    PrixMenuStruct(
+      idPrixMenu: idPrixMenu,
       typePrix: typePrix,
       montantAriary: montantAriary,
-      idTypeChambre: idTypeChambre,
       idEtablissement: idEtablissement,
     );
