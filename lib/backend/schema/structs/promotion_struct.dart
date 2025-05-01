@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class PromotionStruct extends BaseStruct {
   PromotionStruct({
+    int? id,
     int? idPromotion,
     String? nomPromotion,
     String? descriptionPromotion,
@@ -18,7 +19,9 @@ class PromotionStruct extends BaseStruct {
     String? idTypePromotion,
     TypePromotionStruct? typePromotion,
     int? idEtablissement,
-  })  : _idPromotion = idPromotion,
+    List<LinkStruct>? links,
+  })  : _id = id,
+        _idPromotion = idPromotion,
         _nomPromotion = nomPromotion,
         _descriptionPromotion = descriptionPromotion,
         _dateDebutPromotion = dateDebutPromotion,
@@ -28,7 +31,20 @@ class PromotionStruct extends BaseStruct {
         _pourcentageReduction = pourcentageReduction,
         _idTypePromotion = idTypePromotion,
         _typePromotion = typePromotion,
-        _idEtablissement = idEtablissement;
+        _idEtablissement = idEtablissement,
+        _links = links != null ? LoggableList(links) : null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
 
   // "idPromotion" field.
   int? _idPromotion;
@@ -154,7 +170,28 @@ class PromotionStruct extends BaseStruct {
 
   bool hasIdEtablissement() => _idEtablissement != null;
 
+  // "links" field.
+  LoggableList<LinkStruct>? _links;
+  List<LinkStruct> get links =>
+      (_links ?? LoggableList(const []))..logger = logger;
+  set links(List<LinkStruct>? val) {
+    if (val != null) {
+      _links = LoggableList(val);
+    } else {
+      _links = null;
+    }
+    debugLog();
+  }
+
+  void updateLinks(Function(List<LinkStruct>) updateFn) {
+    updateFn(_links ??= LoggableList([]));
+    debugLog();
+  }
+
+  bool hasLinks() => _links != null;
+
   static PromotionStruct fromMap(Map<String, dynamic> data) => PromotionStruct(
+        id: castToType<int>(data['id']),
         idPromotion: castToType<int>(data['idPromotion']),
         nomPromotion: data['nomPromotion'] as String?,
         descriptionPromotion: data['descriptionPromotion'] as String?,
@@ -168,6 +205,10 @@ class PromotionStruct extends BaseStruct {
             ? data['typePromotion']
             : TypePromotionStruct.maybeFromMap(data['typePromotion']),
         idEtablissement: castToType<int>(data['idEtablissement']),
+        links: getStructList(
+          data['links'],
+          LinkStruct.fromMap,
+        ),
       );
 
   static PromotionStruct? maybeFromMap(dynamic data) => data is Map
@@ -175,6 +216,7 @@ class PromotionStruct extends BaseStruct {
       : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
         'idPromotion': _idPromotion,
         'nomPromotion': _nomPromotion,
         'descriptionPromotion': _descriptionPromotion,
@@ -186,10 +228,15 @@ class PromotionStruct extends BaseStruct {
         'idTypePromotion': _idTypePromotion,
         'typePromotion': _typePromotion?.toMap(),
         'idEtablissement': _idEtablissement,
+        'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
         'idPromotion': serializeParam(
           _idPromotion,
           ParamType.int,
@@ -234,10 +281,20 @@ class PromotionStruct extends BaseStruct {
           _idEtablissement,
           ParamType.int,
         ),
+        'links': serializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+        ),
       }.withoutNulls;
 
   static PromotionStruct fromSerializableMap(Map<String, dynamic> data) =>
       PromotionStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
         idPromotion: deserializeParam(
           data['idPromotion'],
           ParamType.int,
@@ -294,9 +351,21 @@ class PromotionStruct extends BaseStruct {
           ParamType.int,
           false,
         ),
+        links: deserializeStructParam<LinkStruct>(
+          data['links'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: LinkStruct.fromSerializableMap,
+        ),
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'idPromotion': debugSerializeParam(
           idPromotion,
           ParamType.int,
@@ -363,6 +432,13 @@ class PromotionStruct extends BaseStruct {
           name: 'int',
           nullable: false,
         ),
+        'links': debugSerializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Link',
+          nullable: false,
+        ),
       };
 
   @override
@@ -370,7 +446,9 @@ class PromotionStruct extends BaseStruct {
 
   @override
   bool operator ==(Object other) {
+    const listEquality = ListEquality();
     return other is PromotionStruct &&
+        id == other.id &&
         idPromotion == other.idPromotion &&
         nomPromotion == other.nomPromotion &&
         descriptionPromotion == other.descriptionPromotion &&
@@ -381,11 +459,13 @@ class PromotionStruct extends BaseStruct {
         pourcentageReduction == other.pourcentageReduction &&
         idTypePromotion == other.idTypePromotion &&
         typePromotion == other.typePromotion &&
-        idEtablissement == other.idEtablissement;
+        idEtablissement == other.idEtablissement &&
+        listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode => const ListEquality().hash([
+        id,
         idPromotion,
         nomPromotion,
         descriptionPromotion,
@@ -396,11 +476,13 @@ class PromotionStruct extends BaseStruct {
         pourcentageReduction,
         idTypePromotion,
         typePromotion,
-        idEtablissement
+        idEtablissement,
+        links
       ]);
 }
 
 PromotionStruct createPromotionStruct({
+  int? id,
   int? idPromotion,
   String? nomPromotion,
   String? descriptionPromotion,
@@ -414,6 +496,7 @@ PromotionStruct createPromotionStruct({
   int? idEtablissement,
 }) =>
     PromotionStruct(
+      id: id,
       idPromotion: idPromotion,
       nomPromotion: nomPromotion,
       descriptionPromotion: descriptionPromotion,

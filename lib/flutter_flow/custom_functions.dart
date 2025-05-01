@@ -1,0 +1,50 @@
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:timeago/timeago.dart' as timeago;
+import 'lat_lng.dart';
+import 'place.dart';
+import 'uploaded_file.dart';
+import '/backend/schema/structs/index.dart';
+
+String formatPriceFunction(double? montant) {
+  if (montant == null) return '';
+
+  // Formater les nombres avec des points comme séparateurs de milliers
+  String minFormatted = montant.toStringAsFixed(0).replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.');
+
+  // Retourner la chaîne formatée
+  return "$minFormatted Ar";
+}
+
+double? toDoubleFunction(String? value) {
+  return double.tryParse(value ?? '');
+}
+
+int? toIntFunction(String? value) {
+  return int.tryParse(value ?? '');
+}
+
+List<TypeCuisineStruct> toListCuisineFunction(List<int> ids) {
+  return ids.map((e) => TypeCuisineStruct(idTypeCuisine: e)).toList();
+}
+
+List<TypeChambreStruct> toListTypeChambreFunction(List<int> ids) {
+  return ids.map((e) => TypeChambreStruct(idTypeChambre: e)).toList();
+}
+
+List<PrixMenuStruct> toListPrixMenuFunction(List<int> ids) {
+  return ids.map((e) => PrixMenuStruct(idPrixMenu: e)).toList();
+}
+
+List<PrixPlatStruct> toListPrixPlatFunction(List<int> ids) {
+  return ids.map((e) => PrixPlatStruct(idPrixPlat: e)).toList();
+}
+
+List<PromotionStruct> toListPromotionFunction(List<int> ids) {
+  return ids.map((e) => PromotionStruct(idPromotion: e)).toList();
+}

@@ -7,14 +7,30 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class PrixPlatStruct extends BaseStruct {
   PrixPlatStruct({
+    int? id,
     int? idPrixPlat,
     String? typePrix,
     double? montantAriary,
     int? idEtablissement,
-  })  : _idPrixPlat = idPrixPlat,
+    List<LinkStruct>? links,
+  })  : _id = id,
+        _idPrixPlat = idPrixPlat,
         _typePrix = typePrix,
         _montantAriary = montantAriary,
-        _idEtablissement = idEtablissement;
+        _idEtablissement = idEtablissement,
+        _links = links != null ? LoggableList(links) : null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
 
   // "idPrixPlat" field.
   int? _idPrixPlat;
@@ -64,25 +80,56 @@ class PrixPlatStruct extends BaseStruct {
 
   bool hasIdEtablissement() => _idEtablissement != null;
 
+  // "links" field.
+  LoggableList<LinkStruct>? _links;
+  List<LinkStruct> get links =>
+      (_links ?? LoggableList(const []))..logger = logger;
+  set links(List<LinkStruct>? val) {
+    if (val != null) {
+      _links = LoggableList(val);
+    } else {
+      _links = null;
+    }
+    debugLog();
+  }
+
+  void updateLinks(Function(List<LinkStruct>) updateFn) {
+    updateFn(_links ??= LoggableList([]));
+    debugLog();
+  }
+
+  bool hasLinks() => _links != null;
+
   static PrixPlatStruct fromMap(Map<String, dynamic> data) => PrixPlatStruct(
+        id: castToType<int>(data['id']),
         idPrixPlat: castToType<int>(data['idPrixPlat']),
         typePrix: data['typePrix'] as String?,
         montantAriary: castToType<double>(data['montantAriary']),
         idEtablissement: castToType<int>(data['idEtablissement']),
+        links: getStructList(
+          data['links'],
+          LinkStruct.fromMap,
+        ),
       );
 
   static PrixPlatStruct? maybeFromMap(dynamic data) =>
       data is Map ? PrixPlatStruct.fromMap(data.cast<String, dynamic>()) : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
         'idPrixPlat': _idPrixPlat,
         'typePrix': _typePrix,
         'montantAriary': _montantAriary,
         'idEtablissement': _idEtablissement,
+        'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
         'idPrixPlat': serializeParam(
           _idPrixPlat,
           ParamType.int,
@@ -99,10 +146,20 @@ class PrixPlatStruct extends BaseStruct {
           _idEtablissement,
           ParamType.int,
         ),
+        'links': serializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+        ),
       }.withoutNulls;
 
   static PrixPlatStruct fromSerializableMap(Map<String, dynamic> data) =>
       PrixPlatStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
         idPrixPlat: deserializeParam(
           data['idPrixPlat'],
           ParamType.int,
@@ -123,9 +180,21 @@ class PrixPlatStruct extends BaseStruct {
           ParamType.int,
           false,
         ),
+        links: deserializeStructParam<LinkStruct>(
+          data['links'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: LinkStruct.fromSerializableMap,
+        ),
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'idPrixPlat': debugSerializeParam(
           idPrixPlat,
           ParamType.int,
@@ -150,6 +219,13 @@ class PrixPlatStruct extends BaseStruct {
           name: 'int',
           nullable: false,
         ),
+        'links': debugSerializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Link',
+          nullable: false,
+        ),
       };
 
   @override
@@ -157,25 +233,30 @@ class PrixPlatStruct extends BaseStruct {
 
   @override
   bool operator ==(Object other) {
+    const listEquality = ListEquality();
     return other is PrixPlatStruct &&
+        id == other.id &&
         idPrixPlat == other.idPrixPlat &&
         typePrix == other.typePrix &&
         montantAriary == other.montantAriary &&
-        idEtablissement == other.idEtablissement;
+        idEtablissement == other.idEtablissement &&
+        listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode => const ListEquality()
-      .hash([idPrixPlat, typePrix, montantAriary, idEtablissement]);
+      .hash([id, idPrixPlat, typePrix, montantAriary, idEtablissement, links]);
 }
 
 PrixPlatStruct createPrixPlatStruct({
+  int? id,
   int? idPrixPlat,
   String? typePrix,
   double? montantAriary,
   int? idEtablissement,
 }) =>
     PrixPlatStruct(
+      id: id,
       idPrixPlat: idPrixPlat,
       typePrix: typePrix,
       montantAriary: montantAriary,

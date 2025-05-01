@@ -7,19 +7,35 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class TypeChambreStruct extends BaseStruct {
   TypeChambreStruct({
+    int? id,
     int? idTypeChambre,
     String? nomTypeChambre,
     String? descriptionTypeChambre,
     List<PrixChambreStruct>? prixChambres,
     String? imageTypeChambre,
     int? idEtablissement,
-  })  : _idTypeChambre = idTypeChambre,
+    List<LinkStruct>? links,
+  })  : _id = id,
+        _idTypeChambre = idTypeChambre,
         _nomTypeChambre = nomTypeChambre,
         _descriptionTypeChambre = descriptionTypeChambre,
         _prixChambres =
             prixChambres != null ? LoggableList(prixChambres) : null,
         _imageTypeChambre = imageTypeChambre,
-        _idEtablissement = idEtablissement;
+        _idEtablissement = idEtablissement,
+        _links = links != null ? LoggableList(links) : null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
 
   // "idTypeChambre" field.
   int? _idTypeChambre;
@@ -97,8 +113,29 @@ class TypeChambreStruct extends BaseStruct {
 
   bool hasIdEtablissement() => _idEtablissement != null;
 
+  // "links" field.
+  LoggableList<LinkStruct>? _links;
+  List<LinkStruct> get links =>
+      (_links ?? LoggableList(const []))..logger = logger;
+  set links(List<LinkStruct>? val) {
+    if (val != null) {
+      _links = LoggableList(val);
+    } else {
+      _links = null;
+    }
+    debugLog();
+  }
+
+  void updateLinks(Function(List<LinkStruct>) updateFn) {
+    updateFn(_links ??= LoggableList([]));
+    debugLog();
+  }
+
+  bool hasLinks() => _links != null;
+
   static TypeChambreStruct fromMap(Map<String, dynamic> data) =>
       TypeChambreStruct(
+        id: castToType<int>(data['id']),
         idTypeChambre: castToType<int>(data['idTypeChambre']),
         nomTypeChambre: data['nomTypeChambre'] as String?,
         descriptionTypeChambre: data['descriptionTypeChambre'] as String?,
@@ -108,6 +145,10 @@ class TypeChambreStruct extends BaseStruct {
         ),
         imageTypeChambre: data['imageTypeChambre'] as String?,
         idEtablissement: castToType<int>(data['idEtablissement']),
+        links: getStructList(
+          data['links'],
+          LinkStruct.fromMap,
+        ),
       );
 
   static TypeChambreStruct? maybeFromMap(dynamic data) => data is Map
@@ -115,16 +156,22 @@ class TypeChambreStruct extends BaseStruct {
       : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
         'idTypeChambre': _idTypeChambre,
         'nomTypeChambre': _nomTypeChambre,
         'descriptionTypeChambre': _descriptionTypeChambre,
         'prixChambres': _prixChambres?.map((e) => e.toMap()).toList(),
         'imageTypeChambre': _imageTypeChambre,
         'idEtablissement': _idEtablissement,
+        'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
         'idTypeChambre': serializeParam(
           _idTypeChambre,
           ParamType.int,
@@ -150,10 +197,20 @@ class TypeChambreStruct extends BaseStruct {
           _idEtablissement,
           ParamType.int,
         ),
+        'links': serializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+        ),
       }.withoutNulls;
 
   static TypeChambreStruct fromSerializableMap(Map<String, dynamic> data) =>
       TypeChambreStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
         idTypeChambre: deserializeParam(
           data['idTypeChambre'],
           ParamType.int,
@@ -185,9 +242,21 @@ class TypeChambreStruct extends BaseStruct {
           ParamType.int,
           false,
         ),
+        links: deserializeStructParam<LinkStruct>(
+          data['links'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: LinkStruct.fromSerializableMap,
+        ),
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'idTypeChambre': debugSerializeParam(
           idTypeChambre,
           ParamType.int,
@@ -225,6 +294,13 @@ class TypeChambreStruct extends BaseStruct {
           name: 'int',
           nullable: false,
         ),
+        'links': debugSerializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Link',
+          nullable: false,
+        ),
       };
 
   @override
@@ -234,26 +310,31 @@ class TypeChambreStruct extends BaseStruct {
   bool operator ==(Object other) {
     const listEquality = ListEquality();
     return other is TypeChambreStruct &&
+        id == other.id &&
         idTypeChambre == other.idTypeChambre &&
         nomTypeChambre == other.nomTypeChambre &&
         descriptionTypeChambre == other.descriptionTypeChambre &&
         listEquality.equals(prixChambres, other.prixChambres) &&
         imageTypeChambre == other.imageTypeChambre &&
-        idEtablissement == other.idEtablissement;
+        idEtablissement == other.idEtablissement &&
+        listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode => const ListEquality().hash([
+        id,
         idTypeChambre,
         nomTypeChambre,
         descriptionTypeChambre,
         prixChambres,
         imageTypeChambre,
-        idEtablissement
+        idEtablissement,
+        links
       ]);
 }
 
 TypeChambreStruct createTypeChambreStruct({
+  int? id,
   int? idTypeChambre,
   String? nomTypeChambre,
   String? descriptionTypeChambre,
@@ -261,6 +342,7 @@ TypeChambreStruct createTypeChambreStruct({
   int? idEtablissement,
 }) =>
     TypeChambreStruct(
+      id: id,
       idTypeChambre: idTypeChambre,
       nomTypeChambre: nomTypeChambre,
       descriptionTypeChambre: descriptionTypeChambre,

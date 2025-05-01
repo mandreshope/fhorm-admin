@@ -7,10 +7,38 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class RegionStruct extends BaseStruct {
   RegionStruct({
+    int? id,
+    int? idRegion,
     String? nomRegion,
     List<LinkStruct>? links,
-  })  : _nomRegion = nomRegion,
+  })  : _id = id,
+        _idRegion = idRegion,
+        _nomRegion = nomRegion,
         _links = links != null ? LoggableList(links) : null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
+
+  // "idRegion" field.
+  int? _idRegion;
+  int get idRegion => _idRegion ?? 0;
+  set idRegion(int? val) {
+    _idRegion = val;
+    debugLog();
+  }
+
+  void incrementIdRegion(int amount) => idRegion = idRegion + amount;
+
+  bool hasIdRegion() => _idRegion != null;
 
   // "nomRegion" field.
   String? _nomRegion;
@@ -43,6 +71,8 @@ class RegionStruct extends BaseStruct {
   bool hasLinks() => _links != null;
 
   static RegionStruct fromMap(Map<String, dynamic> data) => RegionStruct(
+        id: castToType<int>(data['id']),
+        idRegion: castToType<int>(data['idRegion']),
         nomRegion: data['nomRegion'] as String?,
         links: getStructList(
           data['links'],
@@ -54,12 +84,22 @@ class RegionStruct extends BaseStruct {
       data is Map ? RegionStruct.fromMap(data.cast<String, dynamic>()) : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
+        'idRegion': _idRegion,
         'nomRegion': _nomRegion,
         'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
+        'idRegion': serializeParam(
+          _idRegion,
+          ParamType.int,
+        ),
         'nomRegion': serializeParam(
           _nomRegion,
           ParamType.String,
@@ -73,6 +113,16 @@ class RegionStruct extends BaseStruct {
 
   static RegionStruct fromSerializableMap(Map<String, dynamic> data) =>
       RegionStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
+        idRegion: deserializeParam(
+          data['idRegion'],
+          ParamType.int,
+          false,
+        ),
         nomRegion: deserializeParam(
           data['nomRegion'],
           ParamType.String,
@@ -87,6 +137,18 @@ class RegionStruct extends BaseStruct {
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
+        'idRegion': debugSerializeParam(
+          idRegion,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'nomRegion': debugSerializeParam(
           nomRegion,
           ParamType.String,
@@ -109,17 +171,24 @@ class RegionStruct extends BaseStruct {
   bool operator ==(Object other) {
     const listEquality = ListEquality();
     return other is RegionStruct &&
+        id == other.id &&
+        idRegion == other.idRegion &&
         nomRegion == other.nomRegion &&
         listEquality.equals(links, other.links);
   }
 
   @override
-  int get hashCode => const ListEquality().hash([nomRegion, links]);
+  int get hashCode =>
+      const ListEquality().hash([id, idRegion, nomRegion, links]);
 }
 
 RegionStruct createRegionStruct({
+  int? id,
+  int? idRegion,
   String? nomRegion,
 }) =>
     RegionStruct(
+      id: id,
+      idRegion: idRegion,
       nomRegion: nomRegion,
     );

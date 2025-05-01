@@ -3,6 +3,7 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom actions
+import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
@@ -17,12 +18,10 @@ class AuthInterceptor extends FFApiInterceptor {
     // Perform any necessary calls or modifications to the [options] before
     // the API call is made.
     final hasToken = FFAppState().token != null && FFAppState().token != '';
-    debugPrint('FFAppState().token: ${FFAppState().token}');
     if (hasToken) {
       debugPrint('hasToken: $hasToken');
       options.headers['Authorization'] = 'Bearer ${FFAppState().token}';
     }
-    debugPrint('headers: ${options.headers}');
     return options;
   }
 

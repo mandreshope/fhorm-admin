@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class EtablissementStruct extends BaseStruct {
   EtablissementStruct({
+    int? id,
     int? idEtablissement,
     String? nomEtablissement,
     String? adresseEtablissement,
@@ -24,12 +25,14 @@ class EtablissementStruct extends BaseStruct {
     int? nombreEtoile,
     CategorieEtablissementStruct? categorieEtablissement,
     RegionStruct? region,
-    List<TypesCuisineStruct>? typesCuisine,
+    List<TypeCuisineStruct>? typesCuisine,
     List<TypeChambreStruct>? typeChambre,
     List<PrixMenuStruct>? prixMenus,
     List<PrixPlatStruct>? prixPlats,
     List<PromotionStruct>? promotions,
-  })  : _idEtablissement = idEtablissement,
+    List<LinkStruct>? links,
+  })  : _id = id,
+        _idEtablissement = idEtablissement,
         _nomEtablissement = nomEtablissement,
         _adresseEtablissement = adresseEtablissement,
         _telephoneEtablissement = telephoneEtablissement,
@@ -51,7 +54,20 @@ class EtablissementStruct extends BaseStruct {
         _typeChambre = typeChambre != null ? LoggableList(typeChambre) : null,
         _prixMenus = prixMenus != null ? LoggableList(prixMenus) : null,
         _prixPlats = prixPlats != null ? LoggableList(prixPlats) : null,
-        _promotions = promotions != null ? LoggableList(promotions) : null;
+        _promotions = promotions != null ? LoggableList(promotions) : null,
+        _links = links != null ? LoggableList(links) : null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
 
   // "idEtablissement" field.
   int? _idEtablissement;
@@ -252,10 +268,10 @@ class EtablissementStruct extends BaseStruct {
   bool hasRegion() => _region != null;
 
   // "typesCuisine" field.
-  LoggableList<TypesCuisineStruct>? _typesCuisine;
-  List<TypesCuisineStruct> get typesCuisine =>
+  LoggableList<TypeCuisineStruct>? _typesCuisine;
+  List<TypeCuisineStruct> get typesCuisine =>
       (_typesCuisine ?? LoggableList(const []))..logger = logger;
-  set typesCuisine(List<TypesCuisineStruct>? val) {
+  set typesCuisine(List<TypeCuisineStruct>? val) {
     if (val != null) {
       _typesCuisine = LoggableList(val);
     } else {
@@ -264,7 +280,7 @@ class EtablissementStruct extends BaseStruct {
     debugLog();
   }
 
-  void updateTypesCuisine(Function(List<TypesCuisineStruct>) updateFn) {
+  void updateTypesCuisine(Function(List<TypeCuisineStruct>) updateFn) {
     updateFn(_typesCuisine ??= LoggableList([]));
     debugLog();
   }
@@ -351,8 +367,29 @@ class EtablissementStruct extends BaseStruct {
 
   bool hasPromotions() => _promotions != null;
 
+  // "links" field.
+  LoggableList<LinkStruct>? _links;
+  List<LinkStruct> get links =>
+      (_links ?? LoggableList(const []))..logger = logger;
+  set links(List<LinkStruct>? val) {
+    if (val != null) {
+      _links = LoggableList(val);
+    } else {
+      _links = null;
+    }
+    debugLog();
+  }
+
+  void updateLinks(Function(List<LinkStruct>) updateFn) {
+    updateFn(_links ??= LoggableList([]));
+    debugLog();
+  }
+
+  bool hasLinks() => _links != null;
+
   static EtablissementStruct fromMap(Map<String, dynamic> data) =>
       EtablissementStruct(
+        id: castToType<int>(data['id']),
         idEtablissement: castToType<int>(data['idEtablissement']),
         nomEtablissement: data['nomEtablissement'] as String?,
         adresseEtablissement: data['adresseEtablissement'] as String?,
@@ -381,7 +418,7 @@ class EtablissementStruct extends BaseStruct {
             : RegionStruct.maybeFromMap(data['region']),
         typesCuisine: getStructList(
           data['typesCuisine'],
-          TypesCuisineStruct.fromMap,
+          TypeCuisineStruct.fromMap,
         ),
         typeChambre: getStructList(
           data['typeChambre'],
@@ -399,6 +436,10 @@ class EtablissementStruct extends BaseStruct {
           data['promotions'],
           PromotionStruct.fromMap,
         ),
+        links: getStructList(
+          data['links'],
+          LinkStruct.fromMap,
+        ),
       );
 
   static EtablissementStruct? maybeFromMap(dynamic data) => data is Map
@@ -406,6 +447,7 @@ class EtablissementStruct extends BaseStruct {
       : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
         'idEtablissement': _idEtablissement,
         'nomEtablissement': _nomEtablissement,
         'adresseEtablissement': _adresseEtablissement,
@@ -428,10 +470,15 @@ class EtablissementStruct extends BaseStruct {
         'prixMenus': _prixMenus?.map((e) => e.toMap()).toList(),
         'prixPlats': _prixPlats?.map((e) => e.toMap()).toList(),
         'promotions': _promotions?.map((e) => e.toMap()).toList(),
+        'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
         'idEtablissement': serializeParam(
           _idEtablissement,
           ParamType.int,
@@ -525,10 +572,20 @@ class EtablissementStruct extends BaseStruct {
           ParamType.DataStruct,
           isList: true,
         ),
+        'links': serializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+        ),
       }.withoutNulls;
 
   static EtablissementStruct fromSerializableMap(Map<String, dynamic> data) =>
       EtablissementStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
         idEtablissement: deserializeParam(
           data['idEtablissement'],
           ParamType.int,
@@ -616,11 +673,11 @@ class EtablissementStruct extends BaseStruct {
           false,
           structBuilder: RegionStruct.fromSerializableMap,
         ),
-        typesCuisine: deserializeStructParam<TypesCuisineStruct>(
+        typesCuisine: deserializeStructParam<TypeCuisineStruct>(
           data['typesCuisine'],
           ParamType.DataStruct,
           true,
-          structBuilder: TypesCuisineStruct.fromSerializableMap,
+          structBuilder: TypeCuisineStruct.fromSerializableMap,
         ),
         typeChambre: deserializeStructParam<TypeChambreStruct>(
           data['typeChambre'],
@@ -646,9 +703,21 @@ class EtablissementStruct extends BaseStruct {
           true,
           structBuilder: PromotionStruct.fromSerializableMap,
         ),
+        links: deserializeStructParam<LinkStruct>(
+          data['links'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: LinkStruct.fromSerializableMap,
+        ),
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'idEtablissement': debugSerializeParam(
           idEtablissement,
           ParamType.int,
@@ -755,7 +824,7 @@ class EtablissementStruct extends BaseStruct {
           _typesCuisine,
           ParamType.DataStruct,
           isList: true,
-          name: 'TypesCuisine',
+          name: 'TypeCuisine',
           nullable: false,
         ),
         'typeChambre': debugSerializeParam(
@@ -786,6 +855,13 @@ class EtablissementStruct extends BaseStruct {
           name: 'Promotion',
           nullable: false,
         ),
+        'links': debugSerializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Link',
+          nullable: false,
+        ),
       };
 
   @override
@@ -795,6 +871,7 @@ class EtablissementStruct extends BaseStruct {
   bool operator ==(Object other) {
     const listEquality = ListEquality();
     return other is EtablissementStruct &&
+        id == other.id &&
         idEtablissement == other.idEtablissement &&
         nomEtablissement == other.nomEtablissement &&
         adresseEtablissement == other.adresseEtablissement &&
@@ -816,11 +893,13 @@ class EtablissementStruct extends BaseStruct {
         listEquality.equals(typeChambre, other.typeChambre) &&
         listEquality.equals(prixMenus, other.prixMenus) &&
         listEquality.equals(prixPlats, other.prixPlats) &&
-        listEquality.equals(promotions, other.promotions);
+        listEquality.equals(promotions, other.promotions) &&
+        listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode => const ListEquality().hash([
+        id,
         idEtablissement,
         nomEtablissement,
         adresseEtablissement,
@@ -842,11 +921,13 @@ class EtablissementStruct extends BaseStruct {
         typeChambre,
         prixMenus,
         prixPlats,
-        promotions
+        promotions,
+        links
       ]);
 }
 
 EtablissementStruct createEtablissementStruct({
+  int? id,
   int? idEtablissement,
   String? nomEtablissement,
   String? adresseEtablissement,
@@ -866,6 +947,7 @@ EtablissementStruct createEtablissementStruct({
   RegionStruct? region,
 }) =>
     EtablissementStruct(
+      id: id,
       idEtablissement: idEtablissement,
       nomEtablissement: nomEtablissement,
       adresseEtablissement: adresseEtablissement,

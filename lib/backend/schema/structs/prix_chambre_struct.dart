@@ -7,16 +7,30 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class PrixChambreStruct extends BaseStruct {
   PrixChambreStruct({
+    int? id,
     int? idPrixChambre,
     String? typePrix,
     double? montantAriary,
     int? idTypeChambre,
     int? idEtablissement,
-  })  : _idPrixChambre = idPrixChambre,
+  })  : _id = id,
+        _idPrixChambre = idPrixChambre,
         _typePrix = typePrix,
         _montantAriary = montantAriary,
         _idTypeChambre = idTypeChambre,
         _idEtablissement = idEtablissement;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
 
   // "idPrixChambre" field.
   int? _idPrixChambre;
@@ -82,6 +96,7 @@ class PrixChambreStruct extends BaseStruct {
 
   static PrixChambreStruct fromMap(Map<String, dynamic> data) =>
       PrixChambreStruct(
+        id: castToType<int>(data['id']),
         idPrixChambre: castToType<int>(data['idPrixChambre']),
         typePrix: data['typePrix'] as String?,
         montantAriary: castToType<double>(data['montantAriary']),
@@ -94,6 +109,7 @@ class PrixChambreStruct extends BaseStruct {
       : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
         'idPrixChambre': _idPrixChambre,
         'typePrix': _typePrix,
         'montantAriary': _montantAriary,
@@ -103,6 +119,10 @@ class PrixChambreStruct extends BaseStruct {
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
         'idPrixChambre': serializeParam(
           _idPrixChambre,
           ParamType.int,
@@ -127,6 +147,11 @@ class PrixChambreStruct extends BaseStruct {
 
   static PrixChambreStruct fromSerializableMap(Map<String, dynamic> data) =>
       PrixChambreStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
         idPrixChambre: deserializeParam(
           data['idPrixChambre'],
           ParamType.int,
@@ -155,6 +180,12 @@ class PrixChambreStruct extends BaseStruct {
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'idPrixChambre': debugSerializeParam(
           idPrixChambre,
           ParamType.int,
@@ -193,6 +224,7 @@ class PrixChambreStruct extends BaseStruct {
   @override
   bool operator ==(Object other) {
     return other is PrixChambreStruct &&
+        id == other.id &&
         idPrixChambre == other.idPrixChambre &&
         typePrix == other.typePrix &&
         montantAriary == other.montantAriary &&
@@ -201,11 +233,18 @@ class PrixChambreStruct extends BaseStruct {
   }
 
   @override
-  int get hashCode => const ListEquality().hash(
-      [idPrixChambre, typePrix, montantAriary, idTypeChambre, idEtablissement]);
+  int get hashCode => const ListEquality().hash([
+        id,
+        idPrixChambre,
+        typePrix,
+        montantAriary,
+        idTypeChambre,
+        idEtablissement
+      ]);
 }
 
 PrixChambreStruct createPrixChambreStruct({
+  int? id,
   int? idPrixChambre,
   String? typePrix,
   double? montantAriary,
@@ -213,6 +252,7 @@ PrixChambreStruct createPrixChambreStruct({
   int? idEtablissement,
 }) =>
     PrixChambreStruct(
+      id: id,
       idPrixChambre: idPrixChambre,
       typePrix: typePrix,
       montantAriary: montantAriary,

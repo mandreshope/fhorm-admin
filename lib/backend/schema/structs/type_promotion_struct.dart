@@ -7,12 +7,26 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class TypePromotionStruct extends BaseStruct {
   TypePromotionStruct({
+    int? id,
     int? idTypePromotion,
     String? nomTypePromotion,
     String? descriptionTypePromotion,
-  })  : _idTypePromotion = idTypePromotion,
+  })  : _id = id,
+        _idTypePromotion = idTypePromotion,
         _nomTypePromotion = nomTypePromotion,
         _descriptionTypePromotion = descriptionTypePromotion;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
 
   // "idTypePromotion" field.
   int? _idTypePromotion;
@@ -49,6 +63,7 @@ class TypePromotionStruct extends BaseStruct {
 
   static TypePromotionStruct fromMap(Map<String, dynamic> data) =>
       TypePromotionStruct(
+        id: castToType<int>(data['id']),
         idTypePromotion: castToType<int>(data['idTypePromotion']),
         nomTypePromotion: data['nomTypePromotion'] as String?,
         descriptionTypePromotion: data['descriptionTypePromotion'] as String?,
@@ -59,6 +74,7 @@ class TypePromotionStruct extends BaseStruct {
       : null;
 
   Map<String, dynamic> toMap() => {
+        'id': _id,
         'idTypePromotion': _idTypePromotion,
         'nomTypePromotion': _nomTypePromotion,
         'descriptionTypePromotion': _descriptionTypePromotion,
@@ -66,6 +82,10 @@ class TypePromotionStruct extends BaseStruct {
 
   @override
   Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
         'idTypePromotion': serializeParam(
           _idTypePromotion,
           ParamType.int,
@@ -82,6 +102,11 @@ class TypePromotionStruct extends BaseStruct {
 
   static TypePromotionStruct fromSerializableMap(Map<String, dynamic> data) =>
       TypePromotionStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
         idTypePromotion: deserializeParam(
           data['idTypePromotion'],
           ParamType.int,
@@ -100,6 +125,12 @@ class TypePromotionStruct extends BaseStruct {
       );
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
         'idTypePromotion': debugSerializeParam(
           idTypePromotion,
           ParamType.int,
@@ -126,6 +157,7 @@ class TypePromotionStruct extends BaseStruct {
   @override
   bool operator ==(Object other) {
     return other is TypePromotionStruct &&
+        id == other.id &&
         idTypePromotion == other.idTypePromotion &&
         nomTypePromotion == other.nomTypePromotion &&
         descriptionTypePromotion == other.descriptionTypePromotion;
@@ -133,15 +165,17 @@ class TypePromotionStruct extends BaseStruct {
 
   @override
   int get hashCode => const ListEquality()
-      .hash([idTypePromotion, nomTypePromotion, descriptionTypePromotion]);
+      .hash([id, idTypePromotion, nomTypePromotion, descriptionTypePromotion]);
 }
 
 TypePromotionStruct createTypePromotionStruct({
+  int? id,
   int? idTypePromotion,
   String? nomTypePromotion,
   String? descriptionTypePromotion,
 }) =>
     TypePromotionStruct(
+      id: id,
       idTypePromotion: idTypePromotion,
       nomTypePromotion: nomTypePromotion,
       descriptionTypePromotion: descriptionTypePromotion,

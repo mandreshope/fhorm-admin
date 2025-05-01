@@ -8,3 +8,4 @@ export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
 export 'get_prix_plats_api_action.dart' show getPrixPlatsApiAction;
 export 'get_promotions_api_action.dart' show getPromotionsApiAction;
+export 'add_etablissement_api_action.dart' show addEtablissementApiAction;

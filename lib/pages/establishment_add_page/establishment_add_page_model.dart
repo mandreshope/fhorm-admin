@@ -1,8 +1,6 @@
 import '/backend/schema/structs/index.dart';
 import '/components/back_button/back_button_widget.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
-import '/components/dropdown_field_component/dropdown_field_component_widget.dart';
-import '/components/dropdown_multi_select_field_component/dropdown_multi_select_field_component_widget.dart';
 import '/components/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
@@ -17,6 +15,7 @@ import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'establishment_add_page_widget.dart' show EstablishmentAddPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -96,6 +95,85 @@ class EstablishmentAddPageModel
     debugLogWidgetClass(this);
   }
 
+  CategorieEtablissementPageStruct? _categoriesState;
+  set categoriesState(CategorieEtablissementPageStruct? value) {
+    _categoriesState = value;
+    debugLogWidgetClass(this);
+  }
+
+  CategorieEtablissementPageStruct? get categoriesState =>
+      _categoriesState?..logger = () => debugLogWidgetClass(this);
+  void updateCategoriesStateStruct(
+      Function(CategorieEtablissementPageStruct) updateFn) {
+    updateFn(categoriesState ??= CategorieEtablissementPageStruct());
+    debugLogWidgetClass(this);
+  }
+
+  TypeChambrePageStruct? _typeChambresState;
+  set typeChambresState(TypeChambrePageStruct? value) {
+    _typeChambresState = value;
+    debugLogWidgetClass(this);
+  }
+
+  TypeChambrePageStruct? get typeChambresState =>
+      _typeChambresState?..logger = () => debugLogWidgetClass(this);
+  void updateTypeChambresStateStruct(Function(TypeChambrePageStruct) updateFn) {
+    updateFn(typeChambresState ??= TypeChambrePageStruct());
+    debugLogWidgetClass(this);
+  }
+
+  PrixMenuPageStruct? _prixMenusState;
+  set prixMenusState(PrixMenuPageStruct? value) {
+    _prixMenusState = value;
+    debugLogWidgetClass(this);
+  }
+
+  PrixMenuPageStruct? get prixMenusState =>
+      _prixMenusState?..logger = () => debugLogWidgetClass(this);
+  void updatePrixMenusStateStruct(Function(PrixMenuPageStruct) updateFn) {
+    updateFn(prixMenusState ??= PrixMenuPageStruct());
+    debugLogWidgetClass(this);
+  }
+
+  PrixPlatPageStruct? _prixPlatsState;
+  set prixPlatsState(PrixPlatPageStruct? value) {
+    _prixPlatsState = value;
+    debugLogWidgetClass(this);
+  }
+
+  PrixPlatPageStruct? get prixPlatsState =>
+      _prixPlatsState?..logger = () => debugLogWidgetClass(this);
+  void updatePrixPlatsStateStruct(Function(PrixPlatPageStruct) updateFn) {
+    updateFn(prixPlatsState ??= PrixPlatPageStruct());
+    debugLogWidgetClass(this);
+  }
+
+  PromotionPageStruct? _promotionsState;
+  set promotionsState(PromotionPageStruct? value) {
+    _promotionsState = value;
+    debugLogWidgetClass(this);
+  }
+
+  PromotionPageStruct? get promotionsState =>
+      _promotionsState?..logger = () => debugLogWidgetClass(this);
+  void updatePromotionsStateStruct(Function(PromotionPageStruct) updateFn) {
+    updateFn(promotionsState ??= PromotionPageStruct());
+    debugLogWidgetClass(this);
+  }
+
+  TypeCuisinePageStruct? _typeCuisinesState;
+  set typeCuisinesState(TypeCuisinePageStruct? value) {
+    _typeCuisinesState = value;
+    debugLogWidgetClass(this);
+  }
+
+  TypeCuisinePageStruct? get typeCuisinesState =>
+      _typeCuisinesState?..logger = () => debugLogWidgetClass(this);
+  void updateTypeCuisinesStateStruct(Function(TypeCuisinePageStruct) updateFn) {
+    updateFn(typeCuisinesState ??= TypeCuisinePageStruct());
+    debugLogWidgetClass(this);
+  }
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
@@ -103,6 +181,15 @@ class EstablishmentAddPageModel
   late NavBarModel navBarModel;
   // Model for BackButton component.
   late BackButtonModel backButtonModel;
+  // Stores action output result for [Validate Form] action in Button widget.
+  bool? _isValidate;
+  set isValidate(bool? value) {
+    _isValidate = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool? get isValidate => _isValidate;
+
   // Model for NomTextFieldComponent.
   late TextFieldComponentModel nomTextFieldComponentModel;
   // Model for PhoneTextFieldComponent.
@@ -125,8 +212,8 @@ class EstablishmentAddPageModel
   late TextFieldComponentModel descriptionTextFieldComponentModel;
   // Model for NbrEtoileTextFieldComponent.
   late TextFieldComponentModel nbrEtoileTextFieldComponentModel;
-  // Model for BooleanFieldComponent component.
-  late BooleanFieldComponentModel booleanFieldComponentModel;
+  // Model for ParkingPriveBooleanFieldComponent.
+  late BooleanFieldComponentModel parkingPriveBooleanFieldComponentModel;
   bool isDataUploading1 = false;
   FFUploadedFile uploadedLocalFile1 =
       FFUploadedFile(bytes: Uint8List.fromList([]));
@@ -136,34 +223,119 @@ class EstablishmentAddPageModel
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
   // Model for LabelForm component.
-  late LabelFormModel labelFormModel;
-  // State field(s) for DropDown widget.
-  String? _dropDownValue;
-  set dropDownValue(String? value) {
-    _dropDownValue = value;
+  late LabelFormModel labelFormModel1;
+  // State field(s) for RegionDropDown widget.
+  int? _regionDropDownValue;
+  set regionDropDownValue(int? value) {
+    _regionDropDownValue = value;
     debugLogWidgetClass(this);
   }
 
-  String? get dropDownValue => _dropDownValue;
+  int? get regionDropDownValue => _regionDropDownValue;
 
-  FormFieldController<String>? dropDownValueController;
-  // Model for DropdownFieldComponent component.
-  late DropdownFieldComponentModel dropdownFieldComponentModel;
-  // Model for DropdownMultiSelectFieldComponent component.
-  late DropdownMultiSelectFieldComponentModel
-      dropdownMultiSelectFieldComponentModel1;
-  // Model for DropdownMultiSelectFieldComponent component.
-  late DropdownMultiSelectFieldComponentModel
-      dropdownMultiSelectFieldComponentModel2;
-  // Model for DropdownMultiSelectFieldComponent component.
-  late DropdownMultiSelectFieldComponentModel
-      dropdownMultiSelectFieldComponentModel3;
-  // Model for DropdownMultiSelectFieldComponent component.
-  late DropdownMultiSelectFieldComponentModel
-      dropdownMultiSelectFieldComponentModel4;
-  // Model for DropdownMultiSelectFieldComponent component.
-  late DropdownMultiSelectFieldComponentModel
-      dropdownMultiSelectFieldComponentModel5;
+  FormFieldController<int>? regionDropDownValueController;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel2;
+  // State field(s) for CategorieDropDown widget.
+  int? _categorieDropDownValue;
+  set categorieDropDownValue(int? value) {
+    _categorieDropDownValue = value;
+    debugLogWidgetClass(this);
+  }
+
+  int? get categorieDropDownValue => _categorieDropDownValue;
+
+  FormFieldController<int>? categorieDropDownValueController;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel3;
+  // State field(s) for TypeCuisineDropDown widget.
+  LoggableList<int>? _typeCuisineDropDownValue;
+  set typeCuisineDropDownValue(List<int>? value) {
+    if (value != null) {
+      _typeCuisineDropDownValue = LoggableList(value);
+    } else {
+      _typeCuisineDropDownValue = null;
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int>? get typeCuisineDropDownValue =>
+      _typeCuisineDropDownValue?..logger = () => debugLogWidgetClass(this);
+
+  FormFieldController<List<int>>? typeCuisineDropDownValueController;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel4;
+  // State field(s) for TypeChambreDropDown widget.
+  LoggableList<int>? _typeChambreDropDownValue;
+  set typeChambreDropDownValue(List<int>? value) {
+    if (value != null) {
+      _typeChambreDropDownValue = LoggableList(value);
+    } else {
+      _typeChambreDropDownValue = null;
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int>? get typeChambreDropDownValue =>
+      _typeChambreDropDownValue?..logger = () => debugLogWidgetClass(this);
+
+  FormFieldController<List<int>>? typeChambreDropDownValueController;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel5;
+  // State field(s) for PrixMenuDropDown widget.
+  LoggableList<int>? _prixMenuDropDownValue;
+  set prixMenuDropDownValue(List<int>? value) {
+    if (value != null) {
+      _prixMenuDropDownValue = LoggableList(value);
+    } else {
+      _prixMenuDropDownValue = null;
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int>? get prixMenuDropDownValue =>
+      _prixMenuDropDownValue?..logger = () => debugLogWidgetClass(this);
+
+  FormFieldController<List<int>>? prixMenuDropDownValueController;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel6;
+  // State field(s) for PrixPlatDropDown widget.
+  LoggableList<int>? _prixPlatDropDownValue;
+  set prixPlatDropDownValue(List<int>? value) {
+    if (value != null) {
+      _prixPlatDropDownValue = LoggableList(value);
+    } else {
+      _prixPlatDropDownValue = null;
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int>? get prixPlatDropDownValue =>
+      _prixPlatDropDownValue?..logger = () => debugLogWidgetClass(this);
+
+  FormFieldController<List<int>>? prixPlatDropDownValueController;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel7;
+  // State field(s) for PromotionDropDown widget.
+  LoggableList<int>? _promotionDropDownValue;
+  set promotionDropDownValue(List<int>? value) {
+    if (value != null) {
+      _promotionDropDownValue = LoggableList(value);
+    } else {
+      _promotionDropDownValue = null;
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int>? get promotionDropDownValue =>
+      _promotionDropDownValue?..logger = () => debugLogWidgetClass(this);
+
+  FormFieldController<List<int>>? promotionDropDownValueController;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -194,21 +366,19 @@ class EstablishmentAddPageModel
         createModel(context, () => TextFieldComponentModel());
     nbrEtoileTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
-    booleanFieldComponentModel =
+    parkingPriveBooleanFieldComponentModel =
         createModel(context, () => BooleanFieldComponentModel());
-    labelFormModel = createModel(context, () => LabelFormModel());
-    dropdownFieldComponentModel =
-        createModel(context, () => DropdownFieldComponentModel());
-    dropdownMultiSelectFieldComponentModel1 =
-        createModel(context, () => DropdownMultiSelectFieldComponentModel());
-    dropdownMultiSelectFieldComponentModel2 =
-        createModel(context, () => DropdownMultiSelectFieldComponentModel());
-    dropdownMultiSelectFieldComponentModel3 =
-        createModel(context, () => DropdownMultiSelectFieldComponentModel());
-    dropdownMultiSelectFieldComponentModel4 =
-        createModel(context, () => DropdownMultiSelectFieldComponentModel());
-    dropdownMultiSelectFieldComponentModel5 =
-        createModel(context, () => DropdownMultiSelectFieldComponentModel());
+    labelFormModel1 = createModel(context, () => LabelFormModel());
+    labelFormModel2 = createModel(context, () => LabelFormModel());
+    labelFormModel3 = createModel(context, () => LabelFormModel());
+    labelFormModel4 = createModel(context, () => LabelFormModel());
+    labelFormModel5 = createModel(context, () => LabelFormModel());
+    labelFormModel6 = createModel(context, () => LabelFormModel());
+    labelFormModel7 = createModel(context, () => LabelFormModel());
+    nomTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator1;
+    phoneTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator2;
 
     debugLogWidgetClass(this);
   }
@@ -228,14 +398,32 @@ class EstablishmentAddPageModel
     ouvertureTextFieldComponentModel.dispose();
     descriptionTextFieldComponentModel.dispose();
     nbrEtoileTextFieldComponentModel.dispose();
-    booleanFieldComponentModel.dispose();
-    labelFormModel.dispose();
-    dropdownFieldComponentModel.dispose();
-    dropdownMultiSelectFieldComponentModel1.dispose();
-    dropdownMultiSelectFieldComponentModel2.dispose();
-    dropdownMultiSelectFieldComponentModel3.dispose();
-    dropdownMultiSelectFieldComponentModel4.dispose();
-    dropdownMultiSelectFieldComponentModel5.dispose();
+    parkingPriveBooleanFieldComponentModel.dispose();
+    labelFormModel1.dispose();
+    labelFormModel2.dispose();
+    labelFormModel3.dispose();
+    labelFormModel4.dispose();
+    labelFormModel5.dispose();
+    labelFormModel6.dispose();
+    labelFormModel7.dispose();
+  }
+
+  /// Additional helper methods.
+
+  String? _formTextFieldValidator1(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator2(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    return null;
   }
 
   @override
@@ -282,15 +470,138 @@ class EstablishmentAddPageModel
                 'reference=QjIKFQoMcmVnaW9uc1N0YXRlEgUyY3AycXIZCBQqFRITCgpSZWdpb25QYWdlEgV5MHV3NFABWgxyZWdpb25zU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'RegionPage',
             nullable: true,
+          ),
+          'categoriesState': debugSerializeParam(
+            categoriesState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QkUKGAoPY2F0ZWdvcmllc1N0YXRlEgVmbnU4b3IpCBQqJRIjChpDYXRlZ29yaWVFdGFibGlzc2VtZW50UGFnZRIFbzA2bzhQAVoPY2F0ZWdvcmllc1N0YXRlYhRFc3RhYmxpc2htZW50QWRkUGFnZQ==',
+            name: 'CategorieEtablissementPage',
+            nullable: true,
+          ),
+          'typeChambresState': debugSerializeParam(
+            typeChambresState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QjwKGgoRdHlwZUNoYW1icmVzU3RhdGUSBWxvNzF6ch4IFCoaEhgKD1R5cGVDaGFtYnJlUGFnZRIFY29jcjhQAVoRdHlwZUNoYW1icmVzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'TypeChambrePage',
+            nullable: true,
+          ),
+          'prixMenusState': debugSerializeParam(
+            prixMenusState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QjYKFwoOcHJpeE1lbnVzU3RhdGUSBXYzMTdychsIFCoXEhUKDFByaXhNZW51UGFnZRIFdWZzdGlQAVoOcHJpeE1lbnVzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'PrixMenuPage',
+            nullable: true,
+          ),
+          'prixPlatsState': debugSerializeParam(
+            prixPlatsState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QjYKFwoOcHJpeFBsYXRzU3RhdGUSBTBlOGIychsIFCoXEhUKDFByaXhQbGF0UGFnZRIFbm1lMW9QAVoOcHJpeFBsYXRzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'PrixPlatPage',
+            nullable: true,
+          ),
+          'promotionsState': debugSerializeParam(
+            promotionsState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QjgKGAoPcHJvbW90aW9uc1N0YXRlEgUybDUxaHIcCBQqGBIWCg1Qcm9tb3Rpb25QYWdlEgU1a3o1ZlABWg9wcm9tb3Rpb25zU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'PromotionPage',
+            nullable: true,
+          ),
+          'typeCuisinesState': debugSerializeParam(
+            typeCuisinesState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QjwKGgoRdHlwZUN1aXNpbmVzU3RhdGUSBXEwOGk4ch4IFCoaEhgKD1R5cGVDdWlzaW5lUGFnZRIFaW9zMGZQAVoRdHlwZUN1aXNpbmVzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'TypeCuisinePage',
+            nullable: true,
           )
         },
         widgetStates: {
-          'dropDownValue': debugSerializeParam(
-            dropDownValue,
-            ParamType.String,
+          'regionDropDownValue': debugSerializeParam(
+            regionDropDownValue,
+            ParamType.int,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'String',
+            name: 'int',
+            nullable: true,
+          ),
+          'categorieDropDownValue': debugSerializeParam(
+            categorieDropDownValue,
+            ParamType.int,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'int',
+            nullable: true,
+          ),
+          'typeCuisineDropDownValue': debugSerializeParam(
+            typeCuisineDropDownValue,
+            ParamType.int,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'int',
+            nullable: true,
+          ),
+          'typeChambreDropDownValue': debugSerializeParam(
+            typeChambreDropDownValue,
+            ParamType.int,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'int',
+            nullable: true,
+          ),
+          'prixMenuDropDownValue': debugSerializeParam(
+            prixMenuDropDownValue,
+            ParamType.int,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'int',
+            nullable: true,
+          ),
+          'prixPlatDropDownValue': debugSerializeParam(
+            prixPlatDropDownValue,
+            ParamType.int,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'int',
+            nullable: true,
+          ),
+          'promotionDropDownValue': debugSerializeParam(
+            promotionDropDownValue,
+            ParamType.int,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'int',
+            nullable: true,
+          )
+        },
+        actionOutputs: {
+          'isValidate': debugSerializeParam(
+            isValidate,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'bool',
             nullable: true,
           )
         },
@@ -322,22 +633,22 @@ class EstablishmentAddPageModel
               descriptionTextFieldComponentModel?.toWidgetClassDebugData(),
           'nbrEtoileTextFieldComponentModel (NbrEtoileTextFieldComponent)':
               nbrEtoileTextFieldComponentModel?.toWidgetClassDebugData(),
-          'booleanFieldComponentModel (BooleanFieldComponent)':
-              booleanFieldComponentModel?.toWidgetClassDebugData(),
-          'labelFormModel (LabelForm)':
-              labelFormModel?.toWidgetClassDebugData(),
-          'dropdownFieldComponentModel (DropdownFieldComponent)':
-              dropdownFieldComponentModel?.toWidgetClassDebugData(),
-          'dropdownMultiSelectFieldComponentModel1 (DropdownMultiSelectFieldComponent)':
-              dropdownMultiSelectFieldComponentModel1?.toWidgetClassDebugData(),
-          'dropdownMultiSelectFieldComponentModel2 (DropdownMultiSelectFieldComponent)':
-              dropdownMultiSelectFieldComponentModel2?.toWidgetClassDebugData(),
-          'dropdownMultiSelectFieldComponentModel3 (DropdownMultiSelectFieldComponent)':
-              dropdownMultiSelectFieldComponentModel3?.toWidgetClassDebugData(),
-          'dropdownMultiSelectFieldComponentModel4 (DropdownMultiSelectFieldComponent)':
-              dropdownMultiSelectFieldComponentModel4?.toWidgetClassDebugData(),
-          'dropdownMultiSelectFieldComponentModel5 (DropdownMultiSelectFieldComponent)':
-              dropdownMultiSelectFieldComponentModel5?.toWidgetClassDebugData(),
+          'parkingPriveBooleanFieldComponentModel (ParkingPriveBooleanFieldComponent)':
+              parkingPriveBooleanFieldComponentModel?.toWidgetClassDebugData(),
+          'labelFormModel1 (LabelForm)':
+              labelFormModel1?.toWidgetClassDebugData(),
+          'labelFormModel2 (LabelForm)':
+              labelFormModel2?.toWidgetClassDebugData(),
+          'labelFormModel3 (LabelForm)':
+              labelFormModel3?.toWidgetClassDebugData(),
+          'labelFormModel4 (LabelForm)':
+              labelFormModel4?.toWidgetClassDebugData(),
+          'labelFormModel5 (LabelForm)':
+              labelFormModel5?.toWidgetClassDebugData(),
+          'labelFormModel6 (LabelForm)':
+              labelFormModel6?.toWidgetClassDebugData(),
+          'labelFormModel7 (LabelForm)':
+              labelFormModel7?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,

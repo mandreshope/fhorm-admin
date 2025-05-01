@@ -49,14 +49,8 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
       _model.apiResultEstablishments = await GetEstablishmentsCall.call();
 
       if ((_model.apiResultEstablishments?.succeeded ?? true)) {
-        _model.establishmentsState =
-            ((_model.apiResultEstablishments?.jsonBody ?? '')
-                    .toList()
-                    .map<EtablissementStruct?>(EtablissementStruct.maybeFromMap)
-                    .toList() as Iterable<EtablissementStruct?>)
-                .withoutNulls
-                .toList()
-                .cast<EtablissementStruct>();
+        _model.establishmentsState = EtablissementPageStruct.maybeFromMap(
+            (_model.apiResultEstablishments?.jsonBody ?? ''));
         safeSetState(() {});
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -786,8 +780,10 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                         child: Builder(
                                           builder: (context) {
                                             final establishment = _model
-                                                .establishmentsState
-                                                .toList();
+                                                    .establishmentsState
+                                                    ?.content
+                                                    ?.toList() ??
+                                                [];
                                             _model.debugGeneratorVariables[
                                                     'establishment${establishment.length > 100 ? ' (first 100)' : ''}'] =
                                                 debugSerializeParam(
@@ -1070,8 +1066,7 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                         ),
                                                   ),
                                                   Text(
-                                                    establishmentItem
-                                                        .region.nomRegion,
+                                                    'Region',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -1103,9 +1098,7 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                         ),
                                                   ),
                                                   Text(
-                                                    establishmentItem
-                                                        .categorieEtablissement
-                                                        .nomCategorie,
+                                                    'Categorie',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium

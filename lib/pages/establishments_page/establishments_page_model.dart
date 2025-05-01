@@ -23,30 +23,19 @@ class EstablishmentsPageModel
     extends FlutterFlowModel<EstablishmentsPageWidget> {
   ///  Local state fields for this page.
 
-  late LoggableList<EtablissementStruct> _establishmentsState =
-      LoggableList([]);
-  set establishmentsState(List<EtablissementStruct> value) {
-    if (value != null) {
-      _establishmentsState = LoggableList(value);
-    }
-
+  EtablissementPageStruct? _establishmentsState;
+  set establishmentsState(EtablissementPageStruct? value) {
+    _establishmentsState = value;
     debugLogWidgetClass(this);
   }
 
-  List<EtablissementStruct> get establishmentsState =>
+  EtablissementPageStruct? get establishmentsState =>
       _establishmentsState?..logger = () => debugLogWidgetClass(this);
-  void addToEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.add(item);
-  void removeFromEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.remove(item);
-  void removeAtIndexFromEstablishmentsState(int index) =>
-      establishmentsState.removeAt(index);
-  void insertAtIndexInEstablishmentsState(
-          int index, EtablissementStruct item) =>
-      establishmentsState.insert(index, item);
-  void updateEstablishmentsStateAtIndex(
-          int index, Function(EtablissementStruct) updateFn) =>
-      establishmentsState[index] = updateFn(establishmentsState[index]);
+  void updateEstablishmentsStateStruct(
+      Function(EtablissementPageStruct) updateFn) {
+    updateFn(establishmentsState ??= EtablissementPageStruct());
+    debugLogWidgetClass(this);
+  }
 
   ///  State fields for stateful widgets in this page.
 
@@ -94,13 +83,12 @@ class EstablishmentsPageModel
           'establishmentsState': debugSerializeParam(
             establishmentsState,
             ParamType.DataStruct,
-            isList: true,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
             searchReference:
-                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYhJFc3RhYmxpc2htZW50c1BhZ2U=',
-            name: 'Etablissement',
-            nullable: false,
+                'reference=QkAKHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyIAgUKhwSGgoRRXRhYmxpc3NlbWVudFBhZ2USBWZ5bDB5UAFaE2VzdGFibGlzaG1lbnRzU3RhdGViEkVzdGFibGlzaG1lbnRzUGFnZQ==',
+            name: 'EtablissementPage',
+            nullable: true,
           )
         },
         widgetStates: {
