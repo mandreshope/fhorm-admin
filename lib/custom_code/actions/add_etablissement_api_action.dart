@@ -20,25 +20,26 @@ Future addEtablissementApiAction(
 ) async {
   try {
     var data = FormData.fromMap({
-      'imageProfil': imageProfil == null
-          ? null
-          : MultipartFile.fromBytes(
-              imageProfil.bytes!,
-              filename: imageProfil.name,
-              contentType: DioMediaType('image', 'jpeg'),
-            ),
-      'imagesGalerie': imagesGalerie
-          ?.map((image) => MultipartFile.fromBytes(
-                image.bytes!,
-                filename: image.name,
-                contentType: DioMediaType('image', 'jpeg'),
-              ))
-          .toList(),
+      if (imageProfil != null)
+        'imageProfil': MultipartFile.fromBytes(
+          imageProfil.bytes!,
+          filename: imageProfil.name,
+          contentType: DioMediaType('image', 'jpeg'),
+        ),
+      if (imagesGalerie != null && imagesGalerie.isNotEmpty)
+        'imagesGalerie': imagesGalerie
+            .map((image) => MultipartFile.fromBytes(
+                  image.bytes!,
+                  filename: image.name,
+                  contentType: DioMediaType('image', 'jpeg'),
+                ))
+            .toList(),
       'etablissement': MultipartFile.fromString(
         jsonEncode(etablissement?.toMap()),
         contentType: DioMediaType("application", "json"),
       ),
     });
+    debugPrint('data: ${jsonEncode(etablissement?.toMap())}');
     final res = await DioService.instance.uploadPost(
       '/api/v1/${FFAppConstants.etablissementEndpoint}',
       data: data,

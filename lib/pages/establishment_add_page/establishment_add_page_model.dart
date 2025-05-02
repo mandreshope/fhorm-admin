@@ -1,8 +1,9 @@
 import '/backend/schema/structs/index.dart';
 import '/components/back_button/back_button_widget.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
-import '/components/label_form_widget.dart';
+import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/numeric_field_component/numeric_field_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -200,18 +201,18 @@ class EstablishmentAddPageModel
   late TextFieldComponentModel emailTextFieldComponentModel;
   // Model for SiteTextFieldComponent.
   late TextFieldComponentModel siteTextFieldComponentModel;
-  // Model for NbrChambreTextFieldComponent.
-  late TextFieldComponentModel nbrChambreTextFieldComponentModel;
-  // Model for LatitudeTextFieldComponent.
-  late TextFieldComponentModel latitudeTextFieldComponentModel;
-  // Model for LongitudeTextFieldComponent.
-  late TextFieldComponentModel longitudeTextFieldComponentModel;
+  // Model for NbrChambreNumericFieldComponent.
+  late NumericFieldComponentModel nbrChambreNumericFieldComponentModel;
+  // Model for LatitudeNumericFieldComponent.
+  late NumericFieldComponentModel latitudeNumericFieldComponentModel;
+  // Model for LongitudeNumericFieldComponent.
+  late NumericFieldComponentModel longitudeNumericFieldComponentModel;
   // Model for OuvertureTextFieldComponent.
   late TextFieldComponentModel ouvertureTextFieldComponentModel;
   // Model for DescriptionTextFieldComponent.
   late TextFieldComponentModel descriptionTextFieldComponentModel;
-  // Model for NbrEtoileTextFieldComponent.
-  late TextFieldComponentModel nbrEtoileTextFieldComponentModel;
+  // Model for NbrEtoileNumericFieldComponent.
+  late NumericFieldComponentModel nbrEtoileNumericFieldComponentModel;
   // Model for ParkingPriveBooleanFieldComponent.
   late BooleanFieldComponentModel parkingPriveBooleanFieldComponentModel;
   bool isDataUploading1 = false;
@@ -354,18 +355,18 @@ class EstablishmentAddPageModel
         createModel(context, () => TextFieldComponentModel());
     siteTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
-    nbrChambreTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
-    latitudeTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
-    longitudeTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
+    nbrChambreNumericFieldComponentModel =
+        createModel(context, () => NumericFieldComponentModel());
+    latitudeNumericFieldComponentModel =
+        createModel(context, () => NumericFieldComponentModel());
+    longitudeNumericFieldComponentModel =
+        createModel(context, () => NumericFieldComponentModel());
     ouvertureTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
     descriptionTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
-    nbrEtoileTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
+    nbrEtoileNumericFieldComponentModel =
+        createModel(context, () => NumericFieldComponentModel());
     parkingPriveBooleanFieldComponentModel =
         createModel(context, () => BooleanFieldComponentModel());
     labelFormModel1 = createModel(context, () => LabelFormModel());
@@ -379,6 +380,16 @@ class EstablishmentAddPageModel
         _formTextFieldValidator1;
     phoneTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator2;
+    adresseTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator3;
+    emailTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator4;
+    siteTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator5;
+    ouvertureTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator6;
+    descriptionTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator7;
 
     debugLogWidgetClass(this);
   }
@@ -392,12 +403,12 @@ class EstablishmentAddPageModel
     adresseTextFieldComponentModel.dispose();
     emailTextFieldComponentModel.dispose();
     siteTextFieldComponentModel.dispose();
-    nbrChambreTextFieldComponentModel.dispose();
-    latitudeTextFieldComponentModel.dispose();
-    longitudeTextFieldComponentModel.dispose();
+    nbrChambreNumericFieldComponentModel.dispose();
+    latitudeNumericFieldComponentModel.dispose();
+    longitudeNumericFieldComponentModel.dispose();
     ouvertureTextFieldComponentModel.dispose();
     descriptionTextFieldComponentModel.dispose();
-    nbrEtoileTextFieldComponentModel.dispose();
+    nbrEtoileNumericFieldComponentModel.dispose();
     parkingPriveBooleanFieldComponentModel.dispose();
     labelFormModel1.dispose();
     labelFormModel2.dispose();
@@ -419,6 +430,49 @@ class EstablishmentAddPageModel
   }
 
   String? _formTextFieldValidator2(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator3(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator4(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
+      return 'Email invalide';
+    }
+    return null;
+  }
+
+  String? _formTextFieldValidator5(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator6(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Ce champ est obligatoire';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator7(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'Ce champ est obligatoire';
     }
@@ -621,18 +675,18 @@ class EstablishmentAddPageModel
               emailTextFieldComponentModel?.toWidgetClassDebugData(),
           'siteTextFieldComponentModel (SiteTextFieldComponent)':
               siteTextFieldComponentModel?.toWidgetClassDebugData(),
-          'nbrChambreTextFieldComponentModel (NbrChambreTextFieldComponent)':
-              nbrChambreTextFieldComponentModel?.toWidgetClassDebugData(),
-          'latitudeTextFieldComponentModel (LatitudeTextFieldComponent)':
-              latitudeTextFieldComponentModel?.toWidgetClassDebugData(),
-          'longitudeTextFieldComponentModel (LongitudeTextFieldComponent)':
-              longitudeTextFieldComponentModel?.toWidgetClassDebugData(),
+          'nbrChambreNumericFieldComponentModel (NbrChambreNumericFieldComponent)':
+              nbrChambreNumericFieldComponentModel?.toWidgetClassDebugData(),
+          'latitudeNumericFieldComponentModel (LatitudeNumericFieldComponent)':
+              latitudeNumericFieldComponentModel?.toWidgetClassDebugData(),
+          'longitudeNumericFieldComponentModel (LongitudeNumericFieldComponent)':
+              longitudeNumericFieldComponentModel?.toWidgetClassDebugData(),
           'ouvertureTextFieldComponentModel (OuvertureTextFieldComponent)':
               ouvertureTextFieldComponentModel?.toWidgetClassDebugData(),
           'descriptionTextFieldComponentModel (DescriptionTextFieldComponent)':
               descriptionTextFieldComponentModel?.toWidgetClassDebugData(),
-          'nbrEtoileTextFieldComponentModel (NbrEtoileTextFieldComponent)':
-              nbrEtoileTextFieldComponentModel?.toWidgetClassDebugData(),
+          'nbrEtoileNumericFieldComponentModel (NbrEtoileNumericFieldComponent)':
+              nbrEtoileNumericFieldComponentModel?.toWidgetClassDebugData(),
           'parkingPriveBooleanFieldComponentModel (ParkingPriveBooleanFieldComponent)':
               parkingPriveBooleanFieldComponentModel?.toWidgetClassDebugData(),
           'labelFormModel1 (LabelForm)':

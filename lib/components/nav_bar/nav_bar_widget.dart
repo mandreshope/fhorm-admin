@@ -97,7 +97,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
       width: 115.6,
       height: double.infinity,
       decoration: BoxDecoration(
-        color: FlutterFlowTheme.of(context).primary,
+        color: FlutterFlowTheme.of(context).navBarColor,
         boxShadow: [
           BoxShadow(
             blurRadius: 0.0,
@@ -116,19 +116,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
         children: [
           Container(
             width: double.infinity,
-            height: 90.0,
-            decoration: BoxDecoration(
-              color: FlutterFlowTheme.of(context).accent1,
-              boxShadow: [
-                BoxShadow(
-                  color: FlutterFlowTheme.of(context).accent1,
-                  offset: Offset(
-                    0.0,
-                    1.0,
-                  ),
-                )
-              ],
-            ),
+            height: 100.0,
+            decoration: BoxDecoration(),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -139,15 +128,14 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                         EdgeInsetsDirectional.fromSTEB(16.0, 24.0, 16.0, 10.0),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).primaryBackground,
                         borderRadius: BorderRadius.circular(14.0),
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8.0),
                         child: Image.asset(
                           'assets/images/FHORM_LOGO1_1.png',
-                          width: 50.0,
-                          height: 50.0,
+                          width: 60.0,
+                          height: 60.0,
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -187,17 +175,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                         width: double.infinity,
                         height: 69.98,
                         decoration: BoxDecoration(
-                          color: widget!.selectedPageIndex == 0
-                              ? FlutterFlowTheme.of(context).accent1
-                              : Color(0x00000000),
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
-                          border: Border.all(
-                            color: widget!.selectedPageIndex == 0
-                                ? FlutterFlowTheme.of(context).info
-                                : FlutterFlowTheme.of(context).primary,
-                            width: 1.0,
-                          ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -207,8 +186,10 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               height: 40.0,
                               decoration: BoxDecoration(),
                               child: Icon(
-                                Icons.stacked_bar_chart_rounded,
-                                color: FlutterFlowTheme.of(context).info,
+                                Icons.dashboard_rounded,
+                                color: widget!.selectedPageIndex == 0
+                                    ? FlutterFlowTheme.of(context).primary
+                                    : FlutterFlowTheme.of(context).primaryText,
                                 size: 28.0,
                               ),
                             ),
@@ -225,7 +206,11 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                             .bodySmall
                                             .fontStyle,
                                       ),
-                                      color: FlutterFlowTheme.of(context).info,
+                                      color: widget!.selectedPageIndex == 0
+                                          ? FlutterFlowTheme.of(context).primary
+                                          : FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                      fontSize: 12.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.normal,
                                       fontStyle: FlutterFlowTheme.of(context)
@@ -263,16 +248,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                         width: double.infinity,
                         height: 74.93,
                         decoration: BoxDecoration(
-                          color: widget!.selectedPageIndex == 1
-                              ? FlutterFlowTheme.of(context).accent1
-                              : Color(0x00000000),
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
-                          border: Border.all(
-                            color: widget!.selectedPageIndex == 1
-                                ? FlutterFlowTheme.of(context).info
-                                : FlutterFlowTheme.of(context).primary,
-                          ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
@@ -283,7 +260,9 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               decoration: BoxDecoration(),
                               child: Icon(
                                 FFIcons.kestablishment,
-                                color: FlutterFlowTheme.of(context).info,
+                                color: widget!.selectedPageIndex == 1
+                                    ? FlutterFlowTheme.of(context).primary
+                                    : FlutterFlowTheme.of(context).primaryText,
                                 size: 20.0,
                               ),
                             ),
@@ -301,7 +280,11 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                           .bodySmall
                                           .fontStyle,
                                     ),
-                                    color: FlutterFlowTheme.of(context).info,
+                                    color: widget!.selectedPageIndex == 1
+                                        ? FlutterFlowTheme.of(context).primary
+                                        : FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                    fontSize: 12.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .bodySmall
@@ -340,16 +323,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                         width: double.infinity,
                         height: 70.45,
                         decoration: BoxDecoration(
-                          color: widget!.selectedPageIndex == 2
-                              ? FlutterFlowTheme.of(context).accent1
-                              : Color(0x00000000),
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
-                          border: Border.all(
-                            color: widget!.selectedPageIndex == 2
-                                ? FlutterFlowTheme.of(context).info
-                                : FlutterFlowTheme.of(context).primary,
-                          ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
@@ -360,7 +335,9 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               decoration: BoxDecoration(),
                               child: Icon(
                                 Icons.settings_sharp,
-                                color: FlutterFlowTheme.of(context).info,
+                                color: widget!.selectedPageIndex == 2
+                                    ? FlutterFlowTheme.of(context).primary
+                                    : FlutterFlowTheme.of(context).primaryText,
                                 size: 24.0,
                               ),
                             ),
@@ -379,7 +356,11 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                             .bodySmall
                                             .fontStyle,
                                       ),
-                                      color: FlutterFlowTheme.of(context).info,
+                                      color: widget!.selectedPageIndex == 2
+                                          ? FlutterFlowTheme.of(context).primary
+                                          : FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                      fontSize: 12.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .bodySmall
@@ -440,7 +421,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                         children: [
                           Icon(
                             Icons.logout,
-                            color: FlutterFlowTheme.of(context).info,
+                            color: FlutterFlowTheme.of(context).primaryText,
                             size: 24.0,
                           ),
                           Expanded(
@@ -456,7 +437,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                           .bodySmall
                                           .fontStyle,
                                     ),
-                                    color: FlutterFlowTheme.of(context).info,
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.normal,
                                     fontStyle: FlutterFlowTheme.of(context)
