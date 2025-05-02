@@ -13,7 +13,10 @@ export 'api_manager.dart' show ApiCallResponse;
 const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 
 class GetEstablishmentsCall {
-  static Future<ApiCallResponse> call() async {
+  static Future<ApiCallResponse> call({
+    int? page = 0,
+    int? size = 100,
+  }) async {
     return FFApiInterceptor.makeApiCall(
       // ignore: prefer_const_constructors - can be mutated by interceptors
       ApiCallOptions(
@@ -25,7 +28,10 @@ class GetEstablishmentsCall {
           'Access-Control-Allow-Origin': '*',
         },
         // ignore: prefer_const_literals_to_create_immutables - can be mutated by interceptors
-        params: {},
+        params: {
+          'page': page,
+          'size': size,
+        },
 
         returnBody: true,
         encodeBodyUtf8: false,

@@ -2,6 +2,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -9,7 +10,12 @@ import 'delete_dialog_component_model.dart';
 export 'delete_dialog_component_model.dart';
 
 class DeleteDialogComponentWidget extends StatefulWidget {
-  const DeleteDialogComponentWidget({super.key});
+  const DeleteDialogComponentWidget({
+    super.key,
+    required this.idEtablissement,
+  });
+
+  final int? idEtablissement;
 
   @override
   State<DeleteDialogComponentWidget> createState() =>
@@ -180,8 +186,47 @@ class _DeleteDialogComponentWidgetState
                   ),
                   Expanded(
                     child: FFButtonWidget(
-                      onPressed: () {
-                        print('Button pressed ...');
+                      onPressed: () async {
+                        await actions.deleteEtablissementApiAction(
+                          widget!.idEtablissement!,
+                          () async {
+                            context.safePop();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Suppression réussie',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        font: GoogleFonts.poppins(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontStyle,
+                                        ),
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).success,
+                              ),
+                            );
+                          },
+                          (message) async {},
+                        );
                       },
                       text: 'Oui',
                       options: FFButtonOptions(

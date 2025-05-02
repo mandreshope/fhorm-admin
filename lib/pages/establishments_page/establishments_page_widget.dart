@@ -1,4 +1,3 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/delete_dialog_component/delete_dialog_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
@@ -46,28 +45,8 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.apiResultEstablishments = await GetEstablishmentsCall.call();
-
-      if ((_model.apiResultEstablishments?.succeeded ?? true)) {
-        _model.establishmentsState = EtablissementPageStruct.maybeFromMap(
-            (_model.apiResultEstablishments?.jsonBody ?? ''));
-        safeSetState(() {});
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Une erreur est survenue lors du téléchargemen des données.',
-              style: GoogleFonts.poppins(
-                color: FlutterFlowTheme.of(context).primaryText,
-                fontWeight: FontWeight.normal,
-                fontSize: 12.0,
-              ),
-            ),
-            duration: Duration(milliseconds: 4000),
-            backgroundColor: FlutterFlowTheme.of(context).secondary,
-          ),
-        );
-      }
+      await _model.refreshEstablissements(context);
+      safeSetState(() {});
     });
 
     _model.textController ??= TextEditingController()
@@ -700,6 +679,10 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                             ),
                                           },
                                         );
+
+                                        await _model
+                                            .refreshEstablissements(context);
+                                        safeSetState(() {});
                                       },
                                       text: 'Ajouter un établissement',
                                       icon: Icon(
@@ -1253,12 +1236,20 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                                       width:
                                                                           100.0,
                                                                       child:
-                                                                          DeleteDialogComponentWidget(),
+                                                                          DeleteDialogComponentWidget(
+                                                                        idEtablissement:
+                                                                            establishmentItem.id,
+                                                                      ),
                                                                     ),
                                                                   ),
                                                                 );
                                                               },
                                                             );
+
+                                                            await _model
+                                                                .refreshEstablissements(
+                                                                    context);
+                                                            safeSetState(() {});
                                                           },
                                                         ),
                                                       ),

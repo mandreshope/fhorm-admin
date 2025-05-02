@@ -39,15 +39,6 @@ class EstablishmentsPageModel
 
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - API (getEstablishments)] action in EstablishmentsPage widget.
-  ApiCallResponse? _apiResultEstablishments;
-  set apiResultEstablishments(ApiCallResponse? value) {
-    _apiResultEstablishments = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultEstablishments => _apiResultEstablishments;
-
   // Model for NavBar component.
   late NavBarModel navBarModel;
   // State field(s) for TextField widget.
@@ -77,6 +68,36 @@ class EstablishmentsPageModel
     paginatedDataTableController.dispose();
   }
 
+  /// Action blocks.
+  Future refreshEstablissements(BuildContext context) async {
+    ApiCallResponse? apiResultEstablishmentsRefresh;
+
+    apiResultEstablishmentsRefresh = await GetEstablishmentsCall.call(
+      page: 0,
+      size: 100,
+    );
+
+    if ((apiResultEstablishmentsRefresh?.succeeded ?? true)) {
+      establishmentsState = EtablissementPageStruct.maybeFromMap(
+          (apiResultEstablishmentsRefresh?.jsonBody ?? ''));
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Une erreur est survenue lors du téléchargemen des données.',
+            style: GoogleFonts.poppins(
+              color: FlutterFlowTheme.of(context).primaryText,
+              fontWeight: FontWeight.normal,
+              fontSize: 12.0,
+            ),
+          ),
+          duration: Duration(milliseconds: 4000),
+          backgroundColor: FlutterFlowTheme.of(context).secondary,
+        ),
+      );
+    }
+  }
+
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
         localStates: {
@@ -98,16 +119,6 @@ class EstablishmentsPageModel
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
             name: 'String',
-            nullable: true,
-          )
-        },
-        actionOutputs: {
-          'apiResultEstablishments': debugSerializeParam(
-            apiResultEstablishments,
-            ParamType.ApiResponse,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
-            name: 'ApiCallResponse',
             nullable: true,
           )
         },

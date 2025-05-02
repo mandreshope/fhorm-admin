@@ -33,6 +33,10 @@ List<TypeCuisineStruct> toListCuisineFunction(List<int> ids) {
   return ids.map((e) => TypeCuisineStruct(idTypeCuisine: e)).toList();
 }
 
+RegionStruct toRegionFunction(int id) {
+  return RegionStruct(idRegion: id);
+}
+
 List<TypeChambreStruct> toListTypeChambreFunction(List<int> ids) {
   return ids.map((e) => TypeChambreStruct(idTypeChambre: e)).toList();
 }
@@ -47,4 +51,8 @@ List<PrixPlatStruct> toListPrixPlatFunction(List<int> ids) {
 
 List<PromotionStruct> toListPromotionFunction(List<int> ids) {
   return ids.map((e) => PromotionStruct(idPromotion: e)).toList();
+}
+
+CategorieEtablissementStruct toCategorieFunction(int id) {
+  return CategorieEtablissementStruct(idCategorieEtablissement: id);
 }

@@ -1,8 +1,9 @@
 import '/backend/schema/structs/index.dart';
 import '/components/back_button/back_button_widget.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
-import '/components/label_form_widget.dart';
+import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/numeric_field_component/numeric_field_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -878,35 +879,30 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                           .text,
                                       latitudeEtablissement:
                                           functions.toDoubleFunction(_model
-                                              .latitudeTextFieldComponentModel
+                                              .latitudeNumericFieldComponentModel
                                               .textController
                                               .text),
                                       longitudeEtablissement:
                                           functions.toDoubleFunction(_model
-                                              .longitudeTextFieldComponentModel
+                                              .longitudeNumericFieldComponentModel
                                               .textController
                                               .text),
                                       parkingPrivee: _model
                                           .parkingPriveBooleanFieldComponentModel
                                           .switchValue,
-                                      nombreChambre: functions.toIntFunction(
-                                          _model
-                                              .nbrChambreTextFieldComponentModel
-                                              .textController
-                                              .text),
-                                      nombreEtoile: functions.toIntFunction(
-                                          _model
-                                              .nbrEtoileTextFieldComponentModel
-                                              .textController
-                                              .text),
+                                      nombreChambre: functions.toIntFunction(_model
+                                          .nbrChambreNumericFieldComponentModel
+                                          .textController
+                                          .text),
+                                      nombreEtoile: functions.toIntFunction(_model
+                                          .nbrEtoileNumericFieldComponentModel
+                                          .textController
+                                          .text),
                                       categorieEtablissement:
-                                          CategorieEtablissementStruct(
-                                        idCategorieEtablissement:
-                                            _model.categorieDropDownValue,
-                                      ),
-                                      region: RegionStruct(
-                                        idRegion: _model.regionDropDownValue,
-                                      ),
+                                          functions.toCategorieFunction(
+                                              _model.categorieDropDownValue!),
+                                      region: functions.toRegionFunction(
+                                          _model.regionDropDownValue!),
                                       typesCuisine:
                                           functions.toListCuisineFunction(_model
                                               .typeCuisineDropDownValue!
@@ -932,6 +928,49 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                     _model.galleryPhotos.toList(),
                                     () async {
                                       context.safePop();
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            'Ajout d\'un établissement réussi',
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodySmall
+                                                .override(
+                                                  font: GoogleFonts.poppins(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodySmall
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodySmall
+                                                            .fontStyle,
+                                                  ),
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .primaryText,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodySmall
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodySmall
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                          duration:
+                                              Duration(milliseconds: 4000),
+                                          backgroundColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .success,
+                                        ),
+                                      );
                                     },
                                     (message) async {
                                       ScaffoldMessenger.of(context)
@@ -1194,7 +1233,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                   hintText:
                                                                       'Adresse',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1225,7 +1264,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                   hintText:
                                                                       'Email',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1263,7 +1302,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                   hintText:
                                                                       'Site web',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1278,7 +1317,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               BoxDecoration(),
                                                           child: wrapWithModel(
                                                             model: _model
-                                                                .nbrChambreTextFieldComponentModel,
+                                                                .nbrChambreNumericFieldComponentModel,
                                                             updateCallback: () =>
                                                                 safeSetState(
                                                                     () {}),
@@ -1288,13 +1327,13 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                 rootModel: _model
                                                                     .rootModel,
                                                                 child:
-                                                                    TextFieldComponentWidget(
+                                                                    NumericFieldComponentWidget(
                                                                   label:
                                                                       'Nombre chambre',
                                                                   hintText:
                                                                       'Nombre chambre',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1316,7 +1355,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               BoxDecoration(),
                                                           child: wrapWithModel(
                                                             model: _model
-                                                                .latitudeTextFieldComponentModel,
+                                                                .latitudeNumericFieldComponentModel,
                                                             updateCallback: () =>
                                                                 safeSetState(
                                                                     () {}),
@@ -1326,13 +1365,13 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                 rootModel: _model
                                                                     .rootModel,
                                                                 child:
-                                                                    TextFieldComponentWidget(
+                                                                    NumericFieldComponentWidget(
                                                                   label:
                                                                       'Latitude',
                                                                   hintText:
                                                                       'Latitude',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1347,7 +1386,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               BoxDecoration(),
                                                           child: wrapWithModel(
                                                             model: _model
-                                                                .longitudeTextFieldComponentModel,
+                                                                .longitudeNumericFieldComponentModel,
                                                             updateCallback: () =>
                                                                 safeSetState(
                                                                     () {}),
@@ -1357,13 +1396,13 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                 rootModel: _model
                                                                     .rootModel,
                                                                 child:
-                                                                    TextFieldComponentWidget(
+                                                                    NumericFieldComponentWidget(
                                                                   label:
                                                                       'Longitude',
                                                                   hintText:
                                                                       'Longitude',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1404,7 +1443,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                   hintText:
                                                                       'Ouverture',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                   maxLines: 5,
                                                                 ),
                                                               );
@@ -1436,7 +1475,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                   hintText:
                                                                       'Description',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                   maxLines: 5,
                                                                 ),
                                                               );
@@ -1462,7 +1501,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               BoxDecoration(),
                                                           child: wrapWithModel(
                                                             model: _model
-                                                                .nbrEtoileTextFieldComponentModel,
+                                                                .nbrEtoileNumericFieldComponentModel,
                                                             updateCallback: () =>
                                                                 safeSetState(
                                                                     () {}),
@@ -1472,13 +1511,13 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                 rootModel: _model
                                                                     .rootModel,
                                                                 child:
-                                                                    TextFieldComponentWidget(
+                                                                    NumericFieldComponentWidget(
                                                                   label:
-                                                                      'Nombre étoile',
+                                                                      'Nombre d\'étoile',
                                                                   hintText:
-                                                                      'Nombre étoile',
+                                                                      'Nombre d\'étoile',
                                                                   isRequired:
-                                                                      false,
+                                                                      true,
                                                                 ),
                                                               );
                                                             }),
@@ -1513,7 +1552,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                     hintText:
                                                                         'Parking privé',
                                                                     isRequired:
-                                                                        false,
+                                                                        true,
                                                                   ),
                                                                 );
                                                               }),
