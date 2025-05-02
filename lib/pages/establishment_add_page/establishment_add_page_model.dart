@@ -175,6 +175,22 @@ class EstablishmentAddPageModel
     debugLogWidgetClass(this);
   }
 
+  int? _regionSelectedState;
+  set regionSelectedState(int? value) {
+    _regionSelectedState = value;
+    debugLogWidgetClass(this);
+  }
+
+  int? get regionSelectedState => _regionSelectedState;
+
+  int? _categorieSelectedState;
+  set categorieSelectedState(int? value) {
+    _categorieSelectedState = value;
+    debugLogWidgetClass(this);
+  }
+
+  int? get categorieSelectedState => _categorieSelectedState;
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
@@ -386,10 +402,18 @@ class EstablishmentAddPageModel
         _formTextFieldValidator4;
     siteTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator5;
-    ouvertureTextFieldComponentModel.textControllerValidator =
+    nbrChambreNumericFieldComponentModel.textControllerValidator =
         _formTextFieldValidator6;
-    descriptionTextFieldComponentModel.textControllerValidator =
+    latitudeNumericFieldComponentModel.textControllerValidator =
         _formTextFieldValidator7;
+    longitudeNumericFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator8;
+    ouvertureTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator9;
+    descriptionTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator10;
+    nbrEtoileNumericFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator11;
 
     debugLogWidgetClass(this);
   }
@@ -423,7 +447,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator1(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
     }
 
     return null;
@@ -431,7 +455,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator2(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
     }
 
     return null;
@@ -439,7 +463,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator3(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
     }
 
     return null;
@@ -447,18 +471,15 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator4(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
     }
 
-    if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
-      return 'Email invalide';
-    }
     return null;
   }
 
   String? _formTextFieldValidator5(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
     }
 
     return null;
@@ -466,7 +487,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator6(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
     }
 
     return null;
@@ -474,7 +495,39 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator7(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ce champ est obligatoire';
+      return 'hintText is required';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator8(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'hintText is required';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator9(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'hintText is required';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator10(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'hintText is required';
+    }
+
+    return null;
+  }
+
+  String? _formTextFieldValidator11(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'hintText is required';
     }
 
     return null;
@@ -583,6 +636,26 @@ class EstablishmentAddPageModel
             searchReference:
                 'reference=QjwKGgoRdHlwZUN1aXNpbmVzU3RhdGUSBXEwOGk4ch4IFCoaEhgKD1R5cGVDdWlzaW5lUGFnZRIFaW9zMGZQAVoRdHlwZUN1aXNpbmVzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'TypeCuisinePage',
+            nullable: true,
+          ),
+          'regionSelectedState': debugSerializeParam(
+            regionSelectedState,
+            ParamType.int,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QiIKHAoTcmVnaW9uU2VsZWN0ZWRTdGF0ZRIFYW90OHlyAggBUAFaE3JlZ2lvblNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'int',
+            nullable: true,
+          ),
+          'categorieSelectedState': debugSerializeParam(
+            categorieSelectedState,
+            ParamType.int,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QiUKHwoWY2F0ZWdvcmllU2VsZWN0ZWRTdGF0ZRIFeTFha3NyAggBUAFaFmNhdGVnb3JpZVNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'int',
             nullable: true,
           )
         },

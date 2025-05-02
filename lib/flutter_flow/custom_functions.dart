@@ -29,30 +29,37 @@ int? toIntFunction(String? value) {
   return int.tryParse(value ?? '');
 }
 
-List<TypeCuisineStruct> toListCuisineFunction(List<int> ids) {
+List<TypeCuisineStruct>? toListCuisineFunction(List<int>? ids) {
+  if (ids == null) return null;
   return ids.map((e) => TypeCuisineStruct(idTypeCuisine: e)).toList();
 }
 
-RegionStruct toRegionFunction(int id) {
+RegionStruct? toRegionFunction(int? id) {
+  if (id == null) return null;
   return RegionStruct(idRegion: id);
 }
 
-List<TypeChambreStruct> toListTypeChambreFunction(List<int> ids) {
+List<TypeChambreStruct>? toListTypeChambreFunction(List<int>? ids) {
+  if (ids == null) return null;
   return ids.map((e) => TypeChambreStruct(idTypeChambre: e)).toList();
 }
 
-List<PrixMenuStruct> toListPrixMenuFunction(List<int> ids) {
+List<PrixMenuStruct>? toListPrixMenuFunction(List<int>? ids) {
+  if (ids == null) return null;
   return ids.map((e) => PrixMenuStruct(idPrixMenu: e)).toList();
 }
 
-List<PrixPlatStruct> toListPrixPlatFunction(List<int> ids) {
+List<PrixPlatStruct>? toListPrixPlatFunction(List<int>? ids) {
+  if (ids == null) return null;
   return ids.map((e) => PrixPlatStruct(idPrixPlat: e)).toList();
 }
 
-List<PromotionStruct> toListPromotionFunction(List<int> ids) {
+List<PromotionStruct>? toListPromotionFunction(List<int>? ids) {
+  if (ids == null) return null;
   return ids.map((e) => PromotionStruct(idPromotion: e)).toList();
 }
 
-CategorieEtablissementStruct toCategorieFunction(int id) {
+CategorieEtablissementStruct? toCategorieFunction(int? id) {
+  if (id == null) return null;
   return CategorieEtablissementStruct(idCategorieEtablissement: id);
 }
