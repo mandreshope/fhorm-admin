@@ -16,6 +16,7 @@ import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -843,8 +844,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 _model.isValidate = true;
                                 if (_model.formKey.currentState == null ||
                                     !_model.formKey.currentState!.validate()) {
-                                  safeSetState(() => _model.isValidate = false);
-                                  return;
+                                  _model.isValidate = false;
                                 }
                                 if (_model.isValidate == true) {
                                   if ((_model.regionSelectedState != null) &&
@@ -1026,6 +1026,11 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                           ),
                                         );
                                       },
+                                      _model.typeCuisinesState,
+                                      _model.typeChambresState,
+                                      _model.prixMenusState,
+                                      _model.prixPlatsState,
+                                      _model.promotionsState,
                                     );
                                   } else {
                                     ScaffoldMessenger.of(context).showSnackBar(
@@ -1205,6 +1210,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1237,6 +1244,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1276,6 +1285,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1308,6 +1319,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1347,6 +1360,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1379,6 +1394,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1418,6 +1435,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1450,6 +1469,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1492,6 +1513,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1525,6 +1548,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1568,6 +1593,8 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                               updateCallback: () =>
                                                                   safeSetState(
                                                                       () {}),
+                                                              updateOnChange:
+                                                                  true,
                                                               child: Builder(
                                                                   builder: (_) {
                                                                 return DebugFlutterFlowModelContext(
@@ -1593,35 +1620,31 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                 double.infinity,
                                                             decoration:
                                                                 BoxDecoration(),
-                                                            child: Container(
-                                                              decoration:
-                                                                  BoxDecoration(),
-                                                              child:
-                                                                  wrapWithModel(
-                                                                model: _model
-                                                                    .parkingPriveBooleanFieldComponentModel,
-                                                                updateCallback: () =>
-                                                                    safeSetState(
-                                                                        () {}),
-                                                                child: Builder(
-                                                                    builder:
-                                                                        (_) {
-                                                                  return DebugFlutterFlowModelContext(
-                                                                    rootModel:
-                                                                        _model
-                                                                            .rootModel,
-                                                                    child:
-                                                                        BooleanFieldComponentWidget(
-                                                                      label:
-                                                                          'Parking privé',
-                                                                      hintText:
-                                                                          'Parking privé',
-                                                                      isRequired:
-                                                                          true,
-                                                                    ),
-                                                                  );
-                                                                }),
-                                                              ),
+                                                            child:
+                                                                wrapWithModel(
+                                                              model: _model
+                                                                  .parkingPriveBooleanFieldComponentModel,
+                                                              updateCallback: () =>
+                                                                  safeSetState(
+                                                                      () {}),
+                                                              updateOnChange:
+                                                                  true,
+                                                              child: Builder(
+                                                                  builder: (_) {
+                                                                return DebugFlutterFlowModelContext(
+                                                                  rootModel: _model
+                                                                      .rootModel,
+                                                                  child:
+                                                                      BooleanFieldComponentWidget(
+                                                                    label:
+                                                                        'Parking privé',
+                                                                    hintText:
+                                                                        'Parking privé',
+                                                                    isRequired:
+                                                                        true,
+                                                                  ),
+                                                                );
+                                                              }),
                                                             ),
                                                           ),
                                                         ),
@@ -2313,151 +2336,61 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                         width: double.infinity,
                                                         decoration:
                                                             BoxDecoration(),
-                                                        child:
-                                                            FlutterFlowDropDown<
-                                                                int>(
-                                                          controller: _model
-                                                                  .regionDropDownValueController ??=
-                                                              FormFieldController<
-                                                                  int>(null),
-                                                          options: List<
-                                                                  int>.from(
-                                                              _model
-                                                                  .regionsState!
-                                                                  .content
-                                                                  .map((e) =>
-                                                                      e.id)
-                                                                  .toList()),
-                                                          optionLabels: _model
-                                                              .regionsState!
-                                                              .content
-                                                              .map((e) =>
-                                                                  e.nomRegion)
-                                                              .toList(),
-                                                          onChanged:
-                                                              (val) async {
-                                                            safeSetState(() =>
-                                                                _model.regionDropDownValue =
-                                                                    val);
-                                                            _model.regionSelectedState =
-                                                                _model
-                                                                    .regionDropDownValue;
-                                                            safeSetState(() {});
-                                                          },
-                                                          width: 200.0,
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
                                                           height: 40.0,
-                                                          searchHintTextStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .labelMedium
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .poppins(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .labelMedium
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .labelMedium
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                          searchTextStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .poppins(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                          textStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .poppins(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                          hintText:
-                                                              'Sélectionner',
-                                                          searchHintText:
-                                                              'Recherche',
-                                                          icon: Icon(
-                                                            Icons
-                                                                .keyboard_arrow_down_rounded,
-                                                            color: FlutterFlowTheme
+                                                          child: custom_widgets
+                                                              .SingleDropdownWidget(
+                                                            width:
+                                                                double.infinity,
+                                                            height: 40.0,
+                                                            hintText:
+                                                                'Sélectionner',
+                                                            searchHintText:
+                                                                'Rechercher',
+                                                            icon: Icon(
+                                                              Icons
+                                                                  .keyboard_arrow_down,
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .secondaryText,
+                                                            ),
+                                                            fillColor: FlutterFlowTheme
                                                                     .of(context)
-                                                                .secondaryText,
-                                                            size: 24.0,
+                                                                .secondaryBackground,
+                                                            elevation: 2.0,
+                                                            borderWidth: 0.0,
+                                                            borderRadius: 8.0,
+                                                            borderColor: Colors
+                                                                .transparent,
+                                                            hidesUnderline:
+                                                                true,
+                                                            disabled: false,
+                                                            isOverButton: true,
+                                                            isSearchable: true,
+                                                            selectedValue: _model
+                                                                .regionSelectedState,
+                                                            options: _model
+                                                                .regionsState!
+                                                                .content
+                                                                .map(
+                                                                    (e) => e.id)
+                                                                .toList(),
+                                                            optionLabels: _model
+                                                                .regionsState
+                                                                ?.content
+                                                                ?.map((e) =>
+                                                                    e.nomRegion)
+                                                                .toList(),
+                                                            onChanged:
+                                                                (value) async {
+                                                              _model.regionSelectedState =
+                                                                  value;
+                                                              safeSetState(
+                                                                  () {});
+                                                            },
                                                           ),
-                                                          fillColor: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .secondaryBackground,
-                                                          elevation: 2.0,
-                                                          borderColor: Colors
-                                                              .transparent,
-                                                          borderWidth: 0.0,
-                                                          borderRadius: 8.0,
-                                                          margin:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      12.0,
-                                                                      0.0,
-                                                                      12.0,
-                                                                      0.0),
-                                                          hidesUnderline: true,
-                                                          isOverButton: false,
-                                                          isSearchable: true,
-                                                          isMultiSelect: false,
                                                         ),
                                                       ),
                                                     ].divide(
@@ -2498,151 +2431,61 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                         width: double.infinity,
                                                         decoration:
                                                             BoxDecoration(),
-                                                        child:
-                                                            FlutterFlowDropDown<
-                                                                int>(
-                                                          controller: _model
-                                                                  .categorieDropDownValueController ??=
-                                                              FormFieldController<
-                                                                  int>(null),
-                                                          options: List<
-                                                                  int>.from(
-                                                              _model
-                                                                  .categoriesState!
-                                                                  .content
-                                                                  .map((e) =>
-                                                                      e.id)
-                                                                  .toList()),
-                                                          optionLabels: _model
-                                                              .categoriesState!
-                                                              .content
-                                                              .map((e) => e
-                                                                  .nomCategorie)
-                                                              .toList(),
-                                                          onChanged:
-                                                              (val) async {
-                                                            safeSetState(() =>
-                                                                _model.categorieDropDownValue =
-                                                                    val);
-                                                            _model.categorieSelectedState =
-                                                                _model
-                                                                    .categorieDropDownValue;
-                                                            safeSetState(() {});
-                                                          },
-                                                          width: 200.0,
+                                                        child: Container(
+                                                          width:
+                                                              double.infinity,
                                                           height: 40.0,
-                                                          searchHintTextStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .labelMedium
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .poppins(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .labelMedium
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .labelMedium
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                          searchTextStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .poppins(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                          textStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .poppins(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                          hintText:
-                                                              'Sélectionner',
-                                                          searchHintText:
-                                                              'Recherche',
-                                                          icon: Icon(
-                                                            Icons
-                                                                .keyboard_arrow_down_rounded,
-                                                            color: FlutterFlowTheme
+                                                          child: custom_widgets
+                                                              .SingleDropdownWidget(
+                                                            width:
+                                                                double.infinity,
+                                                            height: 40.0,
+                                                            hintText:
+                                                                'Sélectionner',
+                                                            searchHintText:
+                                                                'Rechercher',
+                                                            icon: Icon(
+                                                              Icons
+                                                                  .keyboard_arrow_down,
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .secondaryText,
+                                                            ),
+                                                            fillColor: FlutterFlowTheme
                                                                     .of(context)
-                                                                .secondaryText,
-                                                            size: 24.0,
+                                                                .secondaryBackground,
+                                                            elevation: 0.0,
+                                                            borderWidth: 0.0,
+                                                            borderRadius: 8.0,
+                                                            borderColor: Colors
+                                                                .transparent,
+                                                            hidesUnderline:
+                                                                true,
+                                                            disabled: false,
+                                                            isOverButton: true,
+                                                            isSearchable: true,
+                                                            selectedValue: _model
+                                                                .categorieSelectedState,
+                                                            options: _model
+                                                                .categoriesState!
+                                                                .content
+                                                                .map(
+                                                                    (e) => e.id)
+                                                                .toList(),
+                                                            optionLabels: _model
+                                                                .categoriesState
+                                                                ?.content
+                                                                ?.map((e) => e
+                                                                    .nomCategorie)
+                                                                .toList(),
+                                                            onChanged:
+                                                                (value) async {
+                                                              _model.categorieSelectedState =
+                                                                  value;
+                                                              safeSetState(
+                                                                  () {});
+                                                            },
                                                           ),
-                                                          fillColor: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .secondaryBackground,
-                                                          elevation: 2.0,
-                                                          borderColor: Colors
-                                                              .transparent,
-                                                          borderWidth: 0.0,
-                                                          borderRadius: 8.0,
-                                                          margin:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      12.0,
-                                                                      0.0,
-                                                                      12.0,
-                                                                      0.0),
-                                                          hidesUnderline: true,
-                                                          isOverButton: false,
-                                                          isSearchable: true,
-                                                          isMultiSelect: false,
                                                         ),
                                                       ),
                                                     ].divide(

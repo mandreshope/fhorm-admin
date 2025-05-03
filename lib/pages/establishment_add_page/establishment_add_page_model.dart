@@ -16,6 +16,7 @@ import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'establishment_add_page_widget.dart' show EstablishmentAddPageWidget;
 import 'package:flutter/material.dart';
@@ -241,28 +242,8 @@ class EstablishmentAddPageModel
 
   // Model for LabelForm component.
   late LabelFormModel labelFormModel1;
-  // State field(s) for RegionDropDown widget.
-  int? _regionDropDownValue;
-  set regionDropDownValue(int? value) {
-    _regionDropDownValue = value;
-    debugLogWidgetClass(this);
-  }
-
-  int? get regionDropDownValue => _regionDropDownValue;
-
-  FormFieldController<int>? regionDropDownValueController;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel2;
-  // State field(s) for CategorieDropDown widget.
-  int? _categorieDropDownValue;
-  set categorieDropDownValue(int? value) {
-    _categorieDropDownValue = value;
-    debugLogWidgetClass(this);
-  }
-
-  int? get categorieDropDownValue => _categorieDropDownValue;
-
-  FormFieldController<int>? categorieDropDownValueController;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel3;
   // State field(s) for TypeCuisineDropDown widget.
@@ -660,22 +641,6 @@ class EstablishmentAddPageModel
           )
         },
         widgetStates: {
-          'regionDropDownValue': debugSerializeParam(
-            regionDropDownValue,
-            ParamType.int,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'int',
-            nullable: true,
-          ),
-          'categorieDropDownValue': debugSerializeParam(
-            categorieDropDownValue,
-            ParamType.int,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'int',
-            nullable: true,
-          ),
           'typeCuisineDropDownValue': debugSerializeParam(
             typeCuisineDropDownValue,
             ParamType.int,
