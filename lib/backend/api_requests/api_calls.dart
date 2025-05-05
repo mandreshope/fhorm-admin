@@ -24,7 +24,9 @@ class GetEstablishmentsCall {
         apiUrl: 'https://fohrm-dev.ethumada.com/api/v2/etablissements',
         callType: ApiCallType.GET,
         // ignore: prefer_const_literals_to_create_immutables - can be mutated by interceptors
-        headers: {},
+        headers: {
+          'Access-Control-Allow-Credentials': 'true',
+        },
         // ignore: prefer_const_literals_to_create_immutables - can be mutated by interceptors
         params: {
           'page': page,

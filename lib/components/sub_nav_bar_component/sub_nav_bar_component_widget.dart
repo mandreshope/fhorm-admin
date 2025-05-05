@@ -186,7 +186,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 0
-                    ? Color(0x633D6BB2)
+                    ? Color(0x3F3D6BB2)
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -196,9 +196,9 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                       FFAppConstants.pagePadding,
                       0.0,
                     ),
-                    5.0,
                     0.0,
-                    5.0),
+                    0.0,
+                    0.0),
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
                   children: [
@@ -217,6 +217,73 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                     Expanded(
                       child: Text(
                         'Utilisateurs',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.poppins(
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              letterSpacing: 0.0,
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                    ),
+                    Container(
+                      width: 5.0,
+                      height: 40.0,
+                      decoration: BoxDecoration(
+                        color: widget!.selectedPageIndex == 0
+                            ? FlutterFlowTheme.of(context).primary
+                            : Color(0x00000000),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: widget!.selectedPageIndex == 1
+                    ? Color(0x3F3D6BB2)
+                    : Color(0x00000000),
+              ),
+              alignment: AlignmentDirectional(0.0, 0.0),
+              child: Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                    valueOrDefault<double>(
+                      FFAppConstants.pagePadding,
+                      0.0,
+                    ),
+                    0.0,
+                    0.0,
+                    0.0),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 20.0, 0.0),
+                      child: Container(
+                        width: 5.0,
+                        height: 5.0,
+                        decoration: BoxDecoration(
+                          color: FlutterFlowTheme.of(context).primaryText,
+                          borderRadius: BorderRadius.circular(24.0),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        'Roles',
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
