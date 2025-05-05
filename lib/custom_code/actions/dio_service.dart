@@ -138,7 +138,8 @@ class DioService extends FFApiInterceptor {
     late Response response;
     if (await checkInternetConnexionAction()) {
       try {
-        response = await _dio.get(path, queryParameters: queryParameters);
+        response = await _dio.get(path,
+            queryParameters: queryParameters, options: Options(method: 'GET'));
       } catch (error) {
         _exception(error);
       }

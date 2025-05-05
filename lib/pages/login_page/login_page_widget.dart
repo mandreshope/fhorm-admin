@@ -766,7 +766,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                 borderRadius: BorderRadius.circular(8.0),
                                 child: SvgPicture.asset(
                                   'assets/images/fhorm_logo.svg',
-                                  width: 131.0,
+                                  width: 166.03,
                                   height: 118.0,
                                   fit: BoxFit.cover,
                                   alignment: Alignment(1.0, 0.0),
