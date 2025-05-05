@@ -71,6 +71,18 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
   late Set<int> selectedValues;
   final TextEditingController _textEditingController = TextEditingController();
 
+  Map<int, String> get optionLabels => Map.fromEntries(
+        widget.options.asMap().entries.map(
+              (option) => MapEntry(
+                option.value,
+                widget.optionLabels == null ||
+                        widget.optionLabels!.length < option.key + 1
+                    ? option.value.toString()
+                    : widget.optionLabels![option.key],
+              ),
+            ),
+      );
+
   String _optionLabel(int option) {
     final index = widget.options.indexOf(option);
     if (widget.optionLabels != null && index < widget.optionLabels!.length) {
@@ -166,14 +178,20 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
     );
   }
 
+  Text? _createHintText() => widget.hintText != null
+      ? Text(widget.hintText!, style: _textStyle)
+      : null;
+
   Widget _buildDropdown() {
     return DropdownButton2<int>(
       isExpanded: true,
       items: _buildMultiselectItems(),
-      onChanged: widget.disabled ? null : (_) {},
-      hint: widget.hintText != null
-          ? Text(widget.hintText!, style: _textStyle)
-          : null,
+      onChanged: widget.disabled
+          ? null
+          : (_) {
+              widget.onChanged?.call(selectedValues.toList());
+            },
+      hint: _createHintText(),
       iconStyleData: widget.icon != null
           ? IconStyleData(icon: widget.icon!)
           : const IconStyleData(),
@@ -195,17 +213,20 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
         maxHeight: widget.maxHeight,
         padding: EdgeInsets.zero,
       ),
-      selectedItemBuilder: (context) => [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            selectedValues.map(_optionLabel).join(', '),
-            style: _textStyle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
+      selectedItemBuilder: (context) => widget.options
+          .map(
+            (item) => Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  selectedValues
+                      .where((v) => optionLabels.containsKey(v))
+                      .map((v) => optionLabels[v])
+                      .join(', '),
+                  style: _textStyle,
+                  maxLines: 1,
+                )),
+          )
+          .toList(),
       dropdownSearchData: widget.isSearchable
           ? DropdownSearchData<int>(
               searchController: _textEditingController,
@@ -213,6 +234,8 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
               searchInnerWidget: Padding(
                 padding: const EdgeInsets.all(8),
                 child: TextFormField(
+                  maxLines: 5,
+                  minLines: 1,
                   controller: _textEditingController,
                   cursorColor: widget.searchCursorColor,
                   style: _searchTextStyle,
@@ -242,12 +265,12 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
 
   List<DropdownMenuItem<int>> _buildMultiselectItems() {
     return widget.options.map((int item) {
-      final isSelected = selectedValues.contains(item);
       return DropdownMenuItem<int>(
         value: item,
         enabled: false,
         child: StatefulBuilder(
           builder: (context, menuSetState) {
+            final isSelected = selectedValues.contains(item);
             return InkWell(
               onTap: () {
                 setState(() {
@@ -256,9 +279,9 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
                   } else {
                     selectedValues.add(item);
                   }
-                  widget.onChanged?.call(selectedValues.toList());
                 });
                 menuSetState(() {});
+                widget.onChanged?.call(selectedValues.toList());
               },
               child: Container(
                 height: double.infinity,

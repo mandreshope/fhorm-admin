@@ -6,12 +6,10 @@ import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/numeric_field_component/numeric_field_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
-import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
@@ -192,6 +190,118 @@ class EstablishmentAddPageModel
 
   int? get categorieSelectedState => _categorieSelectedState;
 
+  late LoggableList<int> _typeCuisineSelectedState = LoggableList([]);
+  set typeCuisineSelectedState(List<int> value) {
+    if (value != null) {
+      _typeCuisineSelectedState = LoggableList(value);
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int> get typeCuisineSelectedState =>
+      _typeCuisineSelectedState?..logger = () => debugLogWidgetClass(this);
+  void addToTypeCuisineSelectedState(int item) =>
+      typeCuisineSelectedState.add(item);
+  void removeFromTypeCuisineSelectedState(int item) =>
+      typeCuisineSelectedState.remove(item);
+  void removeAtIndexFromTypeCuisineSelectedState(int index) =>
+      typeCuisineSelectedState.removeAt(index);
+  void insertAtIndexInTypeCuisineSelectedState(int index, int item) =>
+      typeCuisineSelectedState.insert(index, item);
+  void updateTypeCuisineSelectedStateAtIndex(
+          int index, Function(int) updateFn) =>
+      typeCuisineSelectedState[index] =
+          updateFn(typeCuisineSelectedState[index]);
+
+  late LoggableList<int> _typeChambreSelectedState = LoggableList([]);
+  set typeChambreSelectedState(List<int> value) {
+    if (value != null) {
+      _typeChambreSelectedState = LoggableList(value);
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int> get typeChambreSelectedState =>
+      _typeChambreSelectedState?..logger = () => debugLogWidgetClass(this);
+  void addToTypeChambreSelectedState(int item) =>
+      typeChambreSelectedState.add(item);
+  void removeFromTypeChambreSelectedState(int item) =>
+      typeChambreSelectedState.remove(item);
+  void removeAtIndexFromTypeChambreSelectedState(int index) =>
+      typeChambreSelectedState.removeAt(index);
+  void insertAtIndexInTypeChambreSelectedState(int index, int item) =>
+      typeChambreSelectedState.insert(index, item);
+  void updateTypeChambreSelectedStateAtIndex(
+          int index, Function(int) updateFn) =>
+      typeChambreSelectedState[index] =
+          updateFn(typeChambreSelectedState[index]);
+
+  late LoggableList<int> _prixMenuSelectedState = LoggableList([]);
+  set prixMenuSelectedState(List<int> value) {
+    if (value != null) {
+      _prixMenuSelectedState = LoggableList(value);
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int> get prixMenuSelectedState =>
+      _prixMenuSelectedState?..logger = () => debugLogWidgetClass(this);
+  void addToPrixMenuSelectedState(int item) => prixMenuSelectedState.add(item);
+  void removeFromPrixMenuSelectedState(int item) =>
+      prixMenuSelectedState.remove(item);
+  void removeAtIndexFromPrixMenuSelectedState(int index) =>
+      prixMenuSelectedState.removeAt(index);
+  void insertAtIndexInPrixMenuSelectedState(int index, int item) =>
+      prixMenuSelectedState.insert(index, item);
+  void updatePrixMenuSelectedStateAtIndex(int index, Function(int) updateFn) =>
+      prixMenuSelectedState[index] = updateFn(prixMenuSelectedState[index]);
+
+  late LoggableList<int> _prixPlatSelectedState = LoggableList([]);
+  set prixPlatSelectedState(List<int> value) {
+    if (value != null) {
+      _prixPlatSelectedState = LoggableList(value);
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int> get prixPlatSelectedState =>
+      _prixPlatSelectedState?..logger = () => debugLogWidgetClass(this);
+  void addToPrixPlatSelectedState(int item) => prixPlatSelectedState.add(item);
+  void removeFromPrixPlatSelectedState(int item) =>
+      prixPlatSelectedState.remove(item);
+  void removeAtIndexFromPrixPlatSelectedState(int index) =>
+      prixPlatSelectedState.removeAt(index);
+  void insertAtIndexInPrixPlatSelectedState(int index, int item) =>
+      prixPlatSelectedState.insert(index, item);
+  void updatePrixPlatSelectedStateAtIndex(int index, Function(int) updateFn) =>
+      prixPlatSelectedState[index] = updateFn(prixPlatSelectedState[index]);
+
+  late LoggableList<int> _promotionSelectedState = LoggableList([]);
+  set promotionSelectedState(List<int> value) {
+    if (value != null) {
+      _promotionSelectedState = LoggableList(value);
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<int> get promotionSelectedState =>
+      _promotionSelectedState?..logger = () => debugLogWidgetClass(this);
+  void addToPromotionSelectedState(int item) =>
+      promotionSelectedState.add(item);
+  void removeFromPromotionSelectedState(int item) =>
+      promotionSelectedState.remove(item);
+  void removeAtIndexFromPromotionSelectedState(int index) =>
+      promotionSelectedState.removeAt(index);
+  void insertAtIndexInPromotionSelectedState(int index, int item) =>
+      promotionSelectedState.insert(index, item);
+  void updatePromotionSelectedStateAtIndex(int index, Function(int) updateFn) =>
+      promotionSelectedState[index] = updateFn(promotionSelectedState[index]);
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
@@ -246,94 +356,14 @@ class EstablishmentAddPageModel
   late LabelFormModel labelFormModel2;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel3;
-  // State field(s) for TypeCuisineDropDown widget.
-  LoggableList<int>? _typeCuisineDropDownValue;
-  set typeCuisineDropDownValue(List<int>? value) {
-    if (value != null) {
-      _typeCuisineDropDownValue = LoggableList(value);
-    } else {
-      _typeCuisineDropDownValue = null;
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int>? get typeCuisineDropDownValue =>
-      _typeCuisineDropDownValue?..logger = () => debugLogWidgetClass(this);
-
-  FormFieldController<List<int>>? typeCuisineDropDownValueController;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel4;
-  // State field(s) for TypeChambreDropDown widget.
-  LoggableList<int>? _typeChambreDropDownValue;
-  set typeChambreDropDownValue(List<int>? value) {
-    if (value != null) {
-      _typeChambreDropDownValue = LoggableList(value);
-    } else {
-      _typeChambreDropDownValue = null;
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int>? get typeChambreDropDownValue =>
-      _typeChambreDropDownValue?..logger = () => debugLogWidgetClass(this);
-
-  FormFieldController<List<int>>? typeChambreDropDownValueController;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel5;
-  // State field(s) for PrixMenuDropDown widget.
-  LoggableList<int>? _prixMenuDropDownValue;
-  set prixMenuDropDownValue(List<int>? value) {
-    if (value != null) {
-      _prixMenuDropDownValue = LoggableList(value);
-    } else {
-      _prixMenuDropDownValue = null;
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int>? get prixMenuDropDownValue =>
-      _prixMenuDropDownValue?..logger = () => debugLogWidgetClass(this);
-
-  FormFieldController<List<int>>? prixMenuDropDownValueController;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel6;
-  // State field(s) for PrixPlatDropDown widget.
-  LoggableList<int>? _prixPlatDropDownValue;
-  set prixPlatDropDownValue(List<int>? value) {
-    if (value != null) {
-      _prixPlatDropDownValue = LoggableList(value);
-    } else {
-      _prixPlatDropDownValue = null;
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int>? get prixPlatDropDownValue =>
-      _prixPlatDropDownValue?..logger = () => debugLogWidgetClass(this);
-
-  FormFieldController<List<int>>? prixPlatDropDownValueController;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel7;
-  // State field(s) for PromotionDropDown widget.
-  LoggableList<int>? _promotionDropDownValue;
-  set promotionDropDownValue(List<int>? value) {
-    if (value != null) {
-      _promotionDropDownValue = LoggableList(value);
-    } else {
-      _promotionDropDownValue = null;
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int>? get promotionDropDownValue =>
-      _promotionDropDownValue?..logger = () => debugLogWidgetClass(this);
-
-  FormFieldController<List<int>>? promotionDropDownValueController;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -638,53 +668,61 @@ class EstablishmentAddPageModel
                 'reference=QiUKHwoWY2F0ZWdvcmllU2VsZWN0ZWRTdGF0ZRIFeTFha3NyAggBUAFaFmNhdGVnb3JpZVNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'int',
             nullable: true,
-          )
-        },
-        widgetStates: {
-          'typeCuisineDropDownValue': debugSerializeParam(
-            typeCuisineDropDownValue,
-            ParamType.int,
-            isList: true,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'int',
-            nullable: true,
           ),
-          'typeChambreDropDownValue': debugSerializeParam(
-            typeChambreDropDownValue,
+          'typeCuisineSelectedState': debugSerializeParam(
+            typeCuisineSelectedState,
             ParamType.int,
             isList: true,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QikKIQoYdHlwZUN1aXNpbmVTZWxlY3RlZFN0YXRlEgU3aHB6a3IEEgIIAVABWhh0eXBlQ3Vpc2luZVNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'int',
-            nullable: true,
+            nullable: false,
           ),
-          'prixMenuDropDownValue': debugSerializeParam(
-            prixMenuDropDownValue,
+          'typeChambreSelectedState': debugSerializeParam(
+            typeChambreSelectedState,
             ParamType.int,
             isList: true,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QikKIQoYdHlwZUNoYW1icmVTZWxlY3RlZFN0YXRlEgVmbGl2eHIEEgIIAVABWhh0eXBlQ2hhbWJyZVNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'int',
-            nullable: true,
+            nullable: false,
           ),
-          'prixPlatDropDownValue': debugSerializeParam(
-            prixPlatDropDownValue,
+          'prixMenuSelectedState': debugSerializeParam(
+            prixMenuSelectedState,
             ParamType.int,
             isList: true,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QiYKHgoVcHJpeE1lbnVTZWxlY3RlZFN0YXRlEgUyajl6ZnIEEgIIAVABWhVwcml4TWVudVNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'int',
-            nullable: true,
+            nullable: false,
           ),
-          'promotionDropDownValue': debugSerializeParam(
-            promotionDropDownValue,
+          'prixPlatSelectedState': debugSerializeParam(
+            prixPlatSelectedState,
             ParamType.int,
             isList: true,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QiYKHgoVcHJpeFBsYXRTZWxlY3RlZFN0YXRlEgV1OTUwMnIEEgIIAVABWhVwcml4UGxhdFNlbGVjdGVkU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
             name: 'int',
-            nullable: true,
+            nullable: false,
+          ),
+          'promotionSelectedState': debugSerializeParam(
+            promotionSelectedState,
+            ParamType.int,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QicKHwoWcHJvbW90aW9uU2VsZWN0ZWRTdGF0ZRIFZGRpZXZyBBICCAFQAVoWcHJvbW90aW9uU2VsZWN0ZWRTdGF0ZWIURXN0YWJsaXNobWVudEFkZFBhZ2U=',
+            name: 'int',
+            nullable: false,
           )
         },
         actionOutputs: {

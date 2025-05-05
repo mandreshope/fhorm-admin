@@ -251,12 +251,7 @@ class _SingleDropdownWidgetState<int> extends State<SingleDropdownWidget<int>> {
               searchController: _textEditingController,
               searchInnerWidgetHeight: 50,
               searchInnerWidget: Container(
-                padding: const EdgeInsets.only(
-                  top: 8,
-                  bottom: 4,
-                  right: 8,
-                  left: 8,
-                ),
+                padding: const EdgeInsets.all(8),
                 child: TextFormField(
                   maxLines: 5,
                   minLines: 1,
@@ -267,7 +262,7 @@ class _SingleDropdownWidgetState<int> extends State<SingleDropdownWidget<int>> {
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 10,
-                      vertical: 8,
+                      vertical: 15,
                     ),
                     hintText: widget.searchHintText,
                     hintStyle: searchTextStyle.copyWith(

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 
 import 'index.dart'; // Imports other custom actions
 
+import 'index.dart'; // Imports other custom actions
+
 import 'package:dio/dio.dart';
 import 'dio_service.dart';
 import 'package:collection/collection.dart';
@@ -27,73 +29,67 @@ Future addEtablissementApiAction(
   PromotionPageStruct? promotionsState,
 ) async {
   try {
-    etablissement?.updateTypesCuisine((v) {
-      return v.map((e) {
-        final selected = typeCuisineState?.content
-            .firstWhereOrNull((s) => s.id == e.idTypeCuisine);
-        return TypeCuisineStruct(
-          id: selected?.idTypeCuisine,
-          idTypeCuisine: selected?.idTypeCuisine,
-          nomTypeCuisine: selected?.nomTypeCuisine,
-        );
-      }).toList();
-    });
-    etablissement?.updateTypeChambre((v) {
-      return v.map((e) {
-        final selected = typeChambreState?.content
-            .firstWhereOrNull((s) => s.id == e.idTypeChambre);
-        return TypeChambreStruct(
-          id: selected?.idTypeChambre,
-          idTypeChambre: selected?.idTypeChambre,
-          nomTypeChambre: selected?.nomTypeChambre,
-          descriptionTypeChambre: selected?.descriptionTypeChambre,
-          prixChambres: selected?.prixChambres,
-          imageTypeChambre: selected?.imageTypeChambre,
-        );
-      }).toList();
-    });
-    etablissement?.updatePrixMenus((v) {
-      return v.map((e) {
-        final selected = prixMenusState?.content
-            .firstWhereOrNull((s) => s.id == e.idPrixMenu);
-        return PrixMenuStruct(
-          id: selected?.id,
-          idPrixMenu: selected?.idPrixMenu,
-          typePrix: selected?.typePrix,
-          montantAriary: selected?.montantAriary,
-        );
-      }).toList();
-    });
-    etablissement?.updatePrixPlats((v) {
-      return v.map((e) {
-        final selected = prixPlatsState?.content
-            .firstWhereOrNull((s) => s.id == e.idPrixPlat);
-        return PrixPlatStruct(
-          id: selected?.id,
-          idPrixPlat: selected?.idPrixPlat,
-          typePrix: selected?.typePrix,
-          montantAriary: selected?.montantAriary,
-        );
-      }).toList();
-    });
-    etablissement?.updatePromotions((v) {
-      return v.map((e) {
-        final selected = promotionsState?.content
-            .firstWhereOrNull((s) => s.id == e.idPromotion);
-        return PromotionStruct(
-          id: selected?.id,
-          idPromotion: selected?.idPromotion,
-          nomPromotion: selected?.nomPromotion,
-          descriptionPromotion: selected?.descriptionPromotion,
-          imagePromotion: selected?.imagePromotion,
-          imagesGaleriePromotion: selected?.imagesGaleriePromotion,
-          dateDebutPromotion: selected?.dateDebutPromotion,
-          dateFinPromotion: selected?.dateFinPromotion,
-          pourcentageReduction: selected?.pourcentageReduction,
-          typePromotion: selected?.typePromotion,
-        );
-      }).toList();
-    });
+    etablissement?.typesCuisine = etablissement.typesCuisine.map((v) {
+      final selected = typeCuisineState?.content
+          .firstWhereOrNull((s) => s.id == v.idTypeCuisine);
+      return TypeCuisineStruct(
+        // id: selected?.id,
+        idTypeCuisine: selected?.id,
+        nomTypeCuisine: selected?.nomTypeCuisine,
+      );
+    }).toList();
+    etablissement?.typeChambre = etablissement.typeChambre.map((v) {
+      final selected = typeChambreState?.content
+          .firstWhereOrNull((s) => s.id == v.idTypeChambre);
+      return TypeChambreStruct(
+        // id: selected?.id,
+        // idTypeChambre: selected?.id,
+        nomTypeChambre: selected?.nomTypeChambre,
+        descriptionTypeChambre: selected?.descriptionTypeChambre,
+        // prixChambres: selected?.prixChambres,
+        // imageTypeChambre: selected?.imageTypeChambre,
+      );
+    }).toList();
+    etablissement?.prixMenus = etablissement.prixMenus.map((v) {
+      final selected =
+          prixMenusState?.content.firstWhereOrNull((s) => s.id == v.idPrixMenu);
+      return PrixMenuStruct(
+        // id: selected?.id,
+        // idPrixMenu: selected?.id,
+        typePrix: selected?.typePrix.toLowerCase(),
+        montantAriary: selected?.montantAriary,
+      );
+    }).toList();
+
+    etablissement?.prixPlats = etablissement.prixPlats.map((v) {
+      final selected =
+          prixPlatsState?.content.firstWhereOrNull((s) => s.id == v.idPrixPlat);
+      return PrixPlatStruct(
+        // id: selected?.id,
+        // idPrixPlat: selected?.id,
+        typePrix: selected?.typePrix.toLowerCase(),
+        montantAriary: selected?.montantAriary,
+      );
+    }).toList();
+
+    etablissement?.promotions = etablissement.promotions.map((v) {
+      final selected = promotionsState?.content
+          .firstWhereOrNull((s) => s.id == v.idPromotion);
+      return PromotionStruct(
+        // id: selected?.id,
+        // idPromotion: selected?.id,
+        nomPromotion: selected?.nomPromotion,
+        descriptionPromotion: selected?.descriptionPromotion,
+        // imagePromotion: selected?.imagePromotion,
+        // imagesGaleriePromotion: selected?.imagesGaleriePromotion,
+        dateDebutPromotion: selected?.dateDebutPromotion,
+        dateFinPromotion: selected?.dateFinPromotion,
+        pourcentageReduction: selected?.pourcentageReduction,
+        typePromotion: TypePromotionStruct(idTypePromotion: 1),
+        // typePromotion: selected?.typePromotion,
+      );
+    }).toList();
+
     var data = FormData.fromMap({
       if (imageProfil != null)
         'imageProfil': MultipartFile.fromBytes(

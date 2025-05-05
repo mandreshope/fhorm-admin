@@ -16,7 +16,7 @@ class PromotionStruct extends BaseStruct {
     String? imagePromotion,
     String? imagesGaleriePromotion,
     int? pourcentageReduction,
-    String? idTypePromotion,
+    int? idTypePromotion,
     TypePromotionStruct? typePromotion,
     int? idEtablissement,
     List<LinkStruct>? links,
@@ -132,12 +132,15 @@ class PromotionStruct extends BaseStruct {
   bool hasPourcentageReduction() => _pourcentageReduction != null;
 
   // "idTypePromotion" field.
-  String? _idTypePromotion;
-  String get idTypePromotion => _idTypePromotion ?? '';
-  set idTypePromotion(String? val) {
+  int? _idTypePromotion;
+  int get idTypePromotion => _idTypePromotion ?? 0;
+  set idTypePromotion(int? val) {
     _idTypePromotion = val;
     debugLog();
   }
+
+  void incrementIdTypePromotion(int amount) =>
+      idTypePromotion = idTypePromotion + amount;
 
   bool hasIdTypePromotion() => _idTypePromotion != null;
 
@@ -200,7 +203,7 @@ class PromotionStruct extends BaseStruct {
         imagePromotion: data['imagePromotion'] as String?,
         imagesGaleriePromotion: data['imagesGaleriePromotion'] as String?,
         pourcentageReduction: castToType<int>(data['pourcentageReduction']),
-        idTypePromotion: data['idTypePromotion'] as String?,
+        idTypePromotion: castToType<int>(data['idTypePromotion']),
         typePromotion: data['typePromotion'] is TypePromotionStruct
             ? data['typePromotion']
             : TypePromotionStruct.maybeFromMap(data['typePromotion']),
@@ -271,7 +274,7 @@ class PromotionStruct extends BaseStruct {
         ),
         'idTypePromotion': serializeParam(
           _idTypePromotion,
-          ParamType.String,
+          ParamType.int,
         ),
         'typePromotion': serializeParam(
           _typePromotion,
@@ -337,7 +340,7 @@ class PromotionStruct extends BaseStruct {
         ),
         idTypePromotion: deserializeParam(
           data['idTypePromotion'],
-          ParamType.String,
+          ParamType.int,
           false,
         ),
         typePromotion: deserializeStructParam(
@@ -416,8 +419,8 @@ class PromotionStruct extends BaseStruct {
         ),
         'idTypePromotion': debugSerializeParam(
           idTypePromotion,
-          ParamType.String,
-          name: 'String',
+          ParamType.int,
+          name: 'int',
           nullable: false,
         ),
         'typePromotion': debugSerializeParam(
@@ -491,7 +494,7 @@ PromotionStruct createPromotionStruct({
   String? imagePromotion,
   String? imagesGaleriePromotion,
   int? pourcentageReduction,
-  String? idTypePromotion,
+  int? idTypePromotion,
   TypePromotionStruct? typePromotion,
   int? idEtablissement,
 }) =>
