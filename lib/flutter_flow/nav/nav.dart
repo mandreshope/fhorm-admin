@@ -36,8 +36,10 @@ const debugRouteLinkMap = {
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentDetailsPage',
   '/establishmentAddPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-  '/configurationsPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ConfigurationsPage'
+  '/usersDetailsPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersDetailsPage',
+  '/usersPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -117,9 +119,14 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => EstablishmentAddPageWidget(),
         ),
         FFRoute(
-          name: ConfigurationsPageWidget.routeName,
-          path: ConfigurationsPageWidget.routePath,
-          builder: (context, params) => ConfigurationsPageWidget(),
+          name: UsersDetailsPageWidget.routeName,
+          path: UsersDetailsPageWidget.routePath,
+          builder: (context, params) => UsersDetailsPageWidget(),
+        ),
+        FFRoute(
+          name: UsersPageWidget.routeName,
+          path: UsersPageWidget.routePath,
+          builder: (context, params) => UsersPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],

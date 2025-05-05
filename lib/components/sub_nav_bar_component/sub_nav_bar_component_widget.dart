@@ -307,7 +307,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                       width: 5.0,
                       height: 40.0,
                       decoration: BoxDecoration(
-                        color: widget!.selectedPageIndex == 0
+                        color: widget!.selectedPageIndex == 1
                             ? FlutterFlowTheme.of(context).primary
                             : Color(0x00000000),
                       ),
