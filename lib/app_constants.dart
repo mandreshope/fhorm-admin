@@ -14,6 +14,8 @@ abstract class FFAppConstants {
   static const String prixPlatEndpoint = 'prixPlats';
   static const String promotionEndpoint = 'promotions';
   static const String etablissementEndpoint = 'etablissements';
+  static const String utilisateursEndpoint = 'utilisateurs';
+  static const String rolesEndpoint = 'roles';
   static Map<String, DebugDataField> toDebugSerializableMap() => {
         'borderRadius': debugSerializeParam(
           borderRadius,
@@ -132,6 +134,26 @@ abstract class FFAppConstants {
               'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
           searchReference:
               'reference=EicKHwoVZXRhYmxpc3NlbWVudEVuZHBvaW50EgYzcnhucXByAggDegBaFWV0YWJsaXNzZW1lbnRFbmRwb2ludA==',
+          name: 'String',
+          nullable: false,
+        ),
+        'utilisateursEndpoint': debugSerializeParam(
+          utilisateursEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiYKHgoUdXRpbGlzYXRldXJzRW5kcG9pbnQSBnI4YzBteHICCAN6AFoUdXRpbGlzYXRldXJzRW5kcG9pbnQ=',
+          name: 'String',
+          nullable: false,
+        ),
+        'rolesEndpoint': debugSerializeParam(
+          rolesEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=Eh8KFwoNcm9sZXNFbmRwb2ludBIGdjhvNnNjcgIIA3oAWg1yb2xlc0VuZHBvaW50',
           name: 'String',
           nullable: false,
         )
