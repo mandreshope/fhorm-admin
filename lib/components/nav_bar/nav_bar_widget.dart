@@ -309,7 +309,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         context.pushNamed(
-                          ConfigurationsPageWidget.routeName,
+                          UsersDetailsPageWidget.routeName,
                           extra: <String, dynamic>{
                             kTransitionInfoKey: TransitionInfo(
                               hasTransition: true,

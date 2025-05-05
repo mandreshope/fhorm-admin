@@ -39,7 +39,10 @@ class DioService extends FFApiInterceptor {
         onRequest: (options, handler) async {
           final token = FFAppState().token;
           if (token != null && token.isNotEmpty) {
-            options.headers.addAll({"Authorization": "Bearer $token"});
+            options.headers.addAll({
+              "Authorization": "Bearer $token",
+              "Access-Control-Allow-Credentials": true
+            });
             debugPrint('Authorization ${options.headers["Authorization"]}');
             debugPrint('REQUEST[${options.method}] => PATH: ${options.uri}');
             debugPrint(

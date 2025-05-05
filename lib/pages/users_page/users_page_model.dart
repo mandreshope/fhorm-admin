@@ -3,21 +3,19 @@ import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
-import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
-import 'configurations_page_widget.dart' show ConfigurationsPageWidget;
+import 'users_page_widget.dart' show UsersPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-class ConfigurationsPageModel
-    extends FlutterFlowModel<ConfigurationsPageWidget> {
+class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
   ///  Local state fields for this page.
 
   late LoggableList<EtablissementStruct> _establishmentsState =
@@ -47,7 +45,7 @@ class ConfigurationsPageModel
 
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - API (getEstablishments)] action in ConfigurationsPage widget.
+  // Stores action output result for [Backend Call - API (getEstablishments)] action in UsersPage widget.
   ApiCallResponse? _apiResultEstablishments;
   set apiResultEstablishments(ApiCallResponse? value) {
     _apiResultEstablishments = value;
@@ -87,9 +85,9 @@ class ConfigurationsPageModel
             ParamType.DataStruct,
             isList: true,
             link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ConfigurationsPage',
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
             searchReference:
-                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYhJDb25maWd1cmF0aW9uc1BhZ2U=',
+                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYglVc2Vyc1BhZ2U=',
             name: 'Etablissement',
             nullable: false,
           )
@@ -99,7 +97,7 @@ class ConfigurationsPageModel
             apiResultEstablishments,
             ParamType.ApiResponse,
             link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ConfigurationsPage',
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
             name: 'ApiCallResponse',
             nullable: true,
           )
@@ -118,9 +116,8 @@ class ConfigurationsPageModel
           ),
         }.withoutNulls,
         link:
-            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=ConfigurationsPage',
-        searchReference:
-            'reference=OhJDb25maWd1cmF0aW9uc1BhZ2VQAVoSQ29uZmlndXJhdGlvbnNQYWdl',
-        widgetClassName: 'ConfigurationsPage',
+            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=UsersPage',
+        searchReference: 'reference=OglVc2Vyc1BhZ2VQAVoJVXNlcnNQYWdl',
+        widgetClassName: 'UsersPage',
       );
 }

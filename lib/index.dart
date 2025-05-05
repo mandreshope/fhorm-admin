@@ -9,5 +9,6 @@ export '/pages/establishment_details_page/establishment_details_page_widget.dart
     show EstablishmentDetailsPageWidget;
 export '/pages/establishment_add_page/establishment_add_page_widget.dart'
     show EstablishmentAddPageWidget;
-export '/pages/configurations_page/configurations_page_widget.dart'
-    show ConfigurationsPageWidget;
+export '/pages/users_details_page/users_details_page_widget.dart'
+    show UsersDetailsPageWidget;
+export '/pages/users_page/users_page_widget.dart' show UsersPageWidget;
