@@ -21,7 +21,7 @@ class GetEstablishmentsCall {
       // ignore: prefer_const_constructors - can be mutated by interceptors
       ApiCallOptions(
         callName: 'getEstablishments',
-        apiUrl: 'https://fohrm-dev.ethumada.com/api/v1/etablissements',
+        apiUrl: 'https://fohrm-dev.ethumada.com/api/v2/etablissements',
         callType: ApiCallType.GET,
         // ignore: prefer_const_literals_to_create_immutables - can be mutated by interceptors
         headers: {

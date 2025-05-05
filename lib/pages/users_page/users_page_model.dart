@@ -1,13 +1,15 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
+import '/flutter_flow/flutter_flow_data_table.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'users_page_widget.dart' show UsersPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -18,46 +20,32 @@ import 'package:provider/provider.dart';
 class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
   ///  Local state fields for this page.
 
-  late LoggableList<EtablissementStruct> _establishmentsState =
-      LoggableList([]);
-  set establishmentsState(List<EtablissementStruct> value) {
-    if (value != null) {
-      _establishmentsState = LoggableList(value);
-    }
-
+  UtilisateurPageStruct? _utilisateursState;
+  set utilisateursState(UtilisateurPageStruct? value) {
+    _utilisateursState = value;
     debugLogWidgetClass(this);
   }
 
-  List<EtablissementStruct> get establishmentsState =>
-      _establishmentsState?..logger = () => debugLogWidgetClass(this);
-  void addToEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.add(item);
-  void removeFromEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.remove(item);
-  void removeAtIndexFromEstablishmentsState(int index) =>
-      establishmentsState.removeAt(index);
-  void insertAtIndexInEstablishmentsState(
-          int index, EtablissementStruct item) =>
-      establishmentsState.insert(index, item);
-  void updateEstablishmentsStateAtIndex(
-          int index, Function(EtablissementStruct) updateFn) =>
-      establishmentsState[index] = updateFn(establishmentsState[index]);
+  UtilisateurPageStruct? get utilisateursState =>
+      _utilisateursState?..logger = () => debugLogWidgetClass(this);
+  void updateUtilisateursStateStruct(Function(UtilisateurPageStruct) updateFn) {
+    updateFn(utilisateursState ??= UtilisateurPageStruct());
+    debugLogWidgetClass(this);
+  }
 
   ///  State fields for stateful widgets in this page.
-
-  // Stores action output result for [Backend Call - API (getEstablishments)] action in UsersPage widget.
-  ApiCallResponse? _apiResultEstablishments;
-  set apiResultEstablishments(ApiCallResponse? value) {
-    _apiResultEstablishments = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultEstablishments => _apiResultEstablishments;
 
   // Model for NavBar component.
   late NavBarModel navBarModel;
   // Model for SubNavBarComponent component.
   late SubNavBarComponentModel subNavBarComponentModel;
+  // State field(s) for TextField widget.
+  FocusNode? textFieldFocusNode;
+  TextEditingController? textController;
+  String? Function(BuildContext, String?)? textControllerValidator;
+  // State field(s) for PaginatedDataTable widget.
+  final paginatedDataTableController =
+      FlutterFlowDataTableController<UtilisateurStruct>();
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -75,30 +63,44 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
   void dispose() {
     navBarModel.dispose();
     subNavBarComponentModel.dispose();
+    textFieldFocusNode?.dispose();
+    textController?.dispose();
+
+    paginatedDataTableController.dispose();
+  }
+
+  /// Action blocks.
+  Future refreshUtilisateurs(BuildContext context) async {
+    await actions.getUtilisateursApiAction(
+      (data) async {
+        utilisateursState = data;
+      },
+      (message) async {},
+      0,
+    );
   }
 
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
         localStates: {
-          'establishmentsState': debugSerializeParam(
-            establishmentsState,
+          'utilisateursState': debugSerializeParam(
+            utilisateursState,
             ParamType.DataStruct,
-            isList: true,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
             searchReference:
-                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYglVc2Vyc1BhZ2U=',
-            name: 'Etablissement',
-            nullable: false,
+                'reference=QjwKGgoRdXRpbGlzYXRldXJzU3RhdGUSBXFpNmIxch4IFCoaEhgKD1V0aWxpc2F0ZXVyUGFnZRIFNW54ODhQAVoRdXRpbGlzYXRldXJzU3RhdGViCVVzZXJzUGFnZQ==',
+            name: 'UtilisateurPage',
+            nullable: true,
           )
         },
-        actionOutputs: {
-          'apiResultEstablishments': debugSerializeParam(
-            apiResultEstablishments,
-            ParamType.ApiResponse,
+        widgetStates: {
+          'textFieldText': debugSerializeParam(
+            textController?.text,
+            ParamType.String,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
-            name: 'ApiCallResponse',
+            name: 'String',
             nullable: true,
           )
         },

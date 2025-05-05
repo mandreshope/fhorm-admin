@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 
 import 'index.dart'; // Imports other custom actions
 
+import 'index.dart'; // Imports other custom actions
+
 import '/backend/api_requests/api_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'dart:async';
@@ -43,9 +45,9 @@ class DioService extends FFApiInterceptor {
               "Authorization": "Bearer $token",
               "Access-Control-Allow-Credentials": true
             });
-            debugPrint('Authorization ${options.headers["Authorization"]}');
-            debugPrint('REQUEST[${options.method}] => PATH: ${options.uri}');
-            debugPrint(
+            print('Authorization ${options.headers["Authorization"]}');
+            print('REQUEST[${options.method}] => PATH: ${options.uri}');
+            print(
               'REQUEST[${options.method}] => QUERY PARAMS: ${options.queryParameters}',
             );
           }
@@ -57,7 +59,7 @@ class DioService extends FFApiInterceptor {
           // you can reject a `DioError` object eg: `handler.reject(dioError)`
         },
         onResponse: (response, handler) {
-          debugPrint(
+          print(
             'RESPONSE[${response.statusCode}] => DATA: ${jsonEncode(response.data)}',
           );
           // Do something with response data
@@ -66,7 +68,7 @@ class DioService extends FFApiInterceptor {
           // you can reject a `DioError` object eg: `handler.reject(dioError)`
         },
         onError: (DioException e, handler) async {
-          debugPrint(
+          print(
             'ERROR[$e] => PATH: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
           );
 

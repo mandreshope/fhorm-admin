@@ -19,7 +19,7 @@ class AuthInterceptor extends FFApiInterceptor {
     // the API call is made.
     final hasToken = FFAppState().token != null && FFAppState().token != '';
     if (hasToken) {
-      debugPrint('hasToken: $hasToken');
+      print('hasToken: $hasToken');
       options.headers['Authorization'] = 'Bearer ${FFAppState().token}';
     }
     return options;
