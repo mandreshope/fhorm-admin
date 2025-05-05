@@ -5,6 +5,7 @@ export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
 export 'dio_service.dart' show dioService;
 export 'get_categories_api_action.dart' show getCategoriesApiAction;
+export 'get_utilisateurs_api_action.dart' show getUtilisateursApiAction;
 export 'get_type_cuisines_api_action.dart' show getTypeCuisinesApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
