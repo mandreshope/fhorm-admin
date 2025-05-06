@@ -63,3 +63,16 @@ CategorieEtablissementStruct? toCategorieFunction(int? id) {
   if (id == null) return null;
   return CategorieEtablissementStruct(idCategorieEtablissement: id);
 }
+
+String? toDateServerFunction(DateTime? date) {
+  if (date == null) return '';
+
+  String twoDigits(int n) {
+    if (n >= 10) return '$n';
+    return '0$n';
+  }
+
+  String formatDatePayload =
+      "${date.year}-${twoDigits(date.month)}-${twoDigits(date.day)}";
+  return formatDatePayload;
+}

@@ -39,7 +39,9 @@ const debugRouteLinkMap = {
   '/usersDetailsPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersDetailsPage',
   '/usersPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
+  '/usersAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersAddPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -127,6 +129,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: UsersPageWidget.routeName,
           path: UsersPageWidget.routePath,
           builder: (context, params) => UsersPageWidget(),
+        ),
+        FFRoute(
+          name: UsersAddPageWidget.routeName,
+          path: UsersAddPageWidget.routePath,
+          builder: (context, params) => UsersAddPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],

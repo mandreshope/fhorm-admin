@@ -97,7 +97,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
       width: 230.0,
       height: double.infinity,
       decoration: BoxDecoration(
-        color: FlutterFlowTheme.of(context).secondaryBackground,
+        color: FlutterFlowTheme.of(context).navBarColor2,
       ),
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 20.0),

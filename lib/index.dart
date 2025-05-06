@@ -12,3 +12,5 @@ export '/pages/establishment_add_page/establishment_add_page_widget.dart'
 export '/pages/users_details_page/users_details_page_widget.dart'
     show UsersDetailsPageWidget;
 export '/pages/users_page/users_page_widget.dart' show UsersPageWidget;
+export '/pages/users_add_page/users_add_page_widget.dart'
+    show UsersAddPageWidget;
