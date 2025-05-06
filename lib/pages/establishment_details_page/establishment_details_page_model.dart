@@ -1,4 +1,3 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -8,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/index.dart';
 import 'establishment_details_page_widget.dart'
     show EstablishmentDetailsPageWidget;
 import 'package:flutter/material.dart';
@@ -47,15 +47,6 @@ class EstablishmentDetailsPageModel
 
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - API (getEstablishments)] action in EstablishmentDetailsPage widget.
-  ApiCallResponse? _apiResultEstablishments;
-  set apiResultEstablishments(ApiCallResponse? value) {
-    _apiResultEstablishments = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultEstablishments => _apiResultEstablishments;
-
   // Model for NavBar component.
   late NavBarModel navBarModel;
 
@@ -87,16 +78,6 @@ class EstablishmentDetailsPageModel
                 'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYhhFc3RhYmxpc2htZW50RGV0YWlsc1BhZ2U=',
             name: 'Etablissement',
             nullable: false,
-          )
-        },
-        actionOutputs: {
-          'apiResultEstablishments': debugSerializeParam(
-            apiResultEstablishments,
-            ParamType.ApiResponse,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentDetailsPage',
-            name: 'ApiCallResponse',
-            nullable: true,
           )
         },
         generatorVariables: debugGeneratorVariables,

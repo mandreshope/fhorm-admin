@@ -1,4 +1,5 @@
 import '/backend/schema/structs/index.dart';
+import '/components/delete_user_dialog_component/delete_user_dialog_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -9,6 +10,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -42,8 +45,21 @@ class _UsersPageWidgetState extends State<UsersPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await _model.refreshUtilisateurs(context);
-      safeSetState(() {});
+      if (FFAppState().token != null && FFAppState().token != '') {
+        await _model.refreshUtilisateurs(context);
+        safeSetState(() {});
+      } else {
+        context.goNamed(
+          SplashPageWidget.routeName,
+          extra: <String, dynamic>{
+            kTransitionInfoKey: TransitionInfo(
+              hasTransition: true,
+              transitionType: PageTransitionType.fade,
+              duration: Duration(milliseconds: 0),
+            ),
+          },
+        );
+      }
     });
 
     _model.textController ??= TextEditingController()
@@ -131,6 +147,7 @@ class _UsersPageWidgetState extends State<UsersPageWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return GestureDetector(
       onTap: () {
@@ -675,8 +692,13 @@ class _UsersPageWidgetState extends State<UsersPageWidget>
                                       ),
                                     ),
                                     FFButtonWidget(
-                                      onPressed: () {
-                                        print('Button pressed ...');
+                                      onPressed: () async {
+                                        await actions.goToUserAddPageAction(
+                                          context,
+                                        );
+                                        await _model
+                                            .refreshUtilisateurs(context);
+                                        safeSetState(() {});
                                       },
                                       text: 'Ajouter un utilisateur',
                                       icon: Icon(
@@ -1178,24 +1200,74 @@ class _UsersPageWidgetState extends State<UsersPageWidget>
                                                         MainAxisAlignment
                                                             .center,
                                                     children: [
-                                                      FlutterFlowIconButton(
-                                                        borderRadius: 8.0,
-                                                        buttonSize: 40.0,
-                                                        fillColor:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .error,
-                                                        icon: Icon(
-                                                          Icons.delete_rounded,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .info,
-                                                          size: 24.0,
+                                                      Builder(
+                                                        builder: (context) =>
+                                                            FlutterFlowIconButton(
+                                                          borderRadius: 8.0,
+                                                          buttonSize: 40.0,
+                                                          fillColor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .error,
+                                                          icon: Icon(
+                                                            Icons
+                                                                .delete_rounded,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .info,
+                                                            size: 24.0,
+                                                          ),
+                                                          onPressed: () async {
+                                                            await showDialog(
+                                                              context: context,
+                                                              builder:
+                                                                  (dialogContext) {
+                                                                return Dialog(
+                                                                  elevation: 0,
+                                                                  insetPadding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  alignment: AlignmentDirectional(
+                                                                          0.0,
+                                                                          0.0)
+                                                                      .resolve(
+                                                                          Directionality.of(
+                                                                              context)),
+                                                                  child:
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      FocusScope.of(
+                                                                              dialogContext)
+                                                                          .unfocus();
+                                                                      FocusManager
+                                                                          .instance
+                                                                          .primaryFocus
+                                                                          ?.unfocus();
+                                                                    },
+                                                                    child:
+                                                                        Container(
+                                                                      width:
+                                                                          200.0,
+                                                                      child:
+                                                                          DeleteUserDialogComponentWidget(
+                                                                        id: utilisateurItem
+                                                                            .id,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                            );
+
+                                                            await _model
+                                                                .refreshUtilisateurs(
+                                                                    context);
+                                                            safeSetState(() {});
+                                                          },
                                                         ),
-                                                        onPressed: () {
-                                                          print(
-                                                              'IconButton pressed ...');
-                                                        },
                                                       ),
                                                     ],
                                                   ),

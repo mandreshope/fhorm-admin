@@ -16,6 +16,7 @@ import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
+import '/index.dart';
 import 'establishment_add_page_widget.dart' show EstablishmentAddPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';

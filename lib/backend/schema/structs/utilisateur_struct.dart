@@ -16,6 +16,7 @@ class UtilisateurStruct extends BaseStruct {
     String? dateNaissance,
     bool? actif,
     List<LinkStruct>? links,
+    RoleStruct? role,
   })  : _id = id,
         _nomUtilisateur = nomUtilisateur,
         _motDePasse = motDePasse,
@@ -24,7 +25,8 @@ class UtilisateurStruct extends BaseStruct {
         _nom = nom,
         _dateNaissance = dateNaissance,
         _actif = actif,
-        _links = links != null ? LoggableList(links) : null;
+        _links = links != null ? LoggableList(links) : null,
+        _role = role;
 
   // "id" field.
   int? _id;
@@ -128,6 +130,21 @@ class UtilisateurStruct extends BaseStruct {
 
   bool hasLinks() => _links != null;
 
+  // "role" field.
+  RoleStruct? _role;
+  RoleStruct get role => (_role ?? RoleStruct())..logger = logger;
+  set role(RoleStruct? val) {
+    _role = val;
+    debugLog();
+  }
+
+  void updateRole(Function(RoleStruct) updateFn) {
+    updateFn(_role ??= RoleStruct());
+    debugLog();
+  }
+
+  bool hasRole() => _role != null;
+
   static UtilisateurStruct fromMap(Map<String, dynamic> data) =>
       UtilisateurStruct(
         id: castToType<int>(data['id']),
@@ -142,6 +159,9 @@ class UtilisateurStruct extends BaseStruct {
           data['links'],
           LinkStruct.fromMap,
         ),
+        role: data['role'] is RoleStruct
+            ? data['role']
+            : RoleStruct.maybeFromMap(data['role']),
       );
 
   static UtilisateurStruct? maybeFromMap(dynamic data) => data is Map
@@ -158,6 +178,7 @@ class UtilisateurStruct extends BaseStruct {
         'dateNaissance': _dateNaissance,
         'actif': _actif,
         'links': _links?.map((e) => e.toMap()).toList(),
+        'role': _role?.toMap(),
       }.withoutNulls;
 
   @override
@@ -198,6 +219,10 @@ class UtilisateurStruct extends BaseStruct {
           _links,
           ParamType.DataStruct,
           isList: true,
+        ),
+        'role': serializeParam(
+          _role,
+          ParamType.DataStruct,
         ),
       }.withoutNulls;
 
@@ -248,6 +273,12 @@ class UtilisateurStruct extends BaseStruct {
           ParamType.DataStruct,
           true,
           structBuilder: LinkStruct.fromSerializableMap,
+        ),
+        role: deserializeStructParam(
+          data['role'],
+          ParamType.DataStruct,
+          false,
+          structBuilder: RoleStruct.fromSerializableMap,
         ),
       );
   @override
@@ -307,6 +338,12 @@ class UtilisateurStruct extends BaseStruct {
           name: 'Link',
           nullable: false,
         ),
+        'role': debugSerializeParam(
+          _role,
+          ParamType.DataStruct,
+          name: 'Role',
+          nullable: false,
+        ),
       };
 
   @override
@@ -324,7 +361,8 @@ class UtilisateurStruct extends BaseStruct {
         nom == other.nom &&
         dateNaissance == other.dateNaissance &&
         actif == other.actif &&
-        listEquality.equals(links, other.links);
+        listEquality.equals(links, other.links) &&
+        role == other.role;
   }
 
   @override
@@ -337,7 +375,8 @@ class UtilisateurStruct extends BaseStruct {
         nom,
         dateNaissance,
         actif,
-        links
+        links,
+        role
       ]);
 }
 
@@ -350,6 +389,7 @@ UtilisateurStruct createUtilisateurStruct({
   String? nom,
   String? dateNaissance,
   bool? actif,
+  RoleStruct? role,
 }) =>
     UtilisateurStruct(
       id: id,
@@ -360,4 +400,5 @@ UtilisateurStruct createUtilisateurStruct({
       nom: nom,
       dateNaissance: dateNaissance,
       actif: actif,
+      role: role ?? RoleStruct(),
     );

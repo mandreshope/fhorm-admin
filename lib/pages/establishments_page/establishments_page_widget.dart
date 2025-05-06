@@ -1,5 +1,5 @@
 import '/backend/schema/structs/index.dart';
-import '/components/delete_dialog_component/delete_dialog_component_widget.dart';
+import '/components/delete_establishment_dialog_component/delete_establishment_dialog_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_data_table.dart';
@@ -9,6 +9,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -44,8 +45,21 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await _model.refreshEstablissements(context);
-      safeSetState(() {});
+      if (FFAppState().token != null && FFAppState().token != '') {
+        await _model.refreshEstablissements(context);
+        safeSetState(() {});
+      } else {
+        context.goNamed(
+          SplashPageWidget.routeName,
+          extra: <String, dynamic>{
+            kTransitionInfoKey: TransitionInfo(
+              hasTransition: true,
+              transitionType: PageTransitionType.fade,
+              duration: Duration(milliseconds: 0),
+            ),
+          },
+        );
+      }
     });
 
     _model.textController ??= TextEditingController()
@@ -133,6 +147,7 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return GestureDetector(
       onTap: () {
@@ -666,19 +681,10 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                     ),
                                     FFButtonWidget(
                                       onPressed: () async {
-                                        context.pushNamed(
-                                          EstablishmentAddPageWidget.routeName,
-                                          extra: <String, dynamic>{
-                                            kTransitionInfoKey: TransitionInfo(
-                                              hasTransition: true,
-                                              transitionType:
-                                                  PageTransitionType.fade,
-                                              duration:
-                                                  Duration(milliseconds: 0),
-                                            ),
-                                          },
+                                        await actions
+                                            .goToEstablishmentAddPageAction(
+                                          context,
                                         );
-
                                         await _model
                                             .refreshEstablissements(context);
                                         safeSetState(() {});
@@ -1305,7 +1311,7 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                                       width:
                                                                           200.0,
                                                                       child:
-                                                                          DeleteDialogComponentWidget(
+                                                                          DeleteEstablishmentDialogComponentWidget(
                                                                         idEtablissement:
                                                                             establishmentItem.id,
                                                                       ),

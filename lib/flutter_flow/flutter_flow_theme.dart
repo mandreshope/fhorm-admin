@@ -57,6 +57,7 @@ abstract class FlutterFlowTheme {
   late Color info;
 
   late Color navBarColor;
+  late Color navBarColor2;
 
   @Deprecated('Use displaySmallFamily instead')
   String get title1Family => displaySmallFamily;
@@ -147,6 +148,7 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color info = const Color(0xFFFFFFFF);
 
   late Color navBarColor = Color(0xFFEBF3FF);
+  late Color navBarColor2 = Color(0xFFE6F0FF);
 }
 
 abstract class Typography {
@@ -305,6 +307,7 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color info = const Color(0xFFFFFFFF);
 
   late Color navBarColor = Color(0xFF4B586C);
+  late Color navBarColor2 = Color(0xC14B586C);
 }
 
 extension TextStyleHelper on TextStyle {

@@ -1,4 +1,3 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
@@ -9,6 +8,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -42,32 +42,16 @@ class _UsersDetailsPageWidgetState extends State<UsersDetailsPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.apiResultEstablishments = await GetEstablishmentsCall.call();
-
-      if ((_model.apiResultEstablishments?.succeeded ?? true)) {
-        _model.establishmentsState =
-            ((_model.apiResultEstablishments?.jsonBody ?? '')
-                    .toList()
-                    .map<EtablissementStruct?>(EtablissementStruct.maybeFromMap)
-                    .toList() as Iterable<EtablissementStruct?>)
-                .withoutNulls
-                .toList()
-                .cast<EtablissementStruct>();
-        safeSetState(() {});
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Une erreur est survenue lors du téléchargemen des données.',
-              style: GoogleFonts.poppins(
-                color: FlutterFlowTheme.of(context).primaryText,
-                fontWeight: FontWeight.normal,
-                fontSize: 12.0,
-              ),
+      if (!(FFAppState().token != null && FFAppState().token != '')) {
+        context.goNamed(
+          SplashPageWidget.routeName,
+          extra: <String, dynamic>{
+            kTransitionInfoKey: TransitionInfo(
+              hasTransition: true,
+              transitionType: PageTransitionType.fade,
+              duration: Duration(milliseconds: 0),
             ),
-            duration: Duration(milliseconds: 4000),
-            backgroundColor: FlutterFlowTheme.of(context).secondary,
-          ),
+          },
         );
       }
     });
@@ -151,6 +135,7 @@ class _UsersDetailsPageWidgetState extends State<UsersDetailsPageWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return GestureDetector(
       onTap: () {

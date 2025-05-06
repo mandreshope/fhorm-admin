@@ -8,45 +8,26 @@ import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'index.dart'; // Imports other custom actions
+
+import 'package:collection/collection.dart';
 import 'package:dio/dio.dart';
 import 'dio_service.dart';
 
 Future addUserApiAction(
-  EtablissementStruct? etablissement,
-  FFUploadedFile? imageProfil,
-  List<FFUploadedFile>? imagesGalerie,
+  UtilisateurStruct? user,
   Future Function()? onSuccess,
   Future Function(String? message)? onError,
+  RolePageStruct? rolesState,
 ) async {
   try {
-    var data = FormData.fromMap({
-      if (imageProfil != null)
-        'imageProfil': MultipartFile.fromBytes(
-          imageProfil.bytes!,
-          filename: imageProfil.name,
-          contentType: DioMediaType('image', 'jpeg'),
-        ),
-      if (imagesGalerie != null && imagesGalerie.isNotEmpty)
-        'imagesGalerie': imagesGalerie
-            .map((image) => MultipartFile.fromBytes(
-                  image.bytes!,
-                  filename: image.name,
-                  contentType: DioMediaType('image', 'jpeg'),
-                ))
-            .toList(),
-      'etablissement': MultipartFile.fromString(
-        jsonEncode(etablissement?.toMap()),
-        contentType: DioMediaType("application", "json"),
-      ),
-    });
-    debugPrint('data: ${jsonEncode(etablissement?.toMap())}');
+    final role =
+        rolesState?.content.firstWhereOrNull((s) => s.id == user?.role.id);
+    user?.role = RoleStruct(id: role?.id, nom: role?.nom);
+    debugPrint('data: ${jsonEncode(user?.toMap())}');
     final res = await DioService.instance.uploadPost(
-      '/api/v1/${FFAppConstants.etablissementEndpoint}',
-      data: data,
-      onSendProgress: (sent, total) {
-        final progress = sent.toDouble() / total.toDouble();
-        debugPrint('upload progress: $progress ($sent/$total)');
-      },
+      '/api/v1/${FFAppConstants.utilisateursEndpoint}',
+      data: user,
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {
       debugPrint('success');

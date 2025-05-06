@@ -6,25 +6,25 @@ import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'delete_dialog_component_model.dart';
-export 'delete_dialog_component_model.dart';
+import 'delete_user_dialog_component_model.dart';
+export 'delete_user_dialog_component_model.dart';
 
-class DeleteDialogComponentWidget extends StatefulWidget {
-  const DeleteDialogComponentWidget({
+class DeleteUserDialogComponentWidget extends StatefulWidget {
+  const DeleteUserDialogComponentWidget({
     super.key,
-    required this.idEtablissement,
+    required this.id,
   });
 
-  final int? idEtablissement;
+  final int? id;
 
   @override
-  State<DeleteDialogComponentWidget> createState() =>
-      _DeleteDialogComponentWidgetState();
+  State<DeleteUserDialogComponentWidget> createState() =>
+      _DeleteUserDialogComponentWidgetState();
 }
 
-class _DeleteDialogComponentWidgetState
-    extends State<DeleteDialogComponentWidget> with RouteAware {
-  late DeleteDialogComponentModel _model;
+class _DeleteUserDialogComponentWidgetState
+    extends State<DeleteUserDialogComponentWidget> with RouteAware {
+  late DeleteUserDialogComponentModel _model;
 
   @override
   void setState(VoidCallback callback) {
@@ -35,7 +35,7 @@ class _DeleteDialogComponentWidgetState
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => DeleteDialogComponentModel());
+    _model = createModel(context, () => DeleteUserDialogComponentModel());
   }
 
   @override
@@ -48,7 +48,7 @@ class _DeleteDialogComponentWidgetState
   }
 
   @override
-  void didUpdateWidget(DeleteDialogComponentWidget oldWidget) {
+  void didUpdateWidget(DeleteUserDialogComponentWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     _model.widget = widget;
   }
@@ -187,8 +187,8 @@ class _DeleteDialogComponentWidgetState
                   Expanded(
                     child: FFButtonWidget(
                       onPressed: () async {
-                        await actions.deleteEtablissementApiAction(
-                          widget!.idEtablissement!,
+                        await actions.deleteUserApiAction(
+                          widget!.id!,
                           () async {
                             context.safePop();
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -208,8 +208,8 @@ class _DeleteDialogComponentWidgetState
                                                   .bodySmall
                                                   .fontStyle,
                                         ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
+                                        color:
+                                            FlutterFlowTheme.of(context).info,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .bodySmall
