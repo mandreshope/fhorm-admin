@@ -16,6 +16,7 @@ import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -50,20 +51,30 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await Future.wait([
-        Future(() async {
-          await actions.getRegionsApiAction(
-            (data) async {
-              _model.regionsState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+      if (FFAppState().token != null && FFAppState().token != '') {
+        await Future.wait([
+          Future(() async {
+            await actions.getRegionsApiAction(
+              (data) async {
+                _model.regionsState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -71,35 +82,37 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-        Future(() async {
-          await actions.getCategoriesApiAction(
-            (data) async {
-              _model.categoriesState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+                );
+              },
+              0,
+            );
+          }),
+          Future(() async {
+            await actions.getCategoriesApiAction(
+              (data) async {
+                _model.categoriesState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -107,35 +120,37 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-        Future(() async {
-          await actions.getTypeCuisinesApiAction(
-            (data) async {
-              _model.typeCuisinesState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+                );
+              },
+              0,
+            );
+          }),
+          Future(() async {
+            await actions.getTypeCuisinesApiAction(
+              (data) async {
+                _model.typeCuisinesState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -143,35 +158,37 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-        Future(() async {
-          await actions.getTypeChambresApiAction(
-            (data) async {
-              _model.typeChambresState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+                );
+              },
+              0,
+            );
+          }),
+          Future(() async {
+            await actions.getTypeChambresApiAction(
+              (data) async {
+                _model.typeChambresState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -179,35 +196,37 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-        Future(() async {
-          await actions.getPrixMenusApiAction(
-            (data) async {
-              _model.prixMenusState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+                );
+              },
+              0,
+            );
+          }),
+          Future(() async {
+            await actions.getPrixMenusApiAction(
+              (data) async {
+                _model.prixMenusState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -215,35 +234,37 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-        Future(() async {
-          await actions.getPrixPlatsApiAction(
-            (data) async {
-              _model.prixPlatsState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+                );
+              },
+              0,
+            );
+          }),
+          Future(() async {
+            await actions.getPrixPlatsApiAction(
+              (data) async {
+                _model.prixPlatsState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -251,35 +272,37 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-        Future(() async {
-          await actions.getPromotionsApiAction(
-            (data) async {
-              _model.promotionsState = data;
-              safeSetState(() {});
-            },
-            (message) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    message!,
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.poppins(
+                );
+              },
+              0,
+            );
+          }),
+          Future(() async {
+            await actions.getPromotionsApiAction(
+              (data) async {
+                _model.promotionsState = data;
+                safeSetState(() {});
+              },
+              (message) async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      message!,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.poppins(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodySmall
                                 .fontWeight,
@@ -287,23 +310,28 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-            },
-            0,
-          );
-        }),
-      ]);
+                );
+              },
+              0,
+            );
+          }),
+        ]);
+      } else {
+        context.goNamed(
+          SplashPageWidget.routeName,
+          extra: <String, dynamic>{
+            kTransitionInfoKey: TransitionInfo(
+              hasTransition: true,
+              transitionType: PageTransitionType.fade,
+              duration: Duration(milliseconds: 0),
+            ),
+          },
+        );
+      }
     });
 
     animationsMap.addAll({
@@ -385,6 +413,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return GestureDetector(
       onTap: () {
@@ -956,7 +985,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                     ),
                                                     color: FlutterFlowTheme.of(
                                                             context)
-                                                        .primaryText,
+                                                        .info,
                                                     letterSpacing: 0.0,
                                                     fontWeight:
                                                         FlutterFlowTheme.of(

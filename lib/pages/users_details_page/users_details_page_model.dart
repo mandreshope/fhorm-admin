@@ -1,4 +1,3 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
@@ -9,6 +8,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/index.dart';
 import 'users_details_page_widget.dart' show UsersDetailsPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -46,15 +46,6 @@ class UsersDetailsPageModel extends FlutterFlowModel<UsersDetailsPageWidget> {
 
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - API (getEstablishments)] action in UsersDetailsPage widget.
-  ApiCallResponse? _apiResultEstablishments;
-  set apiResultEstablishments(ApiCallResponse? value) {
-    _apiResultEstablishments = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultEstablishments => _apiResultEstablishments;
-
   // Model for NavBar component.
   late NavBarModel navBarModel;
   // Model for SubNavBarComponent component.
@@ -91,16 +82,6 @@ class UsersDetailsPageModel extends FlutterFlowModel<UsersDetailsPageWidget> {
                 'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYhBVc2Vyc0RldGFpbHNQYWdl',
             name: 'Etablissement',
             nullable: false,
-          )
-        },
-        actionOutputs: {
-          'apiResultEstablishments': debugSerializeParam(
-            apiResultEstablishments,
-            ParamType.ApiResponse,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersDetailsPage',
-            name: 'ApiCallResponse',
-            nullable: true,
           )
         },
         generatorVariables: debugGeneratorVariables,

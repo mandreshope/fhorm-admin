@@ -10,8 +10,6 @@ import 'package:flutter/material.dart';
 
 import 'index.dart'; // Imports other custom actions
 
-import 'index.dart'; // Imports other custom actions
-
 import 'package:dio/dio.dart';
 import 'dio_service.dart';
 import 'package:collection/collection.dart';

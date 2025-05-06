@@ -8,10 +8,6 @@ import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'index.dart'; // Imports other custom actions
-
-import 'index.dart'; // Imports other custom actions
-
 import '/backend/api_requests/api_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'dart:async';
@@ -71,6 +67,11 @@ class DioService extends FFApiInterceptor {
           print(
             'ERROR[$e] => PATH: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
           );
+
+          if (e.response?.statusCode == 401 || e.response?.statusCode == 400) {
+            print("Token expired or Unauthorized !!!");
+            FFAppState().token = '';
+          }
 
           // Handling global errors (401 Unauthorized)
           // if (e.response?.statusCode == 401) {

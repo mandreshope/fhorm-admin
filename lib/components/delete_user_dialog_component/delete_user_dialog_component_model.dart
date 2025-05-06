@@ -3,13 +3,14 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
-import 'delete_dialog_component_widget.dart' show DeleteDialogComponentWidget;
+import 'delete_user_dialog_component_widget.dart'
+    show DeleteUserDialogComponentWidget;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-class DeleteDialogComponentModel
-    extends FlutterFlowModel<DeleteDialogComponentWidget> {
+class DeleteUserDialogComponentModel
+    extends FlutterFlowModel<DeleteUserDialogComponentWidget> {
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
   final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
@@ -22,13 +23,13 @@ class DeleteDialogComponentModel
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
         widgetParameters: {
-          'idEtablissement': debugSerializeParam(
-            widget?.idEtablissement,
+          'id': debugSerializeParam(
+            widget?.id,
             ParamType.int,
             link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=DeleteDialogComponent',
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=DeleteUserDialogComponent',
             searchReference:
-                'reference=SiEKGQoPaWRFdGFibGlzc2VtZW50EgZmYm92NWVyBAgBIAFQAFoPaWRFdGFibGlzc2VtZW50',
+                'reference=ShQKDAoCaWQSBmZib3Y1ZXIECAEgAVAAWgJpZA==',
             name: 'int',
             nullable: true,
           )
@@ -44,9 +45,9 @@ class DeleteDialogComponentModel
           ),
         }.withoutNulls,
         link:
-            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=DeleteDialogComponent',
+            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=DeleteUserDialogComponent',
         searchReference:
-            'reference=OhVEZWxldGVEaWFsb2dDb21wb25lbnRQAFoVRGVsZXRlRGlhbG9nQ29tcG9uZW50',
-        widgetClassName: 'DeleteDialogComponent',
+            'reference=OhlEZWxldGVVc2VyRGlhbG9nQ29tcG9uZW50UABaGURlbGV0ZVVzZXJEaWFsb2dDb21wb25lbnQ=',
+        widgetClassName: 'DeleteUserDialogComponent',
       );
 }

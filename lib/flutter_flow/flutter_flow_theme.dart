@@ -148,7 +148,7 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color info = const Color(0xFFFFFFFF);
 
   late Color navBarColor = Color(0xFFEBF3FF);
-  late Color navBarColor2 = Color(0xFFDFF1FF);
+  late Color navBarColor2 = Color(0xFFE6F0FF);
 }
 
 abstract class Typography {

@@ -1,6 +1,5 @@
-import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
-import '/components/delete_dialog_component/delete_dialog_component_widget.dart';
+import '/components/delete_establishment_dialog_component/delete_establishment_dialog_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_data_table.dart';
@@ -10,6 +9,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'establishments_page_widget.dart' show EstablishmentsPageWidget;
 import 'package:flutter/material.dart';
@@ -69,32 +69,28 @@ class EstablishmentsPageModel
 
   /// Action blocks.
   Future refreshEstablissements(BuildContext context) async {
-    ApiCallResponse? apiResultEstablishmentsRefresh;
-
-    apiResultEstablishmentsRefresh = await GetEstablishmentsCall.call(
-      page: 0,
-      size: 100,
-    );
-
-    if ((apiResultEstablishmentsRefresh?.succeeded ?? true)) {
-      establishmentsState = EtablissementPageStruct.maybeFromMap(
-          (apiResultEstablishmentsRefresh?.jsonBody ?? ''));
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Une erreur est survenue lors du téléchargemen des données.',
-            style: GoogleFonts.poppins(
-              color: FlutterFlowTheme.of(context).primaryText,
-              fontWeight: FontWeight.normal,
-              fontSize: 12.0,
+    await actions.getEtablissementsApiAction(
+      (data) async {
+        establishmentsState = data;
+      },
+      (message) async {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Une erreur est survenue lors du téléchargemen des données.',
+              style: GoogleFonts.poppins(
+                color: FlutterFlowTheme.of(context).primaryText,
+                fontWeight: FontWeight.normal,
+                fontSize: 12.0,
+              ),
             ),
+            duration: Duration(milliseconds: 4000),
+            backgroundColor: FlutterFlowTheme.of(context).secondary,
           ),
-          duration: Duration(milliseconds: 4000),
-          backgroundColor: FlutterFlowTheme.of(context).secondary,
-        ),
-      );
-    }
+        );
+      },
+      0,
+    );
   }
 
   @override

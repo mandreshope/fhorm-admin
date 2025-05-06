@@ -14,6 +14,7 @@ import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
+import '/index.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -48,14 +49,27 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await actions.getRolesApiAction(
-        (data) async {
-          _model.rolesState = data;
-          safeSetState(() {});
-        },
-        (message) async {},
-        0,
-      );
+      if (FFAppState().token != null && FFAppState().token != '') {
+        await actions.getRolesApiAction(
+          (data) async {
+            _model.rolesState = data;
+            safeSetState(() {});
+          },
+          (message) async {},
+          0,
+        );
+      } else {
+        context.goNamed(
+          SplashPageWidget.routeName,
+          extra: <String, dynamic>{
+            kTransitionInfoKey: TransitionInfo(
+              hasTransition: true,
+              transitionType: PageTransitionType.fade,
+              duration: Duration(milliseconds: 0),
+            ),
+          },
+        );
+      }
     });
 
     animationsMap.addAll({
@@ -137,6 +151,7 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return GestureDetector(
       onTap: () {
