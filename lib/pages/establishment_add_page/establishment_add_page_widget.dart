@@ -3044,7 +3044,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                           ),
                         ),
                       ),
-                    ].addToEnd(SizedBox(height: 24.0)),
+                    ],
                   ),
                 ),
               ),

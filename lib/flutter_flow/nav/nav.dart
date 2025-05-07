@@ -32,16 +32,16 @@ const debugRouteLinkMap = {
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=DashboardPage',
   '/establishmentsPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
-  '/establishmentDetailsPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentDetailsPage',
   '/establishmentAddPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-  '/usersDetailsPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersDetailsPage',
+  '/usersEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersEditPage',
   '/usersPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
   '/usersAddPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersAddPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersAddPage',
+  '/establishmentEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -111,19 +111,14 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => EstablishmentsPageWidget(),
         ),
         FFRoute(
-          name: EstablishmentDetailsPageWidget.routeName,
-          path: EstablishmentDetailsPageWidget.routePath,
-          builder: (context, params) => EstablishmentDetailsPageWidget(),
-        ),
-        FFRoute(
           name: EstablishmentAddPageWidget.routeName,
           path: EstablishmentAddPageWidget.routePath,
           builder: (context, params) => EstablishmentAddPageWidget(),
         ),
         FFRoute(
-          name: UsersDetailsPageWidget.routeName,
-          path: UsersDetailsPageWidget.routePath,
-          builder: (context, params) => UsersDetailsPageWidget(),
+          name: UsersEditPageWidget.routeName,
+          path: UsersEditPageWidget.routePath,
+          builder: (context, params) => UsersEditPageWidget(),
         ),
         FFRoute(
           name: UsersPageWidget.routeName,
@@ -134,6 +129,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: UsersAddPageWidget.routeName,
           path: UsersAddPageWidget.routePath,
           builder: (context, params) => UsersAddPageWidget(),
+        ),
+        FFRoute(
+          name: EstablishmentEditPageWidget.routeName,
+          path: EstablishmentEditPageWidget.routePath,
+          builder: (context, params) => EstablishmentEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],

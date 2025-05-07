@@ -1,5 +1,6 @@
 import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -13,24 +14,22 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'establishment_details_page_model.dart';
-export 'establishment_details_page_model.dart';
+import 'users_edit_page_model.dart';
+export 'users_edit_page_model.dart';
 
-class EstablishmentDetailsPageWidget extends StatefulWidget {
-  const EstablishmentDetailsPageWidget({super.key});
+class UsersEditPageWidget extends StatefulWidget {
+  const UsersEditPageWidget({super.key});
 
-  static String routeName = 'EstablishmentDetailsPage';
-  static String routePath = '/establishmentDetailsPage';
+  static String routeName = 'UsersEditPage';
+  static String routePath = '/usersEditPage';
 
   @override
-  State<EstablishmentDetailsPageWidget> createState() =>
-      _EstablishmentDetailsPageWidgetState();
+  State<UsersEditPageWidget> createState() => _UsersEditPageWidgetState();
 }
 
-class _EstablishmentDetailsPageWidgetState
-    extends State<EstablishmentDetailsPageWidget>
+class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
     with TickerProviderStateMixin, RouteAware {
-  late EstablishmentDetailsPageModel _model;
+  late UsersEditPageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -39,7 +38,7 @@ class _EstablishmentDetailsPageWidgetState
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => EstablishmentDetailsPageModel());
+    _model = createModel(context, () => UsersEditPageModel());
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -90,7 +89,7 @@ class _EstablishmentDetailsPageWidgetState
   }
 
   @override
-  void didUpdateWidget(EstablishmentDetailsPageWidget oldWidget) {
+  void didUpdateWidget(UsersEditPageWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     _model.widget = widget;
   }
@@ -157,7 +156,19 @@ class _EstablishmentDetailsPageWidgetState
                 return DebugFlutterFlowModelContext(
                   rootModel: _model.rootModel,
                   child: NavBarWidget(
-                    selectedPageIndex: 1,
+                    selectedPageIndex: 2,
+                  ),
+                );
+              }),
+            ),
+            wrapWithModel(
+              model: _model.subNavBarComponentModel,
+              updateCallback: () => safeSetState(() {}),
+              child: Builder(builder: (_) {
+                return DebugFlutterFlowModelContext(
+                  rootModel: _model.rootModel,
+                  child: SubNavBarComponentWidget(
+                    selectedPageIndex: 0,
                   ),
                 );
               }),
@@ -209,7 +220,7 @@ class _EstablishmentDetailsPageWidgetState
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Etablissement',
+                                          'Utilisateurs',
                                           style: FlutterFlowTheme.of(context)
                                               .headlineMedium
                                               .override(
@@ -243,7 +254,7 @@ class _EstablishmentDetailsPageWidgetState
                                               padding: EdgeInsetsDirectional
                                                   .fromSTEB(0.0, 4.0, 0.0, 0.0),
                                               child: Text(
-                                                'Etablissements / ',
+                                                'Utilisateurs / ',
                                                 style: FlutterFlowTheme.of(
                                                         context)
                                                     .labelMedium

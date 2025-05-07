@@ -7,21 +7,16 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class LinkStruct extends BaseStruct {
   LinkStruct({
-    SelfStruct? rel,
+    String? rel,
     String? href,
   })  : _rel = rel,
         _href = href;
 
   // "rel" field.
-  SelfStruct? _rel;
-  SelfStruct get rel => (_rel ?? SelfStruct())..logger = logger;
-  set rel(SelfStruct? val) {
+  String? _rel;
+  String get rel => _rel ?? '';
+  set rel(String? val) {
     _rel = val;
-    debugLog();
-  }
-
-  void updateRel(Function(SelfStruct) updateFn) {
-    updateFn(_rel ??= SelfStruct());
     debugLog();
   }
 
@@ -38,9 +33,7 @@ class LinkStruct extends BaseStruct {
   bool hasHref() => _href != null;
 
   static LinkStruct fromMap(Map<String, dynamic> data) => LinkStruct(
-        rel: data['rel'] is SelfStruct
-            ? data['rel']
-            : SelfStruct.maybeFromMap(data['rel']),
+        rel: data['rel'] as String?,
         href: data['href'] as String?,
       );
 
@@ -48,7 +41,7 @@ class LinkStruct extends BaseStruct {
       data is Map ? LinkStruct.fromMap(data.cast<String, dynamic>()) : null;
 
   Map<String, dynamic> toMap() => {
-        'rel': _rel?.toMap(),
+        'rel': _rel,
         'href': _href,
       }.withoutNulls;
 
@@ -56,7 +49,7 @@ class LinkStruct extends BaseStruct {
   Map<String, dynamic> toSerializableMap() => {
         'rel': serializeParam(
           _rel,
-          ParamType.DataStruct,
+          ParamType.String,
         ),
         'href': serializeParam(
           _href,
@@ -66,11 +59,10 @@ class LinkStruct extends BaseStruct {
 
   static LinkStruct fromSerializableMap(Map<String, dynamic> data) =>
       LinkStruct(
-        rel: deserializeStructParam(
+        rel: deserializeParam(
           data['rel'],
-          ParamType.DataStruct,
+          ParamType.String,
           false,
-          structBuilder: SelfStruct.fromSerializableMap,
         ),
         href: deserializeParam(
           data['href'],
@@ -81,9 +73,9 @@ class LinkStruct extends BaseStruct {
   @override
   Map<String, DebugDataField> toDebugSerializableMap() => {
         'rel': debugSerializeParam(
-          _rel,
-          ParamType.DataStruct,
-          name: 'Self',
+          rel,
+          ParamType.String,
+          name: 'String',
           nullable: false,
         ),
         'href': debugSerializeParam(
@@ -107,10 +99,10 @@ class LinkStruct extends BaseStruct {
 }
 
 LinkStruct createLinkStruct({
-  SelfStruct? rel,
+  String? rel,
   String? href,
 }) =>
     LinkStruct(
-      rel: rel ?? SelfStruct(),
+      rel: rel,
       href: href,
     );

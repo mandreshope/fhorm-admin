@@ -1328,7 +1328,51 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                           },
                                                         ),
                                                       ),
-                                                    ],
+                                                      FlutterFlowIconButton(
+                                                        borderRadius: 8.0,
+                                                        buttonSize: 40.0,
+                                                        fillColor:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
+                                                        icon: Icon(
+                                                          Icons.edit,
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .info,
+                                                          size: 24.0,
+                                                        ),
+                                                        onPressed: () async {
+                                                          context.pushNamed(
+                                                            EstablishmentEditPageWidget
+                                                                .routeName,
+                                                            queryParameters: {
+                                                              'id':
+                                                                  serializeParam(
+                                                                establishmentItem
+                                                                    .id,
+                                                                ParamType.int,
+                                                              ),
+                                                            }.withoutNulls,
+                                                            extra: <String,
+                                                                dynamic>{
+                                                              kTransitionInfoKey:
+                                                                  TransitionInfo(
+                                                                hasTransition:
+                                                                    true,
+                                                                transitionType:
+                                                                    PageTransitionType
+                                                                        .fade,
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        0),
+                                                              ),
+                                                            },
+                                                          );
+                                                        },
+                                                      ),
+                                                    ].divide(
+                                                        SizedBox(width: 10.0)),
                                                   ),
                                                 ]
                                                     .map((c) => DataCell(c))
