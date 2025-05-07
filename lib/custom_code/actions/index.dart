@@ -7,6 +7,8 @@ export 'dio_service.dart' show dioService;
 export 'delete_user_api_action.dart' show deleteUserApiAction;
 export 'get_categories_api_action.dart' show getCategoriesApiAction;
 export 'get_etablissements_api_action.dart' show getEtablissementsApiAction;
+export 'get_etablissement_by_id_api_action.dart'
+    show getEtablissementByIdApiAction;
 export 'get_utilisateurs_api_action.dart' show getUtilisateursApiAction;
 export 'get_type_cuisines_api_action.dart' show getTypeCuisinesApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
@@ -18,3 +20,7 @@ export 'get_roles_api_action.dart' show getRolesApiAction;
 export 'go_to_establishment_add_page_action.dart'
     show goToEstablishmentAddPageAction;
 export 'go_to_user_add_page_action.dart' show goToUserAddPageAction;
+export 'image_url_to_f_f_uploaded_file_action.dart'
+    show imageUrlToFFUploadedFileAction;
+export 'images_url_to_f_f_uploaded_files_action.dart'
+    show imagesUrlToFFUploadedFilesAction;

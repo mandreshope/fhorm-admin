@@ -9,14 +9,14 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/index.dart';
-import 'users_details_page_widget.dart' show UsersDetailsPageWidget;
+import 'users_edit_page_widget.dart' show UsersEditPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-class UsersDetailsPageModel extends FlutterFlowModel<UsersDetailsPageWidget> {
+class UsersEditPageModel extends FlutterFlowModel<UsersEditPageWidget> {
   ///  Local state fields for this page.
 
   late LoggableList<EtablissementStruct> _establishmentsState =
@@ -77,9 +77,9 @@ class UsersDetailsPageModel extends FlutterFlowModel<UsersDetailsPageWidget> {
             ParamType.DataStruct,
             isList: true,
             link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersDetailsPage',
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersEditPage',
             searchReference:
-                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYhBVc2Vyc0RldGFpbHNQYWdl',
+                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYg1Vc2Vyc0VkaXRQYWdl',
             name: 'Etablissement',
             nullable: false,
           )
@@ -98,9 +98,9 @@ class UsersDetailsPageModel extends FlutterFlowModel<UsersDetailsPageWidget> {
           ),
         }.withoutNulls,
         link:
-            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=UsersDetailsPage',
+            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=UsersEditPage',
         searchReference:
-            'reference=OhBVc2Vyc0RldGFpbHNQYWdlUAFaEFVzZXJzRGV0YWlsc1BhZ2U=',
-        widgetClassName: 'UsersDetailsPage',
+            'reference=Og1Vc2Vyc0VkaXRQYWdlUAFaDVVzZXJzRWRpdFBhZ2U=',
+        widgetClassName: 'UsersEditPage',
       );
 }

@@ -28,31 +28,6 @@ class EstablishmentAddPageModel
     extends FlutterFlowModel<EstablishmentAddPageWidget> {
   ///  Local state fields for this page.
 
-  late LoggableList<EtablissementStruct> _establishmentsState =
-      LoggableList([]);
-  set establishmentsState(List<EtablissementStruct> value) {
-    if (value != null) {
-      _establishmentsState = LoggableList(value);
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<EtablissementStruct> get establishmentsState =>
-      _establishmentsState?..logger = () => debugLogWidgetClass(this);
-  void addToEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.add(item);
-  void removeFromEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.remove(item);
-  void removeAtIndexFromEstablishmentsState(int index) =>
-      establishmentsState.removeAt(index);
-  void insertAtIndexInEstablishmentsState(
-          int index, EtablissementStruct item) =>
-      establishmentsState.insert(index, item);
-  void updateEstablishmentsStateAtIndex(
-          int index, Function(EtablissementStruct) updateFn) =>
-      establishmentsState[index] = updateFn(establishmentsState[index]);
-
   FFUploadedFile? _photoProfileFile;
   set photoProfileFile(FFUploadedFile? value) {
     _photoProfileFile = value;
@@ -303,6 +278,27 @@ class EstablishmentAddPageModel
   void updatePromotionSelectedStateAtIndex(int index, Function(int) updateFn) =>
       promotionSelectedState[index] = updateFn(promotionSelectedState[index]);
 
+  bool _loadingState = true;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
+
+  EtablissementStruct? _establishmentState;
+  set establishmentState(EtablissementStruct? value) {
+    _establishmentState = value;
+    debugLogWidgetClass(this);
+  }
+
+  EtablissementStruct? get establishmentState =>
+      _establishmentState?..logger = () => debugLogWidgetClass(this);
+  void updateEstablishmentStateStruct(Function(EtablissementStruct) updateFn) {
+    updateFn(establishmentState ??= EtablissementStruct());
+    debugLogWidgetClass(this);
+  }
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
@@ -548,17 +544,6 @@ class EstablishmentAddPageModel
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
         localStates: {
-          'establishmentsState': debugSerializeParam(
-            establishmentsState,
-            ParamType.DataStruct,
-            isList: true,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            searchReference:
-                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYhRFc3RhYmxpc2htZW50QWRkUGFnZQ==',
-            name: 'Etablissement',
-            nullable: false,
-          ),
           'photoProfileFile': debugSerializeParam(
             photoProfileFile,
             ParamType.FFUploadedFile,
@@ -724,6 +709,26 @@ class EstablishmentAddPageModel
                 'reference=QicKHwoWcHJvbW90aW9uU2VsZWN0ZWRTdGF0ZRIFZGRpZXZyBBICCAFQAVoWcHJvbW90aW9uU2VsZWN0ZWRTdGF0ZWIURXN0YWJsaXNobWVudEFkZFBhZ2U=',
             name: 'int',
             nullable: false,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgVuaHFzZCoHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'bool',
+            nullable: false,
+          ),
+          'establishmentState': debugSerializeParam(
+            establishmentState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            searchReference:
+                'reference=QjsKGwoSZXN0YWJsaXNobWVudFN0YXRlEgV1ZWd5N3IcCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhJlc3RhYmxpc2htZW50U3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
+            name: 'Etablissement',
+            nullable: true,
           )
         },
         actionOutputs: {

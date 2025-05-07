@@ -9,8 +9,6 @@ import 'package:flutter/material.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'index.dart'; // Imports other custom widgets
-
 import '../../flutter_flow/form_field_controller.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -103,6 +101,10 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
             letterSpacing: 0.0,
           );
 
+  Set<int> get currentValues {
+    return widget.options.toSet().intersection(selectedValues);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -184,6 +186,7 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
 
   Widget _buildDropdown() {
     return DropdownButton2<int>(
+      value: selectedValues.firstOrNull,
       isExpanded: true,
       items: _buildMultiselectItems(),
       onChanged: widget.disabled
@@ -218,12 +221,11 @@ class _MultipleDropdownWidgetState extends State<MultipleDropdownWidget> {
             (item) => Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
-                  selectedValues
+                  currentValues
                       .where((v) => optionLabels.containsKey(v))
                       .map((v) => optionLabels[v])
                       .join(', '),
                   style: _textStyle,
-                  maxLines: 1,
                 )),
           )
           .toList(),
