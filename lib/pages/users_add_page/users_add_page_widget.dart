@@ -2,6 +2,7 @@ import '/backend/schema/structs/index.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/password_text_field_component/password_text_field_component_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -1150,6 +1151,8 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
                                                                             fontStyle:
                                                                                 FlutterFlowTheme.of(context).labelMedium.fontStyle,
                                                                           ),
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).primaryText,
                                                                           letterSpacing:
                                                                               0.0,
                                                                           fontWeight: FlutterFlowTheme.of(context)
@@ -1205,27 +1208,30 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
                                                       width: double.infinity,
                                                       decoration:
                                                           BoxDecoration(),
-                                                      child: wrapWithModel(
-                                                        model: _model
-                                                            .passwordTextFieldComponentModel,
-                                                        updateCallback: () =>
-                                                            safeSetState(() {}),
-                                                        updateOnChange: true,
-                                                        child: Builder(
-                                                            builder: (_) {
-                                                          return DebugFlutterFlowModelContext(
-                                                            rootModel: _model
-                                                                .rootModel,
-                                                            child:
-                                                                TextFieldComponentWidget(
-                                                              label:
-                                                                  'Mot de passe',
-                                                              hintText:
-                                                                  'Mot de passe',
-                                                              isRequired: true,
-                                                            ),
-                                                          );
-                                                        }),
+                                                      child: Container(
+                                                        child: wrapWithModel(
+                                                          model: _model
+                                                              .passwordTextFieldComponentModel,
+                                                          updateCallback: () =>
+                                                              safeSetState(
+                                                                  () {}),
+                                                          child: Builder(
+                                                              builder: (_) {
+                                                            return DebugFlutterFlowModelContext(
+                                                              rootModel: _model
+                                                                  .rootModel,
+                                                              child:
+                                                                  PasswordTextFieldComponentWidget(
+                                                                label:
+                                                                    'Mot de passe',
+                                                                hintText:
+                                                                    'Mot de passe',
+                                                                isRequired:
+                                                                    true,
+                                                              ),
+                                                            );
+                                                          }),
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
@@ -1234,27 +1240,30 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
                                                       width: double.infinity,
                                                       decoration:
                                                           BoxDecoration(),
-                                                      child: wrapWithModel(
-                                                        model: _model
-                                                            .cPasswordTextFieldComponentModel,
-                                                        updateCallback: () =>
-                                                            safeSetState(() {}),
-                                                        updateOnChange: true,
-                                                        child: Builder(
-                                                            builder: (_) {
-                                                          return DebugFlutterFlowModelContext(
-                                                            rootModel: _model
-                                                                .rootModel,
-                                                            child:
-                                                                TextFieldComponentWidget(
-                                                              label:
-                                                                  'Confirmation',
-                                                              hintText:
-                                                                  'Confirmation mot de passe',
-                                                              isRequired: true,
-                                                            ),
-                                                          );
-                                                        }),
+                                                      child: Container(
+                                                        child: wrapWithModel(
+                                                          model: _model
+                                                              .cPasswordTextFieldComponentModel,
+                                                          updateCallback: () =>
+                                                              safeSetState(
+                                                                  () {}),
+                                                          child: Builder(
+                                                              builder: (_) {
+                                                            return DebugFlutterFlowModelContext(
+                                                              rootModel: _model
+                                                                  .rootModel,
+                                                              child:
+                                                                  PasswordTextFieldComponentWidget(
+                                                                label:
+                                                                    'Confirmation',
+                                                                hintText:
+                                                                    'Confirmation mot de passe',
+                                                                isRequired:
+                                                                    true,
+                                                              ),
+                                                            );
+                                                          }),
+                                                        ),
                                                       ),
                                                     ),
                                                   ),

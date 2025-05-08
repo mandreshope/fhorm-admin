@@ -2,6 +2,7 @@ export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
+export 'update_user_api_action.dart' show updateUserApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
 export 'dio_service.dart' show dioService;

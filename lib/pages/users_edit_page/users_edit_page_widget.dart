@@ -2,6 +2,7 @@ import '/backend/schema/structs/index.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/password_text_field_component/password_text_field_component_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -752,7 +753,7 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                   .text) {
                                             if (_model.roleSelectedState !=
                                                 null) {
-                                              await actions.addUserApiAction(
+                                              await actions.updateUserApiAction(
                                                 UtilisateurStruct(
                                                   nomUtilisateur: _model
                                                       .usernameTextFieldComponentModel
@@ -784,6 +785,7 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                     id: _model
                                                         .roleSelectedState,
                                                   ),
+                                                  id: widget!.id,
                                                 ),
                                                 () async {
                                                   context.safePop();
@@ -791,12 +793,37 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                       .showSnackBar(
                                                     SnackBar(
                                                       content: Text(
-                                                        'Un utilisateur a été créé avec succès',
-                                                        style: TextStyle(
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .info,
-                                                        ),
+                                                        'Un utilisateur a été modifié avec succès',
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                                ),
                                                       ),
                                                       duration: Duration(
                                                           milliseconds: 4000),
@@ -812,12 +839,37 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                       .showSnackBar(
                                                     SnackBar(
                                                       content: Text(
-                                                        'Une erreur s\'est produite lors de la création',
-                                                        style: TextStyle(
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .info,
-                                                        ),
+                                                        'Une erreur s\'est produite lors de la modification',
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                                ),
                                                       ),
                                                       duration: Duration(
                                                           milliseconds: 4000),
@@ -829,6 +881,7 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                   );
                                                 },
                                                 _model.rolesState,
+                                                widget!.id!,
                                               );
                                             } else {
                                               ScaffoldMessenger.of(context)
@@ -1374,33 +1427,33 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                                   .infinity,
                                                               decoration:
                                                                   BoxDecoration(),
-                                                              child:
-                                                                  wrapWithModel(
-                                                                model: _model
-                                                                    .passwordTextFieldComponentModel,
-                                                                updateCallback: () =>
-                                                                    safeSetState(
-                                                                        () {}),
-                                                                updateOnChange:
-                                                                    true,
-                                                                child: Builder(
-                                                                    builder:
-                                                                        (_) {
-                                                                  return DebugFlutterFlowModelContext(
-                                                                    rootModel:
-                                                                        _model
-                                                                            .rootModel,
-                                                                    child:
-                                                                        TextFieldComponentWidget(
-                                                                      label:
-                                                                          'Mot de passe',
-                                                                      hintText:
-                                                                          'Mot de passe',
-                                                                      isRequired:
-                                                                          true,
-                                                                    ),
-                                                                  );
-                                                                }),
+                                                              child: Container(
+                                                                child:
+                                                                    wrapWithModel(
+                                                                  model: _model
+                                                                      .passwordTextFieldComponentModel,
+                                                                  updateCallback: () =>
+                                                                      safeSetState(
+                                                                          () {}),
+                                                                  child: Builder(
+                                                                      builder:
+                                                                          (_) {
+                                                                    return DebugFlutterFlowModelContext(
+                                                                      rootModel:
+                                                                          _model
+                                                                              .rootModel,
+                                                                      child:
+                                                                          PasswordTextFieldComponentWidget(
+                                                                        label:
+                                                                            'Mot de passe',
+                                                                        hintText:
+                                                                            'Mot de passe',
+                                                                        isRequired:
+                                                                            false,
+                                                                      ),
+                                                                    );
+                                                                  }),
+                                                                ),
                                                               ),
                                                             ),
                                                           ),
@@ -1410,33 +1463,33 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                                   .infinity,
                                                               decoration:
                                                                   BoxDecoration(),
-                                                              child:
-                                                                  wrapWithModel(
-                                                                model: _model
-                                                                    .cPasswordTextFieldComponentModel,
-                                                                updateCallback: () =>
-                                                                    safeSetState(
-                                                                        () {}),
-                                                                updateOnChange:
-                                                                    true,
-                                                                child: Builder(
-                                                                    builder:
-                                                                        (_) {
-                                                                  return DebugFlutterFlowModelContext(
-                                                                    rootModel:
-                                                                        _model
-                                                                            .rootModel,
-                                                                    child:
-                                                                        TextFieldComponentWidget(
-                                                                      label:
-                                                                          'Confirmation',
-                                                                      hintText:
-                                                                          'Confirmation mot de passe',
-                                                                      isRequired:
-                                                                          true,
-                                                                    ),
-                                                                  );
-                                                                }),
+                                                              child: Container(
+                                                                child:
+                                                                    wrapWithModel(
+                                                                  model: _model
+                                                                      .cPasswordTextFieldComponentModel,
+                                                                  updateCallback: () =>
+                                                                      safeSetState(
+                                                                          () {}),
+                                                                  child: Builder(
+                                                                      builder:
+                                                                          (_) {
+                                                                    return DebugFlutterFlowModelContext(
+                                                                      rootModel:
+                                                                          _model
+                                                                              .rootModel,
+                                                                      child:
+                                                                          PasswordTextFieldComponentWidget(
+                                                                        label:
+                                                                            'Confirmation',
+                                                                        hintText:
+                                                                            'Confirmation mot de passe',
+                                                                        isRequired:
+                                                                            false,
+                                                                      ),
+                                                                    );
+                                                                  }),
+                                                                ),
                                                               ),
                                                             ),
                                                           ),

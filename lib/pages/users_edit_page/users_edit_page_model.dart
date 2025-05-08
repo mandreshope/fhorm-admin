@@ -2,6 +2,7 @@ import '/backend/schema/structs/index.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/password_text_field_component/password_text_field_component_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -105,10 +106,10 @@ class UsersEditPageModel extends FlutterFlowModel<UsersEditPageWidget> {
   DateTime? datePicked;
   // Model for ActifBooleanFieldComponent.
   late BooleanFieldComponentModel actifBooleanFieldComponentModel;
-  // Model for PasswordTextFieldComponent.
-  late TextFieldComponentModel passwordTextFieldComponentModel;
+  // Model for PasswordTextFieldComponent component.
+  late PasswordTextFieldComponentModel passwordTextFieldComponentModel;
   // Model for CPasswordTextFieldComponent.
-  late TextFieldComponentModel cPasswordTextFieldComponentModel;
+  late PasswordTextFieldComponentModel cPasswordTextFieldComponentModel;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel2;
 
@@ -132,9 +133,9 @@ class UsersEditPageModel extends FlutterFlowModel<UsersEditPageWidget> {
     actifBooleanFieldComponentModel =
         createModel(context, () => BooleanFieldComponentModel());
     passwordTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
+        createModel(context, () => PasswordTextFieldComponentModel());
     cPasswordTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
+        createModel(context, () => PasswordTextFieldComponentModel());
     labelFormModel2 = createModel(context, () => LabelFormModel());
     usernameTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator1;
@@ -144,10 +145,6 @@ class UsersEditPageModel extends FlutterFlowModel<UsersEditPageWidget> {
         _formTextFieldValidator3;
     emailTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator4;
-    passwordTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator5;
-    cPasswordTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator6;
 
     debugLogWidgetClass(this);
   }
@@ -204,22 +201,6 @@ class UsersEditPageModel extends FlutterFlowModel<UsersEditPageWidget> {
     if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
       return 'Has to be a valid email address.';
     }
-    return null;
-  }
-
-  String? _formTextFieldValidator5(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator6(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
     return null;
   }
 

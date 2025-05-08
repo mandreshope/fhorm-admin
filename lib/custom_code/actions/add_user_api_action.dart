@@ -8,8 +8,6 @@ import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'index.dart'; // Imports other custom actions
-
 import 'package:collection/collection.dart';
 import 'package:dio/dio.dart';
 import 'dio_service.dart';
@@ -25,9 +23,9 @@ Future addUserApiAction(
         rolesState?.content.firstWhereOrNull((s) => s.id == user?.role.id);
     user?.role = RoleStruct(id: role?.id, nom: role?.nom);
     debugPrint('data: ${jsonEncode(user?.toMap())}');
-    final res = await DioService.instance.uploadPost(
-      '/api/v1/${FFAppConstants.utilisateursEndpoint}',
-      data: user,
+    final res = await DioService.instance.post(
+      path: '/api/v1/${FFAppConstants.utilisateursEndpoint}',
+      data: user?.toMap(),
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {
       debugPrint('success');
