@@ -39,7 +39,8 @@ Future getEtablissementByIdApiAction(
       if ((promotionsRes.statusCode ?? 0) >= 200 &&
           (promotionsRes.statusCode ?? 0) < 300) {
         etablissement?.promotions =
-            PromotionPageStruct.maybeFromMap(((res.data ?? '')))?.content;
+            PromotionPageStruct.maybeFromMap(((promotionsRes.data ?? '')))
+                ?.content;
       }
 
       // prixPlats
@@ -54,24 +55,26 @@ Future getEtablissementByIdApiAction(
       if ((prixPlatsRes.statusCode ?? 0) >= 200 &&
           (prixPlatsRes.statusCode ?? 0) < 300) {
         etablissement?.prixPlats =
-            PrixPlatPageStruct.maybeFromMap(((res.data ?? '')))?.content;
+            PrixPlatPageStruct.maybeFromMap(((prixPlatsRes.data ?? '')))
+                ?.content;
       }
 
-      // etablissementTypeCuisines
-      final etablissementTypeCuisinesRes = await DioService.instance.get(
-        path: Uri.tryParse(etablissement?.links
-                        .firstWhereOrNull(
-                            (v) => v.rel == "etablissementTypeCuisines")
-                        ?.href ??
-                    '')
-                ?.path ??
-            '',
-      );
-      if ((etablissementTypeCuisinesRes.statusCode ?? 0) >= 200 &&
-          (etablissementTypeCuisinesRes.statusCode ?? 0) < 300) {
-        etablissement?.typesCuisine =
-            TypeCuisinePageStruct.maybeFromMap(((res.data ?? '')))?.content;
-      }
+      // // etablissementTypeCuisines
+      // final etablissementTypeCuisinesRes = await DioService.instance.get(
+      //   path: Uri.tryParse(etablissement?.links
+      //                   .firstWhereOrNull(
+      //                       (v) => v.rel == "etablissementTypeCuisines")
+      //                   ?.href ??
+      //               '')
+      //           ?.path ??
+      //       '',
+      // );
+      // if ((etablissementTypeCuisinesRes.statusCode ?? 0) >= 200 &&
+      //     (etablissementTypeCuisinesRes.statusCode ?? 0) < 300) {
+      //   etablissement?.typesCuisine = TypeCuisinePageStruct.maybeFromMap(
+      //           ((etablissementTypeCuisinesRes.data ?? '')))
+      //       ?.content;
+      // }
 
       // etablissementTypeCuisines
       final typeChambresRes = await DioService.instance.get(
@@ -85,7 +88,8 @@ Future getEtablissementByIdApiAction(
       if ((typeChambresRes.statusCode ?? 0) >= 200 &&
           (typeChambresRes.statusCode ?? 0) < 300) {
         etablissement?.typeChambre =
-            TypeChambrePageStruct.maybeFromMap(((res.data ?? '')))?.content;
+            TypeChambrePageStruct.maybeFromMap(((typeChambresRes.data ?? '')))
+                ?.content;
       }
 
       // prixMenus
@@ -100,7 +104,8 @@ Future getEtablissementByIdApiAction(
       if ((prixMenusRes.statusCode ?? 0) >= 200 &&
           (prixMenusRes.statusCode ?? 0) < 300) {
         etablissement?.prixMenus =
-            PrixMenuPageStruct.maybeFromMap(((res.data ?? '')))?.content;
+            PrixMenuPageStruct.maybeFromMap(((prixMenusRes.data ?? '')))
+                ?.content;
       }
 
       // idRegion
@@ -114,7 +119,8 @@ Future getEtablissementByIdApiAction(
       );
       if ((idRegionRes.statusCode ?? 0) >= 200 &&
           (idRegionRes.statusCode ?? 0) < 300) {
-        etablissement?.region = RegionStruct.maybeFromMap(((res.data ?? '')));
+        etablissement?.region =
+            RegionStruct.maybeFromMap(((idRegionRes.data ?? '')));
       }
 
       // idCategorieEtablissement
@@ -130,7 +136,8 @@ Future getEtablissementByIdApiAction(
       if ((idCategorieEtablissementRes.statusCode ?? 0) >= 200 &&
           (idCategorieEtablissementRes.statusCode ?? 0) < 300) {
         etablissement?.categorieEtablissement =
-            CategorieEtablissementStruct.maybeFromMap(((res.data ?? '')));
+            CategorieEtablissementStruct.maybeFromMap(
+                ((idCategorieEtablissementRes.data ?? '')));
       }
 
       if (etablissement != null) {

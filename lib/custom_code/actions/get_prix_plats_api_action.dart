@@ -21,7 +21,7 @@ Future getPrixPlatsApiAction(
       path: '/api/v2/${FFAppConstants.prixPlatEndpoint}',
       queryParameters: {
         'page': page ?? 0,
-        'size': 20,
+        'size': 100,
       },
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {

@@ -1,12 +1,14 @@
 export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
+export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
 export 'dio_service.dart' show dioService;
 export 'delete_user_api_action.dart' show deleteUserApiAction;
 export 'get_categories_api_action.dart' show getCategoriesApiAction;
 export 'get_etablissements_api_action.dart' show getEtablissementsApiAction;
+export 'get_user_by_id_api_action.dart' show getUserByIdApiAction;
 export 'get_etablissement_by_id_api_action.dart'
     show getEtablissementByIdApiAction;
 export 'get_utilisateurs_api_action.dart' show getUtilisateursApiAction;
@@ -19,7 +21,10 @@ export 'add_etablissement_api_action.dart' show addEtablissementApiAction;
 export 'get_roles_api_action.dart' show getRolesApiAction;
 export 'go_to_establishment_add_page_action.dart'
     show goToEstablishmentAddPageAction;
+export 'go_to_establishment_edit_page_action.dart'
+    show goToEstablishmentEditPageAction;
 export 'go_to_user_add_page_action.dart' show goToUserAddPageAction;
+export 'go_to_user_edit_page_action.dart' show goToUserEditPageAction;
 export 'image_url_to_f_f_uploaded_file_action.dart'
     show imageUrlToFFUploadedFileAction;
 export 'images_url_to_f_f_uploaded_files_action.dart'

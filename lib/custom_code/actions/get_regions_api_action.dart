@@ -19,7 +19,7 @@ Future getRegionsApiAction(Future Function(RegionPageStruct data)? onSuccess,
       path: '/api/v2/${FFAppConstants.regionEndpoint}',
       queryParameters: {
         'page': page ?? 0,
-        'size': 20,
+        'size': 100,
       },
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {

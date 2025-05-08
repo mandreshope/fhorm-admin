@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'establishments_page_widget.dart' show EstablishmentsPageWidget;
 import 'package:flutter/material.dart';
@@ -35,6 +36,14 @@ class EstablishmentsPageModel
     updateFn(establishmentsState ??= EtablissementPageStruct());
     debugLogWidgetClass(this);
   }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -69,6 +78,7 @@ class EstablishmentsPageModel
 
   /// Action blocks.
   Future refreshEstablissements(BuildContext context) async {
+    loadingState = true;
     await actions.getEtablissementsApiAction(
       (data) async {
         establishmentsState = data;
@@ -91,6 +101,7 @@ class EstablishmentsPageModel
       },
       0,
     );
+    loadingState = false;
   }
 
   @override
@@ -105,6 +116,16 @@ class EstablishmentsPageModel
                 'reference=QkAKHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyIAgUKhwSGgoRRXRhYmxpc3NlbWVudFBhZ2USBWZ5bDB5UAFaE2VzdGFibGlzaG1lbnRzU3RhdGViEkVzdGFibGlzaG1lbnRzUGFnZQ==',
             name: 'EtablissementPage',
             nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgVuMHR4cioHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViEkVzdGFibGlzaG1lbnRzUGFnZQ==',
+            name: 'bool',
+            nullable: false,
           )
         },
         widgetStates: {
