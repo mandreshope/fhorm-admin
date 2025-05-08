@@ -1100,8 +1100,9 @@ class _EstablishmentEditPageWidgetState
                                                           ?.bytes?.isNotEmpty ??
                                                       false))) {
                                             await actions
-                                                .addEtablissementApiAction(
+                                                .updateEtablissementApiAction(
                                               EtablissementStruct(
+                                                idEtablissement: widget!.id,
                                                 nomEtablissement: _model
                                                     .nomTextFieldComponentModel
                                                     .textController
@@ -1189,7 +1190,7 @@ class _EstablishmentEditPageWidgetState
                                                     .showSnackBar(
                                                   SnackBar(
                                                     content: Text(
-                                                      'Ajout d\'un établissement réussi',
+                                                      'Modification d\'un établissement réussi',
                                                       style:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -1254,7 +1255,7 @@ class _EstablishmentEditPageWidgetState
                                                                 ),
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .primaryText,
+                                                                    .info,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight: FlutterFlowTheme.of(
@@ -1272,7 +1273,7 @@ class _EstablishmentEditPageWidgetState
                                                     backgroundColor:
                                                         FlutterFlowTheme.of(
                                                                 context)
-                                                            .secondary,
+                                                            .error,
                                                   ),
                                                 );
                                               },
@@ -1281,6 +1282,7 @@ class _EstablishmentEditPageWidgetState
                                               _model.prixMenusState,
                                               _model.prixPlatsState,
                                               _model.promotionsState,
+                                              widget!.id!,
                                             );
                                           } else {
                                             ScaffoldMessenger.of(context)

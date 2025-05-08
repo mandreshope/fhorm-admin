@@ -76,3 +76,7 @@ String? toDateServerFunction(DateTime? date) {
       "${date.year}-${twoDigits(date.month)}-${twoDigits(date.day)}";
   return formatDatePayload;
 }
+
+DateTime? dateTimeParseFunction(String? dateString) {
+  return DateTime.tryParse(dateString ?? '');
+}

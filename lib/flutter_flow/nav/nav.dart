@@ -34,14 +34,14 @@ const debugRouteLinkMap = {
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentsPage',
   '/establishmentAddPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-  '/usersEditPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersEditPage',
   '/usersPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
   '/usersAddPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersAddPage',
   '/establishmentEditPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
+  '/usersEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersEditPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -116,11 +116,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => EstablishmentAddPageWidget(),
         ),
         FFRoute(
-          name: UsersEditPageWidget.routeName,
-          path: UsersEditPageWidget.routePath,
-          builder: (context, params) => UsersEditPageWidget(),
-        ),
-        FFRoute(
           name: UsersPageWidget.routeName,
           path: UsersPageWidget.routePath,
           builder: (context, params) => UsersPageWidget(),
@@ -134,6 +129,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: EstablishmentEditPageWidget.routeName,
           path: EstablishmentEditPageWidget.routePath,
           builder: (context, params) => EstablishmentEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: UsersEditPageWidget.routeName,
+          path: UsersEditPageWidget.routePath,
+          builder: (context, params) => UsersEditPageWidget(
             id: params.getParam(
               'id',
               ParamType.int,

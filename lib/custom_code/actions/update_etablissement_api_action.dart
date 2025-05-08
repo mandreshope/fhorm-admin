@@ -1,0 +1,130 @@
+// Automatic FlutterFlow imports
+import '/backend/schema/structs/index.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import 'index.dart'; // Imports other custom actions
+import '/flutter_flow/custom_functions.dart'; // Imports custom functions
+import 'package:flutter/material.dart';
+// Begin custom action code
+// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'package:dio/dio.dart';
+import 'dio_service.dart';
+import 'package:collection/collection.dart';
+
+Future updateEtablissementApiAction(
+  EtablissementStruct? etablissement,
+  FFUploadedFile? imageProfil,
+  List<FFUploadedFile>? imagesGalerie,
+  Future Function()? onSuccess,
+  Future Function(String? message)? onError,
+  TypeCuisinePageStruct? typeCuisineState,
+  TypeChambrePageStruct? typeChambreState,
+  PrixMenuPageStruct? prixMenusState,
+  PrixPlatPageStruct? prixPlatsState,
+  PromotionPageStruct? promotionsState,
+  int idEtablissement,
+) async {
+  try {
+    etablissement?.typesCuisine = etablissement.typesCuisine.map((v) {
+      final selected = typeCuisineState?.content
+          .firstWhereOrNull((s) => s.id == v.idTypeCuisine);
+      return TypeCuisineStruct(
+        // id: selected?.id,
+        idTypeCuisine: selected?.id,
+        nomTypeCuisine: selected?.nomTypeCuisine,
+      );
+    }).toList();
+    etablissement?.typeChambre = etablissement.typeChambre.map((v) {
+      final selected = typeChambreState?.content
+          .firstWhereOrNull((s) => s.id == v.idTypeChambre);
+      return TypeChambreStruct(
+        // id: selected?.id,
+        idTypeChambre: selected?.id,
+        nomTypeChambre: selected?.nomTypeChambre,
+        descriptionTypeChambre: selected?.descriptionTypeChambre,
+        prixChambres: selected?.prixChambres,
+        // imageTypeChambre: selected?.imageTypeChambre,
+      );
+    }).toList();
+    etablissement?.prixMenus = etablissement.prixMenus.map((v) {
+      final selected =
+          prixMenusState?.content.firstWhereOrNull((s) => s.id == v.idPrixMenu);
+      return PrixMenuStruct(
+        // id: selected?.id,
+        idPrixMenu: selected?.id,
+        typePrix: selected?.typePrix.toLowerCase(),
+        montantAriary: selected?.montantAriary,
+      );
+    }).toList();
+
+    etablissement?.prixPlats = etablissement.prixPlats.map((v) {
+      final selected =
+          prixPlatsState?.content.firstWhereOrNull((s) => s.id == v.idPrixPlat);
+      return PrixPlatStruct(
+        // id: selected?.id,
+        idPrixPlat: selected?.id,
+        typePrix: selected?.typePrix.toLowerCase(),
+        montantAriary: selected?.montantAriary,
+      );
+    }).toList();
+
+    etablissement?.promotions = etablissement.promotions.map((v) {
+      final selected = promotionsState?.content
+          .firstWhereOrNull((s) => s.id == v.idPromotion);
+      return PromotionStruct(
+        // id: selected?.id,
+        idPromotion: selected?.id,
+        nomPromotion: selected?.nomPromotion,
+        descriptionPromotion: selected?.descriptionPromotion,
+        // imagePromotion: selected?.imagePromotion,
+        // imagesGaleriePromotion: selected?.imagesGaleriePromotion,
+        dateDebutPromotion: selected?.dateDebutPromotion,
+        dateFinPromotion: selected?.dateFinPromotion,
+        pourcentageReduction: selected?.pourcentageReduction,
+        typePromotion: TypePromotionStruct(idTypePromotion: 1),
+        // typePromotion: selected?.typePromotion,
+      );
+    }).toList();
+
+    var data = FormData.fromMap({
+      if (imageProfil != null)
+        'imageProfil': MultipartFile.fromBytes(
+          imageProfil.bytes!,
+          filename: imageProfil.name,
+          contentType: DioMediaType('image', 'jpeg'),
+        ),
+      if (imagesGalerie != null && imagesGalerie.isNotEmpty)
+        'imagesGalerie': imagesGalerie
+            .map((image) => MultipartFile.fromBytes(
+                  image.bytes!,
+                  filename: image.name,
+                  contentType: DioMediaType('image', 'jpeg'),
+                ))
+            .toList(),
+      'etablissement': MultipartFile.fromString(
+        jsonEncode(etablissement?.toMap()),
+        contentType: DioMediaType("application", "json"),
+      ),
+    });
+    debugPrint('data: ${jsonEncode(etablissement?.toMap())}');
+    final res = await DioService.instance.uploadPatch(
+      '/api/v1/${FFAppConstants.etablissementEndpoint}/$idEtablissement',
+      data: data,
+      onSendProgress: (sent, total) {
+        final progress = sent.toDouble() / total.toDouble();
+        debugPrint('upload progress: $progress ($sent/$total)');
+      },
+    );
+    if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {
+      debugPrint('success');
+      onSuccess?.call();
+    } else {
+      debugPrint('error: ${res.statusMessage}');
+      onError?.call(res.statusMessage);
+    }
+  } catch (e) {
+    debugPrint('error: $e');
+    onError?.call(e.toString());
+  }
+}
