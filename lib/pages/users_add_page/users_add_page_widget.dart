@@ -225,8 +225,8 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
                                             FlutterFlowTheme.of(context).info,
                                         size: 24.0,
                                       ),
-                                      onPressed: () {
-                                        print('IconButton pressed ...');
+                                      onPressed: () async {
+                                        context.safePop();
                                       },
                                     ),
                                   ),

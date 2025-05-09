@@ -14,3 +14,9 @@ export '/pages/establishment_edit_page/establishment_edit_page_widget.dart'
     show EstablishmentEditPageWidget;
 export '/pages/users_edit_page/users_edit_page_widget.dart'
     show UsersEditPageWidget;
+export '/pages/roles_page/roles_page_widget.dart' show RolesPageWidget;
+export '/pages/regions_page/regions_page_widget.dart' show RegionsPageWidget;
+export '/pages/regions_add_page/regions_add_page_widget.dart'
+    show RegionsAddPageWidget;
+export '/pages/regions_edit_page/regions_edit_page_widget.dart'
+    show RegionsEditPageWidget;
