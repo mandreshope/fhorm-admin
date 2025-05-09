@@ -2,6 +2,7 @@ export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
+export 'add_region_api_action.dart' show addRegionApiAction;
 export 'update_user_api_action.dart' show updateUserApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
@@ -17,16 +18,20 @@ export 'get_type_cuisines_api_action.dart' show getTypeCuisinesApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
 export 'get_prix_plats_api_action.dart' show getPrixPlatsApiAction;
+export 'get_region_by_id_api_action.dart' show getRegionByIdApiAction;
 export 'get_promotions_api_action.dart' show getPromotionsApiAction;
 export 'add_etablissement_api_action.dart' show addEtablissementApiAction;
 export 'get_roles_api_action.dart' show getRolesApiAction;
 export 'go_to_establishment_add_page_action.dart'
     show goToEstablishmentAddPageAction;
+export 'go_to_region_add_page_action.dart' show goToRegionAddPageAction;
 export 'go_to_establishment_edit_page_action.dart'
     show goToEstablishmentEditPageAction;
+export 'go_to_region_edit_page_action.dart' show goToRegionEditPageAction;
 export 'go_to_user_add_page_action.dart' show goToUserAddPageAction;
 export 'go_to_user_edit_page_action.dart' show goToUserEditPageAction;
 export 'image_url_to_f_f_uploaded_file_action.dart'
     show imageUrlToFFUploadedFileAction;
 export 'images_url_to_f_f_uploaded_files_action.dart'
     show imagesUrlToFFUploadedFilesAction;
+export 'update_region_api_action.dart' show updateRegionApiAction;

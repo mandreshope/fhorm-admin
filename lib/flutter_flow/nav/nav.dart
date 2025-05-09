@@ -41,7 +41,15 @@ const debugRouteLinkMap = {
   '/establishmentEditPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
   '/usersEditPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersEditPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersEditPage',
+  '/rolesPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesPage',
+  '/regionsPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsPage',
+  '/regionsAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsAddPage',
+  '/regionsEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsEditPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -139,6 +147,31 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: UsersEditPageWidget.routeName,
           path: UsersEditPageWidget.routePath,
           builder: (context, params) => UsersEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: RolesPageWidget.routeName,
+          path: RolesPageWidget.routePath,
+          builder: (context, params) => RolesPageWidget(),
+        ),
+        FFRoute(
+          name: RegionsPageWidget.routeName,
+          path: RegionsPageWidget.routePath,
+          builder: (context, params) => RegionsPageWidget(),
+        ),
+        FFRoute(
+          name: RegionsAddPageWidget.routeName,
+          path: RegionsAddPageWidget.routePath,
+          builder: (context, params) => RegionsAddPageWidget(),
+        ),
+        FFRoute(
+          name: RegionsEditPageWidget.routeName,
+          path: RegionsEditPageWidget.routePath,
+          builder: (context, params) => RegionsEditPageWidget(
             id: params.getParam(
               'id',
               ParamType.int,
