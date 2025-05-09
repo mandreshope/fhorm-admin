@@ -18,13 +18,13 @@ Future getRegionByIdApiAction(Future Function(RegionStruct data)? onSuccess,
       path: '/api/v2/${FFAppConstants.regionEndpoint}/$id',
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {
-      final user = RegionStruct.maybeFromMap(((res.data ?? '')));
+      final data = RegionStruct.maybeFromMap(((res.data ?? '')));
 
-      if (user != null) {
-        debugPrint('success: $user');
-        onSuccess?.call(user);
+      if (data != null) {
+        debugPrint('success: $data');
+        onSuccess?.call(data);
       } else {
-        debugPrint('parse error: $user');
+        debugPrint('parse error: $data');
         onError?.call(res.statusMessage);
       }
     } else {

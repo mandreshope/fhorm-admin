@@ -1,5 +1,5 @@
 import '/backend/schema/structs/index.dart';
-import '/components/delete_user_dialog_component/delete_user_dialog_component_widget.dart';
+import '/components/delete_role_dialog_component/delete_role_dialog_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -46,7 +46,7 @@ class _RolesPageWidgetState extends State<RolesPageWidget>
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (FFAppState().token != null && FFAppState().token != '') {
-        await _model.refreshUtilisateurs(context);
+        await _model.refreshRoles(context);
         safeSetState(() {});
       } else {
         context.goNamed(
@@ -692,11 +692,10 @@ class _RolesPageWidgetState extends State<RolesPageWidget>
                                     ),
                                     FFButtonWidget(
                                       onPressed: () async {
-                                        await actions.goToUserAddPageAction(
+                                        await actions.goToRoleAddPageAction(
                                           context,
                                         );
-                                        await _model
-                                            .refreshUtilisateurs(context);
+                                        await _model.refreshRoles(context);
                                         safeSetState(() {});
                                       },
                                       text: 'Ajouter un rôle',
@@ -1051,9 +1050,11 @@ class _RolesPageWidgetState extends State<RolesPageWidget>
                                                                         width:
                                                                             200.0,
                                                                         child:
-                                                                            DeleteUserDialogComponentWidget(
+                                                                            DeleteRoleDialogComponentWidget(
                                                                           id: roleItem
                                                                               .id,
+                                                                          name:
+                                                                              roleItem.nom,
                                                                         ),
                                                                       ),
                                                                     ),
@@ -1062,7 +1063,7 @@ class _RolesPageWidgetState extends State<RolesPageWidget>
                                                               );
 
                                                               await _model
-                                                                  .refreshUtilisateurs(
+                                                                  .refreshRoles(
                                                                       context);
                                                               safeSetState(
                                                                   () {});
@@ -1085,12 +1086,12 @@ class _RolesPageWidgetState extends State<RolesPageWidget>
                                                           ),
                                                           onPressed: () async {
                                                             await actions
-                                                                .goToUserEditPageAction(
+                                                                .goToRoleEditPageAction(
                                                               context,
                                                               roleItem.id,
                                                             );
                                                             await _model
-                                                                .refreshUtilisateurs(
+                                                                .refreshRoles(
                                                                     context);
                                                             safeSetState(() {});
                                                           },
