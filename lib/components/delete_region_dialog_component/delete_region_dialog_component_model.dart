@@ -1,0 +1,53 @@
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import 'delete_region_dialog_component_widget.dart'
+    show DeleteRegionDialogComponentWidget;
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+class DeleteRegionDialogComponentModel
+    extends FlutterFlowModel<DeleteRegionDialogComponentWidget> {
+  final Map<String, DebugDataField> debugGeneratorVariables = {};
+  final Map<String, DebugDataField> debugBackendQueries = {};
+  final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
+  @override
+  void initState(BuildContext context) {}
+
+  @override
+  void dispose() {}
+
+  @override
+  WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
+        widgetParameters: {
+          'id': debugSerializeParam(
+            widget?.id,
+            ParamType.int,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=DeleteRegionDialogComponent',
+            searchReference:
+                'reference=ShQKDAoCaWQSBmZib3Y1ZXIECAEgAVAAWgJpZA==',
+            name: 'int',
+            nullable: true,
+          )
+        }.withoutNulls,
+        generatorVariables: debugGeneratorVariables,
+        backendQueries: debugBackendQueries,
+        componentStates: {
+          ...widgetBuilderComponents.map(
+            (key, value) => MapEntry(
+              key,
+              value.toWidgetClassDebugData(),
+            ),
+          ),
+        }.withoutNulls,
+        link:
+            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=DeleteRegionDialogComponent',
+        searchReference:
+            'reference=OhtEZWxldGVSZWdpb25EaWFsb2dDb21wb25lbnRQAFobRGVsZXRlUmVnaW9uRGlhbG9nQ29tcG9uZW50',
+        widgetClassName: 'DeleteRegionDialogComponent',
+      );
+}

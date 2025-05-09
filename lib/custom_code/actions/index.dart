@@ -6,6 +6,7 @@ export 'add_region_api_action.dart' show addRegionApiAction;
 export 'update_user_api_action.dart' show updateUserApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
+export 'delete_region_api_action.dart' show deleteRegionApiAction;
 export 'dio_service.dart' show dioService;
 export 'delete_user_api_action.dart' show deleteUserApiAction;
 export 'get_categories_api_action.dart' show getCategoriesApiAction;
