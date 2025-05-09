@@ -1,5 +1,5 @@
 import '/backend/schema/structs/index.dart';
-import '/components/delete_user_dialog_component/delete_user_dialog_component_widget.dart';
+import '/components/delete_role_dialog_component/delete_role_dialog_component_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -72,7 +72,7 @@ class RolesPageModel extends FlutterFlowModel<RolesPageWidget> {
   }
 
   /// Action blocks.
-  Future refreshUtilisateurs(BuildContext context) async {
+  Future refreshRoles(BuildContext context) async {
     await actions.getRolesApiAction(
       (data) async {
         rolesState = data;

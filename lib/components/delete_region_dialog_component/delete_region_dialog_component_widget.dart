@@ -187,7 +187,7 @@ class _DeleteRegionDialogComponentWidgetState
                   Expanded(
                     child: FFButtonWidget(
                       onPressed: () async {
-                        await actions.deleteRegionApiAction(
+                        await actions.deleteRoleApiAction(
                           widget!.id!,
                           () async {
                             context.safePop();

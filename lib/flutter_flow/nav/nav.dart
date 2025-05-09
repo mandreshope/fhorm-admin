@@ -49,7 +49,11 @@ const debugRouteLinkMap = {
   '/regionsAddPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsAddPage',
   '/regionsEditPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsEditPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsEditPage',
+  '/rolesAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesAddPage',
+  '/rolesEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -172,6 +176,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: RegionsEditPageWidget.routeName,
           path: RegionsEditPageWidget.routePath,
           builder: (context, params) => RegionsEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: RolesAddPageWidget.routeName,
+          path: RolesAddPageWidget.routePath,
+          builder: (context, params) => RolesAddPageWidget(),
+        ),
+        FFRoute(
+          name: RolesEditPageWidget.routeName,
+          path: RolesEditPageWidget.routePath,
+          builder: (context, params) => RolesEditPageWidget(
             id: params.getParam(
               'id',
               ParamType.int,

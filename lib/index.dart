@@ -20,3 +20,7 @@ export '/pages/regions_add_page/regions_add_page_widget.dart'
     show RegionsAddPageWidget;
 export '/pages/regions_edit_page/regions_edit_page_widget.dart'
     show RegionsEditPageWidget;
+export '/pages/roles_add_page/roles_add_page_widget.dart'
+    show RolesAddPageWidget;
+export '/pages/roles_edit_page/roles_edit_page_widget.dart'
+    show RolesEditPageWidget;

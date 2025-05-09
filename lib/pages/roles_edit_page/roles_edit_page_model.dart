@@ -1,0 +1,165 @@
+import '/backend/schema/structs/index.dart';
+import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
+import '/components/text_field_component/text_field_component_widget.dart';
+import '/flutter_flow/flutter_flow_animations.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:math';
+import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/index.dart';
+import 'roles_edit_page_widget.dart' show RolesEditPageWidget;
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+class RolesEditPageModel extends FlutterFlowModel<RolesEditPageWidget> {
+  ///  Local state fields for this page.
+
+  RoleStruct? _roleState;
+  set roleState(RoleStruct? value) {
+    _roleState = value;
+    debugLogWidgetClass(this);
+  }
+
+  RoleStruct? get roleState =>
+      _roleState?..logger = () => debugLogWidgetClass(this);
+  void updateRoleStateStruct(Function(RoleStruct) updateFn) {
+    updateFn(roleState ??= RoleStruct());
+    debugLogWidgetClass(this);
+  }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
+
+  ///  State fields for stateful widgets in this page.
+
+  final formKey = GlobalKey<FormState>();
+  // Model for NavBar component.
+  late NavBarModel navBarModel;
+  // Model for SubNavBarComponent component.
+  late SubNavBarComponentModel subNavBarComponentModel;
+  // Stores action output result for [Validate Form] action in Button widget.
+  bool? _isValidate;
+  set isValidate(bool? value) {
+    _isValidate = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool? get isValidate => _isValidate;
+
+  // Model for NomTextFieldComponent.
+  late TextFieldComponentModel nomTextFieldComponentModel;
+
+  final Map<String, DebugDataField> debugGeneratorVariables = {};
+  final Map<String, DebugDataField> debugBackendQueries = {};
+  final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
+  @override
+  void initState(BuildContext context) {
+    navBarModel = createModel(context, () => NavBarModel());
+    subNavBarComponentModel =
+        createModel(context, () => SubNavBarComponentModel());
+    nomTextFieldComponentModel =
+        createModel(context, () => TextFieldComponentModel());
+    nomTextFieldComponentModel.textControllerValidator =
+        _formTextFieldValidator;
+
+    debugLogWidgetClass(this);
+  }
+
+  @override
+  void dispose() {
+    navBarModel.dispose();
+    subNavBarComponentModel.dispose();
+    nomTextFieldComponentModel.dispose();
+  }
+
+  /// Additional helper methods.
+
+  String? _formTextFieldValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'hintText is required';
+    }
+
+    return null;
+  }
+
+  @override
+  WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
+        widgetParameters: {
+          'id': debugSerializeParam(
+            widget?.id,
+            ParamType.int,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage',
+            searchReference:
+                'reference=ShQKDAoCaWQSBjZ5NWlwZnIECAEgAVABWgJpZA==',
+            name: 'int',
+            nullable: true,
+          )
+        }.withoutNulls,
+        localStates: {
+          'roleState': debugSerializeParam(
+            roleState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage',
+            searchReference:
+                'reference=QikKEgoJcm9sZVN0YXRlEgVtYXkybHITCBQqDxINCgRSb2xlEgVrdHJ6Y1ABWglyb2xlU3RhdGViDVJvbGVzRWRpdFBhZ2U=',
+            name: 'Role',
+            nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgVzbTA4byoHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViDVJvbGVzRWRpdFBhZ2U=',
+            name: 'bool',
+            nullable: false,
+          )
+        },
+        actionOutputs: {
+          'isValidate': debugSerializeParam(
+            isValidate,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage',
+            name: 'bool',
+            nullable: true,
+          )
+        },
+        generatorVariables: debugGeneratorVariables,
+        backendQueries: debugBackendQueries,
+        componentStates: {
+          'navBarModel (NavBar)': navBarModel?.toWidgetClassDebugData(),
+          'subNavBarComponentModel (SubNavBarComponent)':
+              subNavBarComponentModel?.toWidgetClassDebugData(),
+          'nomTextFieldComponentModel (NomTextFieldComponent)':
+              nomTextFieldComponentModel?.toWidgetClassDebugData(),
+          ...widgetBuilderComponents.map(
+            (key, value) => MapEntry(
+              key,
+              value.toWidgetClassDebugData(),
+            ),
+          ),
+        }.withoutNulls,
+        link:
+            'https://app.flutterflow.io/project/fhormadmin-4nw0px/tab=uiBuilder&page=RolesEditPage',
+        searchReference:
+            'reference=Og1Sb2xlc0VkaXRQYWdlUAFaDVJvbGVzRWRpdFBhZ2U=',
+        widgetClassName: 'RolesEditPage',
+      );
+}

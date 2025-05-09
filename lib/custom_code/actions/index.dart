@@ -2,11 +2,13 @@ export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
+export 'add_role_api_action.dart' show addRoleApiAction;
 export 'add_region_api_action.dart' show addRegionApiAction;
 export 'update_user_api_action.dart' show updateUserApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
 export 'delete_region_api_action.dart' show deleteRegionApiAction;
+export 'delete_role_api_action.dart' show deleteRoleApiAction;
 export 'dio_service.dart' show dioService;
 export 'delete_user_api_action.dart' show deleteUserApiAction;
 export 'get_categories_api_action.dart' show getCategoriesApiAction;
@@ -20,11 +22,14 @@ export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
 export 'get_prix_plats_api_action.dart' show getPrixPlatsApiAction;
 export 'get_region_by_id_api_action.dart' show getRegionByIdApiAction;
+export 'get_role_by_id_api_action.dart' show getRoleByIdApiAction;
 export 'get_promotions_api_action.dart' show getPromotionsApiAction;
 export 'add_etablissement_api_action.dart' show addEtablissementApiAction;
 export 'get_roles_api_action.dart' show getRolesApiAction;
 export 'go_to_establishment_add_page_action.dart'
     show goToEstablishmentAddPageAction;
+export 'go_to_role_add_page_action.dart' show goToRoleAddPageAction;
+export 'go_to_role_edit_page_action.dart' show goToRoleEditPageAction;
 export 'go_to_region_add_page_action.dart' show goToRegionAddPageAction;
 export 'go_to_establishment_edit_page_action.dart'
     show goToEstablishmentEditPageAction;
@@ -35,4 +40,5 @@ export 'image_url_to_f_f_uploaded_file_action.dart'
     show imageUrlToFFUploadedFileAction;
 export 'images_url_to_f_f_uploaded_files_action.dart'
     show imagesUrlToFFUploadedFilesAction;
+export 'update_role_api_action.dart' show updateRoleApiAction;
 export 'update_region_api_action.dart' show updateRegionApiAction;
