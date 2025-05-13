@@ -21,44 +21,6 @@ import 'package:provider/provider.dart';
 class RegionsAddPageModel extends FlutterFlowModel<RegionsAddPageWidget> {
   ///  Local state fields for this page.
 
-  late LoggableList<EtablissementStruct> _establishmentsState =
-      LoggableList([]);
-  set establishmentsState(List<EtablissementStruct> value) {
-    if (value != null) {
-      _establishmentsState = LoggableList(value);
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<EtablissementStruct> get establishmentsState =>
-      _establishmentsState?..logger = () => debugLogWidgetClass(this);
-  void addToEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.add(item);
-  void removeFromEstablishmentsState(EtablissementStruct item) =>
-      establishmentsState.remove(item);
-  void removeAtIndexFromEstablishmentsState(int index) =>
-      establishmentsState.removeAt(index);
-  void insertAtIndexInEstablishmentsState(
-          int index, EtablissementStruct item) =>
-      establishmentsState.insert(index, item);
-  void updateEstablishmentsStateAtIndex(
-          int index, Function(EtablissementStruct) updateFn) =>
-      establishmentsState[index] = updateFn(establishmentsState[index]);
-
-  RolePageStruct? _rolesState;
-  set rolesState(RolePageStruct? value) {
-    _rolesState = value;
-    debugLogWidgetClass(this);
-  }
-
-  RolePageStruct? get rolesState =>
-      _rolesState?..logger = () => debugLogWidgetClass(this);
-  void updateRolesStateStruct(Function(RolePageStruct) updateFn) {
-    updateFn(rolesState ??= RolePageStruct());
-    debugLogWidgetClass(this);
-  }
-
   int? _roleSelectedState;
   set roleSelectedState(int? value) {
     _roleSelectedState = value;
@@ -66,14 +28,6 @@ class RegionsAddPageModel extends FlutterFlowModel<RegionsAddPageWidget> {
   }
 
   int? get roleSelectedState => _roleSelectedState;
-
-  DateTime? _birthdateSelectedState;
-  set birthdateSelectedState(DateTime? value) {
-    _birthdateSelectedState = value;
-    debugLogWidgetClass(this);
-  }
-
-  DateTime? get birthdateSelectedState => _birthdateSelectedState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -130,27 +84,6 @@ class RegionsAddPageModel extends FlutterFlowModel<RegionsAddPageWidget> {
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
         localStates: {
-          'establishmentsState': debugSerializeParam(
-            establishmentsState,
-            ParamType.DataStruct,
-            isList: true,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsAddPage',
-            searchReference:
-                'reference=Qj4KHAoTZXN0YWJsaXNobWVudHNTdGF0ZRIFcWk2YjFyHhICCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhNlc3RhYmxpc2htZW50c1N0YXRlYg5SZWdpb25zQWRkUGFnZQ==',
-            name: 'Etablissement',
-            nullable: false,
-          ),
-          'rolesState': debugSerializeParam(
-            rolesState,
-            ParamType.DataStruct,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsAddPage',
-            searchReference:
-                'reference=Qi4KEwoKcm9sZXNTdGF0ZRIFeHV1NDNyFwgUKhMSEQoIUm9sZVBhZ2USBWN3bXlmUAFaCnJvbGVzU3RhdGViDlJlZ2lvbnNBZGRQYWdl',
-            name: 'RolePage',
-            nullable: true,
-          ),
           'roleSelectedState': debugSerializeParam(
             roleSelectedState,
             ParamType.int,
@@ -159,16 +92,6 @@ class RegionsAddPageModel extends FlutterFlowModel<RegionsAddPageWidget> {
             searchReference:
                 'reference=QiAKGgoRcm9sZVNlbGVjdGVkU3RhdGUSBThyb2R3cgIIAVABWhFyb2xlU2VsZWN0ZWRTdGF0ZWIOUmVnaW9uc0FkZFBhZ2U=',
             name: 'int',
-            nullable: true,
-          ),
-          'birthdateSelectedState': debugSerializeParam(
-            birthdateSelectedState,
-            ParamType.DateTime,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsAddPage',
-            searchReference:
-                'reference=QicKHwoWYmlydGhkYXRlU2VsZWN0ZWRTdGF0ZRIFaGR1ZmFyBAgIIAFQAVoWYmlydGhkYXRlU2VsZWN0ZWRTdGF0ZWIOUmVnaW9uc0FkZFBhZ2U=',
-            name: 'DateTime',
             nullable: true,
           )
         },

@@ -4,6 +4,7 @@ import '/components/boolean_field_component/boolean_field_component_widget.dart'
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/numeric_field_component/numeric_field_component_widget.dart';
+import '/components/site_web_field_component/site_web_field_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -20,6 +21,7 @@ import '/index.dart';
 import 'establishment_add_page_widget.dart' show EstablishmentAddPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -323,8 +325,8 @@ class EstablishmentAddPageModel
   late TextFieldComponentModel adresseTextFieldComponentModel;
   // Model for EmailTextFieldComponent.
   late TextFieldComponentModel emailTextFieldComponentModel;
-  // Model for SiteTextFieldComponent.
-  late TextFieldComponentModel siteTextFieldComponentModel;
+  // Model for SiteWebFieldComponent component.
+  late SiteWebFieldComponentModel siteWebFieldComponentModel;
   // Model for NbrChambreNumericFieldComponent.
   late NumericFieldComponentModel nbrChambreNumericFieldComponentModel;
   // Model for LatitudeNumericFieldComponent.
@@ -357,8 +359,28 @@ class EstablishmentAddPageModel
   late LabelFormModel labelFormModel4;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel5;
+  // State field(s) for PrixMenuMinTextField widget.
+  FocusNode? prixMenuMinTextFieldFocusNode;
+  TextEditingController? prixMenuMinTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixMenuMinTextFieldTextControllerValidator;
+  // State field(s) for PrixMenuMaxTextField widget.
+  FocusNode? prixMenuMaxTextFieldFocusNode;
+  TextEditingController? prixMenuMaxTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixMenuMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel6;
+  // State field(s) for PrixPlatMinTextField widget.
+  FocusNode? prixPlatMinTextFieldFocusNode;
+  TextEditingController? prixPlatMinTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixPlatMinTextFieldTextControllerValidator;
+  // State field(s) for PrixPlatMaxTextField widget.
+  FocusNode? prixPlatMaxTextFieldFocusNode;
+  TextEditingController? prixPlatMaxTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixPlatMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel7;
 
@@ -377,8 +399,8 @@ class EstablishmentAddPageModel
         createModel(context, () => TextFieldComponentModel());
     emailTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
-    siteTextFieldComponentModel =
-        createModel(context, () => TextFieldComponentModel());
+    siteWebFieldComponentModel =
+        createModel(context, () => SiteWebFieldComponentModel());
     nbrChambreNumericFieldComponentModel =
         createModel(context, () => NumericFieldComponentModel());
     latitudeNumericFieldComponentModel =
@@ -408,7 +430,7 @@ class EstablishmentAddPageModel
         _formTextFieldValidator3;
     emailTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator4;
-    siteTextFieldComponentModel.textControllerValidator =
+    siteWebFieldComponentModel.textControllerValidator =
         _formTextFieldValidator5;
     nbrChambreNumericFieldComponentModel.textControllerValidator =
         _formTextFieldValidator6;
@@ -434,7 +456,7 @@ class EstablishmentAddPageModel
     phoneTextFieldComponentModel.dispose();
     adresseTextFieldComponentModel.dispose();
     emailTextFieldComponentModel.dispose();
-    siteTextFieldComponentModel.dispose();
+    siteWebFieldComponentModel.dispose();
     nbrChambreNumericFieldComponentModel.dispose();
     latitudeNumericFieldComponentModel.dispose();
     longitudeNumericFieldComponentModel.dispose();
@@ -447,8 +469,151 @@ class EstablishmentAddPageModel
     labelFormModel3.dispose();
     labelFormModel4.dispose();
     labelFormModel5.dispose();
+    prixMenuMinTextFieldFocusNode?.dispose();
+    prixMenuMinTextFieldTextController?.dispose();
+
+    prixMenuMaxTextFieldFocusNode?.dispose();
+    prixMenuMaxTextFieldTextController?.dispose();
+
     labelFormModel6.dispose();
+    prixPlatMinTextFieldFocusNode?.dispose();
+    prixPlatMinTextFieldTextController?.dispose();
+
+    prixPlatMaxTextFieldFocusNode?.dispose();
+    prixPlatMaxTextFieldTextController?.dispose();
+
     labelFormModel7.dispose();
+  }
+
+  /// Action blocks.
+  Future addEtablissement(BuildContext context) async {
+    if ((regionSelectedState != null) &&
+        (categorieSelectedState != null) &&
+        (photoProfileFile != null &&
+            (photoProfileFile?.bytes?.isNotEmpty ?? false))) {
+      await actions.addEtablissementApiAction(
+        EtablissementStruct(
+          nomEtablissement: nomTextFieldComponentModel.textController.text,
+          adresseEtablissement:
+              adresseTextFieldComponentModel.textController.text,
+          telephoneEtablissement:
+              phoneTextFieldComponentModel.textController.text,
+          emailEtablissement: emailTextFieldComponentModel.textController.text,
+          siteWebEtablissement: siteWebFieldComponentModel.textController.text,
+          descriptionEtablissement:
+              descriptionTextFieldComponentModel.textController.text,
+          ouvertureEtablissement:
+              ouvertureTextFieldComponentModel.textController.text,
+          latitudeEtablissement: functions.toDoubleFunction(
+              latitudeNumericFieldComponentModel.textController.text),
+          longitudeEtablissement: functions.toDoubleFunction(
+              longitudeNumericFieldComponentModel.textController.text),
+          parkingPrivee: parkingPriveBooleanFieldComponentModel.switchValue,
+          nombreChambre: functions.toIntFunction(
+              nbrChambreNumericFieldComponentModel.textController.text),
+          nombreEtoile: functions.toIntFunction(
+              nbrEtoileNumericFieldComponentModel.textController.text),
+          categorieEtablissement:
+              functions.toCategorieFunction(categorieSelectedState),
+          region: functions.toRegionFunction(regionSelectedState),
+          typesCuisine: functions
+              .toListCuisineFunction(typeCuisineSelectedState.toList()),
+          typeChambre: functions
+              .toListTypeChambreFunction(typeChambreSelectedState.toList()),
+          prixMenu: PrixMenuStruct(
+            montantMin: functions
+                .toDoubleFunction(prixMenuMinTextFieldTextController.text),
+            montantMax: functions
+                .toDoubleFunction(prixMenuMaxTextFieldTextController.text),
+          ),
+          prixPlat: PrixPlatStruct(
+            montantMin: functions
+                .toDoubleFunction(prixPlatMinTextFieldTextController.text),
+            montantMax: functions
+                .toDoubleFunction(prixPlatMaxTextFieldTextController.text),
+          ),
+          promotions: functions
+              .toListPromotionFunction(promotionSelectedState.toList()),
+        ),
+        photoProfileFile,
+        galleryPhotos.toList(),
+        () async {
+          context.safePop();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Ajout d\'un établissement réussi',
+                style: FlutterFlowTheme.of(context).bodySmall.override(
+                      font: GoogleFonts.poppins(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                      ),
+                      color: FlutterFlowTheme.of(context).info,
+                      letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                    ),
+              ),
+              duration: Duration(milliseconds: 4000),
+              backgroundColor: FlutterFlowTheme.of(context).success,
+            ),
+          );
+        },
+        (message) async {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                message!,
+                style: FlutterFlowTheme.of(context).bodySmall.override(
+                      font: GoogleFonts.poppins(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                      ),
+                      color: FlutterFlowTheme.of(context).primaryText,
+                      letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                    ),
+              ),
+              duration: Duration(milliseconds: 4000),
+              backgroundColor: FlutterFlowTheme.of(context).secondary,
+            ),
+          );
+        },
+        typeCuisinesState,
+        typeChambresState,
+        promotionsState,
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Veuillez remplir tous les champs obligatoires',
+            style: FlutterFlowTheme.of(context).bodySmall.override(
+                  font: GoogleFonts.poppins(
+                    fontWeight:
+                        FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                    fontStyle: FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                  ),
+                  color: FlutterFlowTheme.of(context).info,
+                  letterSpacing: 0.0,
+                  fontWeight: FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                  fontStyle: FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                ),
+          ),
+          duration: Duration(milliseconds: 4000),
+          backgroundColor: FlutterFlowTheme.of(context).error,
+        ),
+      );
+    }
   }
 
   /// Additional helper methods.
@@ -490,6 +655,9 @@ class EstablishmentAddPageModel
       return 'hintText is required';
     }
 
+    if (!RegExp(kTextValidatorWebsiteRegex).hasMatch(val)) {
+      return 'Has to be a valid website.';
+    }
     return null;
   }
 
@@ -731,6 +899,40 @@ class EstablishmentAddPageModel
             nullable: true,
           )
         },
+        widgetStates: {
+          'prixMenuMinTextFieldText': debugSerializeParam(
+            prixMenuMinTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'String',
+            nullable: true,
+          ),
+          'prixMenuMaxTextFieldText': debugSerializeParam(
+            prixMenuMaxTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'String',
+            nullable: true,
+          ),
+          'prixPlatMinTextFieldText': debugSerializeParam(
+            prixPlatMinTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'String',
+            nullable: true,
+          ),
+          'prixPlatMaxTextFieldText': debugSerializeParam(
+            prixPlatMaxTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
+            name: 'String',
+            nullable: true,
+          )
+        },
         actionOutputs: {
           'isValidate': debugSerializeParam(
             isValidate,
@@ -755,8 +957,8 @@ class EstablishmentAddPageModel
               adresseTextFieldComponentModel?.toWidgetClassDebugData(),
           'emailTextFieldComponentModel (EmailTextFieldComponent)':
               emailTextFieldComponentModel?.toWidgetClassDebugData(),
-          'siteTextFieldComponentModel (SiteTextFieldComponent)':
-              siteTextFieldComponentModel?.toWidgetClassDebugData(),
+          'siteWebFieldComponentModel (SiteWebFieldComponent)':
+              siteWebFieldComponentModel?.toWidgetClassDebugData(),
           'nbrChambreNumericFieldComponentModel (NbrChambreNumericFieldComponent)':
               nbrChambreNumericFieldComponentModel?.toWidgetClassDebugData(),
           'latitudeNumericFieldComponentModel (LatitudeNumericFieldComponent)':

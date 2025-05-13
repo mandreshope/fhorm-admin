@@ -9,15 +9,13 @@ class PrixPlatStruct extends BaseStruct {
   PrixPlatStruct({
     int? id,
     int? idPrixPlat,
-    String? typePrix,
-    double? montantAriary,
-    int? idEtablissement,
+    double? montantMin,
+    double? montantMax,
     List<LinkStruct>? links,
   })  : _id = id,
         _idPrixPlat = idPrixPlat,
-        _typePrix = typePrix,
-        _montantAriary = montantAriary,
-        _idEtablissement = idEtablissement,
+        _montantMin = montantMin,
+        _montantMax = montantMax,
         _links = links != null ? LoggableList(links) : null;
 
   // "id" field.
@@ -44,41 +42,29 @@ class PrixPlatStruct extends BaseStruct {
 
   bool hasIdPrixPlat() => _idPrixPlat != null;
 
-  // "typePrix" field.
-  String? _typePrix;
-  String get typePrix => _typePrix ?? '';
-  set typePrix(String? val) {
-    _typePrix = val;
+  // "montantMin" field.
+  double? _montantMin;
+  double get montantMin => _montantMin ?? 0.0;
+  set montantMin(double? val) {
+    _montantMin = val;
     debugLog();
   }
 
-  bool hasTypePrix() => _typePrix != null;
+  void incrementMontantMin(double amount) => montantMin = montantMin + amount;
 
-  // "montantAriary" field.
-  double? _montantAriary;
-  double get montantAriary => _montantAriary ?? 0.0;
-  set montantAriary(double? val) {
-    _montantAriary = val;
+  bool hasMontantMin() => _montantMin != null;
+
+  // "montantMax" field.
+  double? _montantMax;
+  double get montantMax => _montantMax ?? 0.0;
+  set montantMax(double? val) {
+    _montantMax = val;
     debugLog();
   }
 
-  void incrementMontantAriary(double amount) =>
-      montantAriary = montantAriary + amount;
+  void incrementMontantMax(double amount) => montantMax = montantMax + amount;
 
-  bool hasMontantAriary() => _montantAriary != null;
-
-  // "idEtablissement" field.
-  int? _idEtablissement;
-  int get idEtablissement => _idEtablissement ?? 0;
-  set idEtablissement(int? val) {
-    _idEtablissement = val;
-    debugLog();
-  }
-
-  void incrementIdEtablissement(int amount) =>
-      idEtablissement = idEtablissement + amount;
-
-  bool hasIdEtablissement() => _idEtablissement != null;
+  bool hasMontantMax() => _montantMax != null;
 
   // "links" field.
   LoggableList<LinkStruct>? _links;
@@ -103,9 +89,8 @@ class PrixPlatStruct extends BaseStruct {
   static PrixPlatStruct fromMap(Map<String, dynamic> data) => PrixPlatStruct(
         id: castToType<int>(data['id']),
         idPrixPlat: castToType<int>(data['idPrixPlat']),
-        typePrix: data['typePrix'] as String?,
-        montantAriary: castToType<double>(data['montantAriary']),
-        idEtablissement: castToType<int>(data['idEtablissement']),
+        montantMin: castToType<double>(data['montantMin']),
+        montantMax: castToType<double>(data['montantMax']),
         links: getStructList(
           data['links'],
           LinkStruct.fromMap,
@@ -118,9 +103,8 @@ class PrixPlatStruct extends BaseStruct {
   Map<String, dynamic> toMap() => {
         'id': _id,
         'idPrixPlat': _idPrixPlat,
-        'typePrix': _typePrix,
-        'montantAriary': _montantAriary,
-        'idEtablissement': _idEtablissement,
+        'montantMin': _montantMin,
+        'montantMax': _montantMax,
         'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
@@ -134,17 +118,13 @@ class PrixPlatStruct extends BaseStruct {
           _idPrixPlat,
           ParamType.int,
         ),
-        'typePrix': serializeParam(
-          _typePrix,
-          ParamType.String,
-        ),
-        'montantAriary': serializeParam(
-          _montantAriary,
+        'montantMin': serializeParam(
+          _montantMin,
           ParamType.double,
         ),
-        'idEtablissement': serializeParam(
-          _idEtablissement,
-          ParamType.int,
+        'montantMax': serializeParam(
+          _montantMax,
+          ParamType.double,
         ),
         'links': serializeParam(
           _links,
@@ -165,19 +145,14 @@ class PrixPlatStruct extends BaseStruct {
           ParamType.int,
           false,
         ),
-        typePrix: deserializeParam(
-          data['typePrix'],
-          ParamType.String,
-          false,
-        ),
-        montantAriary: deserializeParam(
-          data['montantAriary'],
+        montantMin: deserializeParam(
+          data['montantMin'],
           ParamType.double,
           false,
         ),
-        idEtablissement: deserializeParam(
-          data['idEtablissement'],
-          ParamType.int,
+        montantMax: deserializeParam(
+          data['montantMax'],
+          ParamType.double,
           false,
         ),
         links: deserializeStructParam<LinkStruct>(
@@ -201,22 +176,16 @@ class PrixPlatStruct extends BaseStruct {
           name: 'int',
           nullable: false,
         ),
-        'typePrix': debugSerializeParam(
-          typePrix,
-          ParamType.String,
-          name: 'String',
-          nullable: false,
-        ),
-        'montantAriary': debugSerializeParam(
-          montantAriary,
+        'montantMin': debugSerializeParam(
+          montantMin,
           ParamType.double,
           name: 'double',
           nullable: false,
         ),
-        'idEtablissement': debugSerializeParam(
-          idEtablissement,
-          ParamType.int,
-          name: 'int',
+        'montantMax': debugSerializeParam(
+          montantMax,
+          ParamType.double,
+          name: 'double',
           nullable: false,
         ),
         'links': debugSerializeParam(
@@ -237,28 +206,25 @@ class PrixPlatStruct extends BaseStruct {
     return other is PrixPlatStruct &&
         id == other.id &&
         idPrixPlat == other.idPrixPlat &&
-        typePrix == other.typePrix &&
-        montantAriary == other.montantAriary &&
-        idEtablissement == other.idEtablissement &&
+        montantMin == other.montantMin &&
+        montantMax == other.montantMax &&
         listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode => const ListEquality()
-      .hash([id, idPrixPlat, typePrix, montantAriary, idEtablissement, links]);
+      .hash([id, idPrixPlat, montantMin, montantMax, links]);
 }
 
 PrixPlatStruct createPrixPlatStruct({
   int? id,
   int? idPrixPlat,
-  String? typePrix,
-  double? montantAriary,
-  int? idEtablissement,
+  double? montantMin,
+  double? montantMax,
 }) =>
     PrixPlatStruct(
       id: id,
       idPrixPlat: idPrixPlat,
-      typePrix: typePrix,
-      montantAriary: montantAriary,
-      idEtablissement: idEtablissement,
+      montantMin: montantMin,
+      montantMax: montantMax,
     );

@@ -10,9 +10,6 @@ import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 
-import 'index.dart'; // Imports other custom actions
-
-import 'index.dart'; // Imports other custom actions
 import '../../backend/api_requests/interceptors.dart';
 
 Future getEtablissementByIdApiAction(
@@ -46,7 +43,7 @@ Future getEtablissementByIdApiAction(
       // prixPlats
       final prixPlatsRes = await DioService.instance.get(
         path: Uri.tryParse(etablissement?.links
-                        .firstWhereOrNull((v) => v.rel == "prixPlats")
+                        .firstWhereOrNull((v) => v.rel == "prixPlat")
                         ?.href ??
                     '')
                 ?.path ??
@@ -54,9 +51,8 @@ Future getEtablissementByIdApiAction(
       );
       if ((prixPlatsRes.statusCode ?? 0) >= 200 &&
           (prixPlatsRes.statusCode ?? 0) < 300) {
-        etablissement?.prixPlats =
-            PrixPlatPageStruct.maybeFromMap(((prixPlatsRes.data ?? '')))
-                ?.content;
+        etablissement?.prixPlat =
+            PrixPlatStruct.maybeFromMap(((prixPlatsRes.data ?? '')));
       }
 
       // // etablissementTypeCuisines
@@ -95,7 +91,7 @@ Future getEtablissementByIdApiAction(
       // prixMenus
       final prixMenusRes = await DioService.instance.get(
         path: Uri.tryParse(etablissement?.links
-                        .firstWhereOrNull((v) => v.rel == "prixMenus")
+                        .firstWhereOrNull((v) => v.rel == "prixMenu")
                         ?.href ??
                     '')
                 ?.path ??
@@ -103,9 +99,8 @@ Future getEtablissementByIdApiAction(
       );
       if ((prixMenusRes.statusCode ?? 0) >= 200 &&
           (prixMenusRes.statusCode ?? 0) < 300) {
-        etablissement?.prixMenus =
-            PrixMenuPageStruct.maybeFromMap(((prixMenusRes.data ?? '')))
-                ?.content;
+        etablissement?.prixMenu =
+            PrixMenuStruct.maybeFromMap(((prixMenusRes.data ?? '')));
       }
 
       // idRegion

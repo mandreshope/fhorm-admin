@@ -24,3 +24,9 @@ export '/pages/roles_add_page/roles_add_page_widget.dart'
     show RolesAddPageWidget;
 export '/pages/roles_edit_page/roles_edit_page_widget.dart'
     show RolesEditPageWidget;
+export '/pages/categories_page/categories_page_widget.dart'
+    show CategoriesPageWidget;
+export '/pages/categories_add_page/categories_add_page_widget.dart'
+    show CategoriesAddPageWidget;
+export '/pages/categories_edit_page/categories_edit_page_widget.dart'
+    show CategoriesEditPageWidget;
