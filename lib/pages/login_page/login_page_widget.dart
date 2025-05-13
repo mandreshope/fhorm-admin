@@ -760,16 +760,19 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                             width: 194.5,
                             height: 118.0,
                             decoration: BoxDecoration(),
-                            child: Align(
-                              alignment: AlignmentDirectional(-1.0, 0.0),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8.0),
-                                child: SvgPicture.asset(
-                                  'assets/images/fhorm_logo.svg',
-                                  width: 166.03,
-                                  height: 118.0,
-                                  fit: BoxFit.cover,
-                                  alignment: Alignment(1.0, 0.0),
+                            child: Visibility(
+                              visible: true == false,
+                              child: Align(
+                                alignment: AlignmentDirectional(-1.0, 0.0),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  child: SvgPicture.asset(
+                                    'assets/images/fhorm_logo.svg',
+                                    width: 166.0,
+                                    height: 118.0,
+                                    fit: BoxFit.cover,
+                                    alignment: Alignment(1.0, 0.0),
+                                  ),
                                 ),
                               ),
                             ),

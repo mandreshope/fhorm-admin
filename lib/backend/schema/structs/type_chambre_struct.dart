@@ -11,7 +11,7 @@ class TypeChambreStruct extends BaseStruct {
     int? idTypeChambre,
     String? nomTypeChambre,
     String? descriptionTypeChambre,
-    List<PrixChambreStruct>? prixChambres,
+    PrixChambreStruct? prixChambre,
     String? imageTypeChambre,
     int? idEtablissement,
     List<LinkStruct>? links,
@@ -19,8 +19,7 @@ class TypeChambreStruct extends BaseStruct {
         _idTypeChambre = idTypeChambre,
         _nomTypeChambre = nomTypeChambre,
         _descriptionTypeChambre = descriptionTypeChambre,
-        _prixChambres =
-            prixChambres != null ? LoggableList(prixChambres) : null,
+        _prixChambre = prixChambre,
         _imageTypeChambre = imageTypeChambre,
         _idEtablissement = idEtablissement,
         _links = links != null ? LoggableList(links) : null;
@@ -70,25 +69,21 @@ class TypeChambreStruct extends BaseStruct {
 
   bool hasDescriptionTypeChambre() => _descriptionTypeChambre != null;
 
-  // "prixChambres" field.
-  LoggableList<PrixChambreStruct>? _prixChambres;
-  List<PrixChambreStruct> get prixChambres =>
-      (_prixChambres ?? LoggableList(const []))..logger = logger;
-  set prixChambres(List<PrixChambreStruct>? val) {
-    if (val != null) {
-      _prixChambres = LoggableList(val);
-    } else {
-      _prixChambres = null;
-    }
+  // "prixChambre" field.
+  PrixChambreStruct? _prixChambre;
+  PrixChambreStruct get prixChambre =>
+      (_prixChambre ?? PrixChambreStruct())..logger = logger;
+  set prixChambre(PrixChambreStruct? val) {
+    _prixChambre = val;
     debugLog();
   }
 
-  void updatePrixChambres(Function(List<PrixChambreStruct>) updateFn) {
-    updateFn(_prixChambres ??= LoggableList([]));
+  void updatePrixChambre(Function(PrixChambreStruct) updateFn) {
+    updateFn(_prixChambre ??= PrixChambreStruct());
     debugLog();
   }
 
-  bool hasPrixChambres() => _prixChambres != null;
+  bool hasPrixChambre() => _prixChambre != null;
 
   // "imageTypeChambre" field.
   String? _imageTypeChambre;
@@ -139,10 +134,9 @@ class TypeChambreStruct extends BaseStruct {
         idTypeChambre: castToType<int>(data['idTypeChambre']),
         nomTypeChambre: data['nomTypeChambre'] as String?,
         descriptionTypeChambre: data['descriptionTypeChambre'] as String?,
-        prixChambres: getStructList(
-          data['prixChambres'],
-          PrixChambreStruct.fromMap,
-        ),
+        prixChambre: data['prixChambre'] is PrixChambreStruct
+            ? data['prixChambre']
+            : PrixChambreStruct.maybeFromMap(data['prixChambre']),
         imageTypeChambre: data['imageTypeChambre'] as String?,
         idEtablissement: castToType<int>(data['idEtablissement']),
         links: getStructList(
@@ -160,7 +154,7 @@ class TypeChambreStruct extends BaseStruct {
         'idTypeChambre': _idTypeChambre,
         'nomTypeChambre': _nomTypeChambre,
         'descriptionTypeChambre': _descriptionTypeChambre,
-        'prixChambres': _prixChambres?.map((e) => e.toMap()).toList(),
+        'prixChambre': _prixChambre?.toMap(),
         'imageTypeChambre': _imageTypeChambre,
         'idEtablissement': _idEtablissement,
         'links': _links?.map((e) => e.toMap()).toList(),
@@ -184,10 +178,9 @@ class TypeChambreStruct extends BaseStruct {
           _descriptionTypeChambre,
           ParamType.String,
         ),
-        'prixChambres': serializeParam(
-          _prixChambres,
+        'prixChambre': serializeParam(
+          _prixChambre,
           ParamType.DataStruct,
-          isList: true,
         ),
         'imageTypeChambre': serializeParam(
           _imageTypeChambre,
@@ -226,10 +219,10 @@ class TypeChambreStruct extends BaseStruct {
           ParamType.String,
           false,
         ),
-        prixChambres: deserializeStructParam<PrixChambreStruct>(
-          data['prixChambres'],
+        prixChambre: deserializeStructParam(
+          data['prixChambre'],
           ParamType.DataStruct,
-          true,
+          false,
           structBuilder: PrixChambreStruct.fromSerializableMap,
         ),
         imageTypeChambre: deserializeParam(
@@ -275,10 +268,9 @@ class TypeChambreStruct extends BaseStruct {
           name: 'String',
           nullable: false,
         ),
-        'prixChambres': debugSerializeParam(
-          _prixChambres,
+        'prixChambre': debugSerializeParam(
+          _prixChambre,
           ParamType.DataStruct,
-          isList: true,
           name: 'PrixChambre',
           nullable: false,
         ),
@@ -314,7 +306,7 @@ class TypeChambreStruct extends BaseStruct {
         idTypeChambre == other.idTypeChambre &&
         nomTypeChambre == other.nomTypeChambre &&
         descriptionTypeChambre == other.descriptionTypeChambre &&
-        listEquality.equals(prixChambres, other.prixChambres) &&
+        prixChambre == other.prixChambre &&
         imageTypeChambre == other.imageTypeChambre &&
         idEtablissement == other.idEtablissement &&
         listEquality.equals(links, other.links);
@@ -326,7 +318,7 @@ class TypeChambreStruct extends BaseStruct {
         idTypeChambre,
         nomTypeChambre,
         descriptionTypeChambre,
-        prixChambres,
+        prixChambre,
         imageTypeChambre,
         idEtablissement,
         links
@@ -338,6 +330,7 @@ TypeChambreStruct createTypeChambreStruct({
   int? idTypeChambre,
   String? nomTypeChambre,
   String? descriptionTypeChambre,
+  PrixChambreStruct? prixChambre,
   String? imageTypeChambre,
   int? idEtablissement,
 }) =>
@@ -346,6 +339,7 @@ TypeChambreStruct createTypeChambreStruct({
       idTypeChambre: idTypeChambre,
       nomTypeChambre: nomTypeChambre,
       descriptionTypeChambre: descriptionTypeChambre,
+      prixChambre: prixChambre ?? PrixChambreStruct(),
       imageTypeChambre: imageTypeChambre,
       idEtablissement: idEtablissement,
     );

@@ -44,16 +44,7 @@ class _RegionsAddPageWidgetState extends State<RegionsAddPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (FFAppState().token != null && FFAppState().token != '') {
-        await actions.getRolesApiAction(
-          (data) async {
-            _model.rolesState = data;
-            safeSetState(() {});
-          },
-          (message) async {},
-          0,
-        );
-      } else {
+      if (!(FFAppState().token != null && FFAppState().token != '')) {
         context.goNamed(
           SplashPageWidget.routeName,
           extra: <String, dynamic>{

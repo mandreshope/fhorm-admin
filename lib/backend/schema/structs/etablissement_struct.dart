@@ -27,8 +27,8 @@ class EtablissementStruct extends BaseStruct {
     RegionStruct? region,
     List<TypeCuisineStruct>? typesCuisine,
     List<TypeChambreStruct>? typeChambre,
-    List<PrixMenuStruct>? prixMenus,
-    List<PrixPlatStruct>? prixPlats,
+    PrixMenuStruct? prixMenu,
+    PrixPlatStruct? prixPlat,
     List<PromotionStruct>? promotions,
     List<LinkStruct>? links,
   })  : _id = id,
@@ -52,8 +52,8 @@ class EtablissementStruct extends BaseStruct {
         _typesCuisine =
             typesCuisine != null ? LoggableList(typesCuisine) : null,
         _typeChambre = typeChambre != null ? LoggableList(typeChambre) : null,
-        _prixMenus = prixMenus != null ? LoggableList(prixMenus) : null,
-        _prixPlats = prixPlats != null ? LoggableList(prixPlats) : null,
+        _prixMenu = prixMenu,
+        _prixPlat = prixPlat,
         _promotions = promotions != null ? LoggableList(promotions) : null,
         _links = links != null ? LoggableList(links) : null;
 
@@ -307,45 +307,37 @@ class EtablissementStruct extends BaseStruct {
 
   bool hasTypeChambre() => _typeChambre != null;
 
-  // "prixMenus" field.
-  LoggableList<PrixMenuStruct>? _prixMenus;
-  List<PrixMenuStruct> get prixMenus =>
-      (_prixMenus ?? LoggableList(const []))..logger = logger;
-  set prixMenus(List<PrixMenuStruct>? val) {
-    if (val != null) {
-      _prixMenus = LoggableList(val);
-    } else {
-      _prixMenus = null;
-    }
+  // "prixMenu" field.
+  PrixMenuStruct? _prixMenu;
+  PrixMenuStruct get prixMenu =>
+      (_prixMenu ?? PrixMenuStruct())..logger = logger;
+  set prixMenu(PrixMenuStruct? val) {
+    _prixMenu = val;
     debugLog();
   }
 
-  void updatePrixMenus(Function(List<PrixMenuStruct>) updateFn) {
-    updateFn(_prixMenus ??= LoggableList([]));
+  void updatePrixMenu(Function(PrixMenuStruct) updateFn) {
+    updateFn(_prixMenu ??= PrixMenuStruct());
     debugLog();
   }
 
-  bool hasPrixMenus() => _prixMenus != null;
+  bool hasPrixMenu() => _prixMenu != null;
 
-  // "prixPlats" field.
-  LoggableList<PrixPlatStruct>? _prixPlats;
-  List<PrixPlatStruct> get prixPlats =>
-      (_prixPlats ?? LoggableList(const []))..logger = logger;
-  set prixPlats(List<PrixPlatStruct>? val) {
-    if (val != null) {
-      _prixPlats = LoggableList(val);
-    } else {
-      _prixPlats = null;
-    }
+  // "prixPlat" field.
+  PrixPlatStruct? _prixPlat;
+  PrixPlatStruct get prixPlat =>
+      (_prixPlat ?? PrixPlatStruct())..logger = logger;
+  set prixPlat(PrixPlatStruct? val) {
+    _prixPlat = val;
     debugLog();
   }
 
-  void updatePrixPlats(Function(List<PrixPlatStruct>) updateFn) {
-    updateFn(_prixPlats ??= LoggableList([]));
+  void updatePrixPlat(Function(PrixPlatStruct) updateFn) {
+    updateFn(_prixPlat ??= PrixPlatStruct());
     debugLog();
   }
 
-  bool hasPrixPlats() => _prixPlats != null;
+  bool hasPrixPlat() => _prixPlat != null;
 
   // "promotions" field.
   LoggableList<PromotionStruct>? _promotions;
@@ -424,14 +416,12 @@ class EtablissementStruct extends BaseStruct {
           data['typeChambre'],
           TypeChambreStruct.fromMap,
         ),
-        prixMenus: getStructList(
-          data['prixMenus'],
-          PrixMenuStruct.fromMap,
-        ),
-        prixPlats: getStructList(
-          data['prixPlats'],
-          PrixPlatStruct.fromMap,
-        ),
+        prixMenu: data['prixMenu'] is PrixMenuStruct
+            ? data['prixMenu']
+            : PrixMenuStruct.maybeFromMap(data['prixMenu']),
+        prixPlat: data['prixPlat'] is PrixPlatStruct
+            ? data['prixPlat']
+            : PrixPlatStruct.maybeFromMap(data['prixPlat']),
         promotions: getStructList(
           data['promotions'],
           PromotionStruct.fromMap,
@@ -467,8 +457,8 @@ class EtablissementStruct extends BaseStruct {
         'region': _region?.toMap(),
         'typesCuisine': _typesCuisine?.map((e) => e.toMap()).toList(),
         'typeChambre': _typeChambre?.map((e) => e.toMap()).toList(),
-        'prixMenus': _prixMenus?.map((e) => e.toMap()).toList(),
-        'prixPlats': _prixPlats?.map((e) => e.toMap()).toList(),
+        'prixMenu': _prixMenu?.toMap(),
+        'prixPlat': _prixPlat?.toMap(),
         'promotions': _promotions?.map((e) => e.toMap()).toList(),
         'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
@@ -557,15 +547,13 @@ class EtablissementStruct extends BaseStruct {
           ParamType.DataStruct,
           isList: true,
         ),
-        'prixMenus': serializeParam(
-          _prixMenus,
+        'prixMenu': serializeParam(
+          _prixMenu,
           ParamType.DataStruct,
-          isList: true,
         ),
-        'prixPlats': serializeParam(
-          _prixPlats,
+        'prixPlat': serializeParam(
+          _prixPlat,
           ParamType.DataStruct,
-          isList: true,
         ),
         'promotions': serializeParam(
           _promotions,
@@ -685,16 +673,16 @@ class EtablissementStruct extends BaseStruct {
           true,
           structBuilder: TypeChambreStruct.fromSerializableMap,
         ),
-        prixMenus: deserializeStructParam<PrixMenuStruct>(
-          data['prixMenus'],
+        prixMenu: deserializeStructParam(
+          data['prixMenu'],
           ParamType.DataStruct,
-          true,
+          false,
           structBuilder: PrixMenuStruct.fromSerializableMap,
         ),
-        prixPlats: deserializeStructParam<PrixPlatStruct>(
-          data['prixPlats'],
+        prixPlat: deserializeStructParam(
+          data['prixPlat'],
           ParamType.DataStruct,
-          true,
+          false,
           structBuilder: PrixPlatStruct.fromSerializableMap,
         ),
         promotions: deserializeStructParam<PromotionStruct>(
@@ -834,17 +822,15 @@ class EtablissementStruct extends BaseStruct {
           name: 'TypeChambre',
           nullable: false,
         ),
-        'prixMenus': debugSerializeParam(
-          _prixMenus,
+        'prixMenu': debugSerializeParam(
+          _prixMenu,
           ParamType.DataStruct,
-          isList: true,
           name: 'PrixMenu',
           nullable: false,
         ),
-        'prixPlats': debugSerializeParam(
-          _prixPlats,
+        'prixPlat': debugSerializeParam(
+          _prixPlat,
           ParamType.DataStruct,
-          isList: true,
           name: 'PrixPlat',
           nullable: false,
         ),
@@ -891,8 +877,8 @@ class EtablissementStruct extends BaseStruct {
         region == other.region &&
         listEquality.equals(typesCuisine, other.typesCuisine) &&
         listEquality.equals(typeChambre, other.typeChambre) &&
-        listEquality.equals(prixMenus, other.prixMenus) &&
-        listEquality.equals(prixPlats, other.prixPlats) &&
+        prixMenu == other.prixMenu &&
+        prixPlat == other.prixPlat &&
         listEquality.equals(promotions, other.promotions) &&
         listEquality.equals(links, other.links);
   }
@@ -919,8 +905,8 @@ class EtablissementStruct extends BaseStruct {
         region,
         typesCuisine,
         typeChambre,
-        prixMenus,
-        prixPlats,
+        prixMenu,
+        prixPlat,
         promotions,
         links
       ]);
@@ -945,6 +931,8 @@ EtablissementStruct createEtablissementStruct({
   int? nombreEtoile,
   CategorieEtablissementStruct? categorieEtablissement,
   RegionStruct? region,
+  PrixMenuStruct? prixMenu,
+  PrixPlatStruct? prixPlat,
 }) =>
     EtablissementStruct(
       id: id,
@@ -966,4 +954,6 @@ EtablissementStruct createEtablissementStruct({
       categorieEtablissement:
           categorieEtablissement ?? CategorieEtablissementStruct(),
       region: region ?? RegionStruct(),
+      prixMenu: prixMenu ?? PrixMenuStruct(),
+      prixPlat: prixPlat ?? PrixPlatStruct(),
     );

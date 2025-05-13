@@ -53,7 +53,13 @@ const debugRouteLinkMap = {
   '/rolesAddPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesAddPage',
   '/rolesEditPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesEditPage',
+  '/categoriesPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=CategoriesPage',
+  '/categoriesAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=CategoriesAddPage',
+  '/categoriesEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=CategoriesEditPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -191,6 +197,26 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: RolesEditPageWidget.routeName,
           path: RolesEditPageWidget.routePath,
           builder: (context, params) => RolesEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CategoriesPageWidget.routeName,
+          path: CategoriesPageWidget.routePath,
+          builder: (context, params) => CategoriesPageWidget(),
+        ),
+        FFRoute(
+          name: CategoriesAddPageWidget.routeName,
+          path: CategoriesAddPageWidget.routePath,
+          builder: (context, params) => CategoriesAddPageWidget(),
+        ),
+        FFRoute(
+          name: CategoriesEditPageWidget.routeName,
+          path: CategoriesEditPageWidget.routePath,
+          builder: (context, params) => CategoriesEditPageWidget(
             id: params.getParam(
               'id',
               ParamType.int,

@@ -10,8 +10,8 @@ abstract class FFAppConstants {
   static const String categoryEndpoint = 'categorieEtablissements';
   static const String typeCuisineEndpoint = 'typeCuisines';
   static const String typeChambreEndpoint = 'typeChambres';
-  static const String prixMenuEndpoint = 'prixMenus';
-  static const String prixPlatEndpoint = 'prixPlats';
+  static const String prixMenuEndpoint = 'prixMenu';
+  static const String prixPlatEndpoint = 'prixPlat';
   static const String promotionEndpoint = 'promotions';
   static const String etablissementEndpoint = 'etablissements';
   static const String utilisateursEndpoint = 'utilisateurs';

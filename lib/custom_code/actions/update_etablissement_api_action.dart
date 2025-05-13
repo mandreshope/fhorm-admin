@@ -20,8 +20,6 @@ Future updateEtablissementApiAction(
   Future Function(String? message)? onError,
   TypeCuisinePageStruct? typeCuisineState,
   TypeChambrePageStruct? typeChambreState,
-  PrixMenuPageStruct? prixMenusState,
-  PrixPlatPageStruct? prixPlatsState,
   PromotionPageStruct? promotionsState,
   int idEtablissement,
 ) async {
@@ -43,29 +41,8 @@ Future updateEtablissementApiAction(
         idTypeChambre: selected?.id,
         nomTypeChambre: selected?.nomTypeChambre,
         descriptionTypeChambre: selected?.descriptionTypeChambre,
-        prixChambres: selected?.prixChambres,
+        prixChambre: selected?.prixChambre,
         // imageTypeChambre: selected?.imageTypeChambre,
-      );
-    }).toList();
-    etablissement?.prixMenus = etablissement.prixMenus.map((v) {
-      final selected =
-          prixMenusState?.content.firstWhereOrNull((s) => s.id == v.idPrixMenu);
-      return PrixMenuStruct(
-        // id: selected?.id,
-        idPrixMenu: selected?.id,
-        typePrix: selected?.typePrix.toLowerCase(),
-        montantAriary: selected?.montantAriary,
-      );
-    }).toList();
-
-    etablissement?.prixPlats = etablissement.prixPlats.map((v) {
-      final selected =
-          prixPlatsState?.content.firstWhereOrNull((s) => s.id == v.idPrixPlat);
-      return PrixPlatStruct(
-        // id: selected?.id,
-        idPrixPlat: selected?.id,
-        typePrix: selected?.typePrix.toLowerCase(),
-        montantAriary: selected?.montantAriary,
       );
     }).toList();
 

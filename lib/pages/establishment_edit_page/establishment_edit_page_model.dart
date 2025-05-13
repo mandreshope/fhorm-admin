@@ -20,6 +20,7 @@ import '/index.dart';
 import 'establishment_edit_page_widget.dart' show EstablishmentEditPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -98,29 +99,29 @@ class EstablishmentEditPageModel
     debugLogWidgetClass(this);
   }
 
-  PrixMenuPageStruct? _prixMenusState;
-  set prixMenusState(PrixMenuPageStruct? value) {
+  PrixMenuStruct? _prixMenusState;
+  set prixMenusState(PrixMenuStruct? value) {
     _prixMenusState = value;
     debugLogWidgetClass(this);
   }
 
-  PrixMenuPageStruct? get prixMenusState =>
+  PrixMenuStruct? get prixMenusState =>
       _prixMenusState?..logger = () => debugLogWidgetClass(this);
-  void updatePrixMenusStateStruct(Function(PrixMenuPageStruct) updateFn) {
-    updateFn(prixMenusState ??= PrixMenuPageStruct());
+  void updatePrixMenusStateStruct(Function(PrixMenuStruct) updateFn) {
+    updateFn(prixMenusState ??= PrixMenuStruct());
     debugLogWidgetClass(this);
   }
 
-  PrixPlatPageStruct? _prixPlatsState;
-  set prixPlatsState(PrixPlatPageStruct? value) {
+  PrixPlatStruct? _prixPlatsState;
+  set prixPlatsState(PrixPlatStruct? value) {
     _prixPlatsState = value;
     debugLogWidgetClass(this);
   }
 
-  PrixPlatPageStruct? get prixPlatsState =>
+  PrixPlatStruct? get prixPlatsState =>
       _prixPlatsState?..logger = () => debugLogWidgetClass(this);
-  void updatePrixPlatsStateStruct(Function(PrixPlatPageStruct) updateFn) {
-    updateFn(prixPlatsState ??= PrixPlatPageStruct());
+  void updatePrixPlatsStateStruct(Function(PrixPlatStruct) updateFn) {
+    updateFn(prixPlatsState ??= PrixPlatStruct());
     debugLogWidgetClass(this);
   }
 
@@ -213,48 +214,6 @@ class EstablishmentEditPageModel
           int index, Function(int) updateFn) =>
       typeChambreSelectedState[index] =
           updateFn(typeChambreSelectedState[index]);
-
-  late LoggableList<int> _prixMenuSelectedState = LoggableList([]);
-  set prixMenuSelectedState(List<int> value) {
-    if (value != null) {
-      _prixMenuSelectedState = LoggableList(value);
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int> get prixMenuSelectedState =>
-      _prixMenuSelectedState?..logger = () => debugLogWidgetClass(this);
-  void addToPrixMenuSelectedState(int item) => prixMenuSelectedState.add(item);
-  void removeFromPrixMenuSelectedState(int item) =>
-      prixMenuSelectedState.remove(item);
-  void removeAtIndexFromPrixMenuSelectedState(int index) =>
-      prixMenuSelectedState.removeAt(index);
-  void insertAtIndexInPrixMenuSelectedState(int index, int item) =>
-      prixMenuSelectedState.insert(index, item);
-  void updatePrixMenuSelectedStateAtIndex(int index, Function(int) updateFn) =>
-      prixMenuSelectedState[index] = updateFn(prixMenuSelectedState[index]);
-
-  late LoggableList<int> _prixPlatSelectedState = LoggableList([]);
-  set prixPlatSelectedState(List<int> value) {
-    if (value != null) {
-      _prixPlatSelectedState = LoggableList(value);
-    }
-
-    debugLogWidgetClass(this);
-  }
-
-  List<int> get prixPlatSelectedState =>
-      _prixPlatSelectedState?..logger = () => debugLogWidgetClass(this);
-  void addToPrixPlatSelectedState(int item) => prixPlatSelectedState.add(item);
-  void removeFromPrixPlatSelectedState(int item) =>
-      prixPlatSelectedState.remove(item);
-  void removeAtIndexFromPrixPlatSelectedState(int index) =>
-      prixPlatSelectedState.removeAt(index);
-  void insertAtIndexInPrixPlatSelectedState(int index, int item) =>
-      prixPlatSelectedState.insert(index, item);
-  void updatePrixPlatSelectedStateAtIndex(int index, Function(int) updateFn) =>
-      prixPlatSelectedState[index] = updateFn(prixPlatSelectedState[index]);
 
   late LoggableList<int> _promotionSelectedState = LoggableList([]);
   set promotionSelectedState(List<int> value) {
@@ -357,8 +316,28 @@ class EstablishmentEditPageModel
   late LabelFormModel labelFormModel4;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel5;
+  // State field(s) for PrixMenuMinTextField widget.
+  FocusNode? prixMenuMinTextFieldFocusNode;
+  TextEditingController? prixMenuMinTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixMenuMinTextFieldTextControllerValidator;
+  // State field(s) for PrixMenuMaxTextField widget.
+  FocusNode? prixMenuMaxTextFieldFocusNode;
+  TextEditingController? prixMenuMaxTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixMenuMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel6;
+  // State field(s) for PrixPlatMinTextField widget.
+  FocusNode? prixPlatMinTextFieldFocusNode;
+  TextEditingController? prixPlatMinTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixPlatMinTextFieldTextControllerValidator;
+  // State field(s) for PrixPlatMaxTextField widget.
+  FocusNode? prixPlatMaxTextFieldFocusNode;
+  TextEditingController? prixPlatMaxTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      prixPlatMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel7;
 
@@ -447,7 +426,19 @@ class EstablishmentEditPageModel
     labelFormModel3.dispose();
     labelFormModel4.dispose();
     labelFormModel5.dispose();
+    prixMenuMinTextFieldFocusNode?.dispose();
+    prixMenuMinTextFieldTextController?.dispose();
+
+    prixMenuMaxTextFieldFocusNode?.dispose();
+    prixMenuMaxTextFieldTextController?.dispose();
+
     labelFormModel6.dispose();
+    prixPlatMinTextFieldFocusNode?.dispose();
+    prixPlatMinTextFieldTextController?.dispose();
+
+    prixPlatMaxTextFieldFocusNode?.dispose();
+    prixPlatMaxTextFieldTextController?.dispose();
+
     labelFormModel7.dispose();
   }
 
@@ -613,8 +604,8 @@ class EstablishmentEditPageModel
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
             searchReference:
-                'reference=QjYKFwoOcHJpeE1lbnVzU3RhdGUSBXYzMTdychsIFCoXEhUKDFByaXhNZW51UGFnZRIFdWZzdGlQAVoOcHJpeE1lbnVzU3RhdGViFUVzdGFibGlzaG1lbnRFZGl0UGFnZQ==',
-            name: 'PrixMenuPage',
+                'reference=QjIKFwoOcHJpeE1lbnVzU3RhdGUSBXYzMTdychcIFCoTEhEKCFByaXhNZW51EgVweWl6ZVABWg5wcml4TWVudXNTdGF0ZWIVRXN0YWJsaXNobWVudEVkaXRQYWdl',
+            name: 'PrixMenu',
             nullable: true,
           ),
           'prixPlatsState': debugSerializeParam(
@@ -623,8 +614,8 @@ class EstablishmentEditPageModel
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
             searchReference:
-                'reference=QjYKFwoOcHJpeFBsYXRzU3RhdGUSBTBlOGIychsIFCoXEhUKDFByaXhQbGF0UGFnZRIFbm1lMW9QAVoOcHJpeFBsYXRzU3RhdGViFUVzdGFibGlzaG1lbnRFZGl0UGFnZQ==',
-            name: 'PrixPlatPage',
+                'reference=QjIKFwoOcHJpeFBsYXRzU3RhdGUSBTBlOGIychcIFCoTEhEKCFByaXhQbGF0EgVnbjh0OFABWg5wcml4UGxhdHNTdGF0ZWIVRXN0YWJsaXNobWVudEVkaXRQYWdl',
+            name: 'PrixPlat',
             nullable: true,
           ),
           'promotionsState': debugSerializeParam(
@@ -689,28 +680,6 @@ class EstablishmentEditPageModel
             name: 'int',
             nullable: false,
           ),
-          'prixMenuSelectedState': debugSerializeParam(
-            prixMenuSelectedState,
-            ParamType.int,
-            isList: true,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
-            searchReference:
-                'reference=QiYKHgoVcHJpeE1lbnVTZWxlY3RlZFN0YXRlEgUyajl6ZnIEEgIIAVABWhVwcml4TWVudVNlbGVjdGVkU3RhdGViFUVzdGFibGlzaG1lbnRFZGl0UGFnZQ==',
-            name: 'int',
-            nullable: false,
-          ),
-          'prixPlatSelectedState': debugSerializeParam(
-            prixPlatSelectedState,
-            ParamType.int,
-            isList: true,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
-            searchReference:
-                'reference=QiYKHgoVcHJpeFBsYXRTZWxlY3RlZFN0YXRlEgV1OTUwMnIEEgIIAVABWhVwcml4UGxhdFNlbGVjdGVkU3RhdGViFUVzdGFibGlzaG1lbnRFZGl0UGFnZQ==',
-            name: 'int',
-            nullable: false,
-          ),
           'promotionSelectedState': debugSerializeParam(
             promotionSelectedState,
             ParamType.int,
@@ -740,6 +709,40 @@ class EstablishmentEditPageModel
             searchReference:
                 'reference=QjsKGwoSZXN0YWJsaXNobWVudFN0YXRlEgUwMXJ4NXIcCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhJlc3RhYmxpc2htZW50U3RhdGViFUVzdGFibGlzaG1lbnRFZGl0UGFnZQ==',
             name: 'Etablissement',
+            nullable: true,
+          )
+        },
+        widgetStates: {
+          'prixMenuMinTextFieldText': debugSerializeParam(
+            prixMenuMinTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
+            name: 'String',
+            nullable: true,
+          ),
+          'prixMenuMaxTextFieldText': debugSerializeParam(
+            prixMenuMaxTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
+            name: 'String',
+            nullable: true,
+          ),
+          'prixPlatMinTextFieldText': debugSerializeParam(
+            prixPlatMinTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
+            name: 'String',
+            nullable: true,
+          ),
+          'prixPlatMaxTextFieldText': debugSerializeParam(
+            prixPlatMaxTextFieldTextController?.text,
+            ParamType.String,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
+            name: 'String',
             nullable: true,
           )
         },
