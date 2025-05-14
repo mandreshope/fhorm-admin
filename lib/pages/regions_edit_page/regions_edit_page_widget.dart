@@ -193,7 +193,7 @@ class _RegionsEditPageWidgetState extends State<RegionsEditPageWidget>
                 return DebugFlutterFlowModelContext(
                   rootModel: _model.rootModel,
                   child: SubNavBarComponentWidget(
-                    selectedPageIndex: 2,
+                    selectedPageIndex: 3,
                   ),
                 );
               }),

@@ -185,7 +185,7 @@ class _UsersAddPageWidgetState extends State<UsersAddPageWidget>
                 return DebugFlutterFlowModelContext(
                   rootModel: _model.rootModel,
                   child: SubNavBarComponentWidget(
-                    selectedPageIndex: 0,
+                    selectedPageIndex: 1,
                   ),
                 );
               }),

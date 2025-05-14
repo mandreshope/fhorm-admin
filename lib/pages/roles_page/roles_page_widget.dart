@@ -180,7 +180,7 @@ class _RolesPageWidgetState extends State<RolesPageWidget>
                 return DebugFlutterFlowModelContext(
                   rootModel: _model.rootModel,
                   child: SubNavBarComponentWidget(
-                    selectedPageIndex: 1,
+                    selectedPageIndex: 2,
                   ),
                 );
               }),
