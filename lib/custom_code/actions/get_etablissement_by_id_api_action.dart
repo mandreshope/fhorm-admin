@@ -56,21 +56,16 @@ Future getEtablissementByIdApiAction(
       }
 
       // // etablissementTypeCuisines
-      // final etablissementTypeCuisinesRes = await DioService.instance.get(
-      //   path: Uri.tryParse(etablissement?.links
-      //                   .firstWhereOrNull(
-      //                       (v) => v.rel == "etablissementTypeCuisines")
-      //                   ?.href ??
-      //               '')
-      //           ?.path ??
-      //       '',
-      // );
-      // if ((etablissementTypeCuisinesRes.statusCode ?? 0) >= 200 &&
-      //     (etablissementTypeCuisinesRes.statusCode ?? 0) < 300) {
-      //   etablissement?.typesCuisine = TypeCuisinePageStruct.maybeFromMap(
-      //           ((etablissementTypeCuisinesRes.data ?? '')))
-      //       ?.content;
-      // }
+      final etablissementTypeCuisinesRes = await DioService.instance.get(
+          path: "/v1/etablissements/$id/${FFAppConstants.typeCuisineEndpoint}");
+      if ((etablissementTypeCuisinesRes.statusCode ?? 0) >= 200 &&
+          (etablissementTypeCuisinesRes.statusCode ?? 0) < 300) {
+        etablissement?.typesCuisine =
+            List.from((etablissementTypeCuisinesRes.data ?? '[]'))
+                .map((v) => TypeCuisineStruct.maybeFromMap(v))
+                .nonNulls
+                .toList();
+      }
 
       // etablissementTypeCuisines
       final typeChambresRes = await DioService.instance.get(

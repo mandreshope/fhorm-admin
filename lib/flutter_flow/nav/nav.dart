@@ -60,8 +60,14 @@ const debugRouteLinkMap = {
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=CategoriesAddPage',
   '/categoriesEditPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=CategoriesEditPage',
+  '/resetPasswordPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordPage',
+  '/resetPasswordConfirmationPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordConfirmationPage',
   '/themesPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage',
+  '/themesPageCopy':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPageCopy'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -226,9 +232,24 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
+          name: ResetPasswordPageWidget.routeName,
+          path: ResetPasswordPageWidget.routePath,
+          builder: (context, params) => ResetPasswordPageWidget(),
+        ),
+        FFRoute(
+          name: ResetPasswordConfirmationPageWidget.routeName,
+          path: ResetPasswordConfirmationPageWidget.routePath,
+          builder: (context, params) => ResetPasswordConfirmationPageWidget(),
+        ),
+        FFRoute(
           name: ThemesPageWidget.routeName,
           path: ThemesPageWidget.routePath,
           builder: (context, params) => ThemesPageWidget(),
+        ),
+        FFRoute(
+          name: ThemesPageCopyWidget.routeName,
+          path: ThemesPageCopyWidget.routePath,
+          builder: (context, params) => ThemesPageCopyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],
