@@ -204,7 +204,7 @@ class _CategoriesEditPageWidgetState extends State<CategoriesEditPageWidget>
                 return DebugFlutterFlowModelContext(
                   rootModel: _model.rootModel,
                   child: SubNavBarComponentWidget(
-                    selectedPageIndex: 3,
+                    selectedPageIndex: 4,
                   ),
                 );
               }),

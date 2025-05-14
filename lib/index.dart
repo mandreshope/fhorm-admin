@@ -30,3 +30,4 @@ export '/pages/categories_add_page/categories_add_page_widget.dart'
     show CategoriesAddPageWidget;
 export '/pages/categories_edit_page/categories_edit_page_widget.dart'
     show CategoriesEditPageWidget;
+export '/pages/themes_page/themes_page_widget.dart' show ThemesPageWidget;

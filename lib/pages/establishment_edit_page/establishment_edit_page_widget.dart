@@ -372,6 +372,16 @@ class _EstablishmentEditPageWidgetState
               widget!.id!,
             );
           }),
+          Future(() async {
+            await actions.getPromotionsApiAction(
+              (data) async {
+                _model.promotionsState = data;
+                safeSetState(() {});
+              },
+              (message) async {},
+              0,
+            );
+          }),
         ]);
         _model.loadingState = false;
         safeSetState(() {});
