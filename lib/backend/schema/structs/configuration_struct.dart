@@ -1,0 +1,226 @@
+// ignore_for_file: unnecessary_getters_setters
+
+import '/backend/schema/util/schema_util.dart';
+
+import 'index.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+
+class ConfigurationStruct extends BaseStruct {
+  ConfigurationStruct({
+    int? id,
+    String? nom,
+    String? description,
+    String? logo,
+    List<ThemeStruct>? themes,
+  })  : _id = id,
+        _nom = nom,
+        _description = description,
+        _logo = logo,
+        _themes = themes != null ? LoggableList(themes) : null;
+
+  // "id" field.
+  int? _id;
+  int get id => _id ?? 0;
+  set id(int? val) {
+    _id = val;
+    debugLog();
+  }
+
+  void incrementId(int amount) => id = id + amount;
+
+  bool hasId() => _id != null;
+
+  // "nom" field.
+  String? _nom;
+  String get nom => _nom ?? '';
+  set nom(String? val) {
+    _nom = val;
+    debugLog();
+  }
+
+  bool hasNom() => _nom != null;
+
+  // "description" field.
+  String? _description;
+  String get description => _description ?? '';
+  set description(String? val) {
+    _description = val;
+    debugLog();
+  }
+
+  bool hasDescription() => _description != null;
+
+  // "logo" field.
+  String? _logo;
+  String get logo => _logo ?? '';
+  set logo(String? val) {
+    _logo = val;
+    debugLog();
+  }
+
+  bool hasLogo() => _logo != null;
+
+  // "themes" field.
+  LoggableList<ThemeStruct>? _themes;
+  List<ThemeStruct> get themes =>
+      (_themes ?? LoggableList(const []))..logger = logger;
+  set themes(List<ThemeStruct>? val) {
+    if (val != null) {
+      _themes = LoggableList(val);
+    } else {
+      _themes = null;
+    }
+    debugLog();
+  }
+
+  void updateThemes(Function(List<ThemeStruct>) updateFn) {
+    updateFn(_themes ??= LoggableList([]));
+    debugLog();
+  }
+
+  bool hasThemes() => _themes != null;
+
+  static ConfigurationStruct fromMap(Map<String, dynamic> data) =>
+      ConfigurationStruct(
+        id: castToType<int>(data['id']),
+        nom: data['nom'] as String?,
+        description: data['description'] as String?,
+        logo: data['logo'] as String?,
+        themes: getStructList(
+          data['themes'],
+          ThemeStruct.fromMap,
+        ),
+      );
+
+  static ConfigurationStruct? maybeFromMap(dynamic data) => data is Map
+      ? ConfigurationStruct.fromMap(data.cast<String, dynamic>())
+      : null;
+
+  Map<String, dynamic> toMap() => {
+        'id': _id,
+        'nom': _nom,
+        'description': _description,
+        'logo': _logo,
+        'themes': _themes?.map((e) => e.toMap()).toList(),
+      }.withoutNulls;
+
+  @override
+  Map<String, dynamic> toSerializableMap() => {
+        'id': serializeParam(
+          _id,
+          ParamType.int,
+        ),
+        'nom': serializeParam(
+          _nom,
+          ParamType.String,
+        ),
+        'description': serializeParam(
+          _description,
+          ParamType.String,
+        ),
+        'logo': serializeParam(
+          _logo,
+          ParamType.String,
+        ),
+        'themes': serializeParam(
+          _themes,
+          ParamType.DataStruct,
+          isList: true,
+        ),
+      }.withoutNulls;
+
+  static ConfigurationStruct fromSerializableMap(Map<String, dynamic> data) =>
+      ConfigurationStruct(
+        id: deserializeParam(
+          data['id'],
+          ParamType.int,
+          false,
+        ),
+        nom: deserializeParam(
+          data['nom'],
+          ParamType.String,
+          false,
+        ),
+        description: deserializeParam(
+          data['description'],
+          ParamType.String,
+          false,
+        ),
+        logo: deserializeParam(
+          data['logo'],
+          ParamType.String,
+          false,
+        ),
+        themes: deserializeStructParam<ThemeStruct>(
+          data['themes'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: ThemeStruct.fromSerializableMap,
+        ),
+      );
+  @override
+  Map<String, DebugDataField> toDebugSerializableMap() => {
+        'id': debugSerializeParam(
+          id,
+          ParamType.int,
+          name: 'int',
+          nullable: false,
+        ),
+        'nom': debugSerializeParam(
+          nom,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'description': debugSerializeParam(
+          description,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'logo': debugSerializeParam(
+          logo,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'themes': debugSerializeParam(
+          _themes,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Theme',
+          nullable: false,
+        ),
+      };
+
+  @override
+  String toString() => 'ConfigurationStruct(${toMap()})';
+
+  @override
+  bool operator ==(Object other) {
+    const listEquality = ListEquality();
+    return other is ConfigurationStruct &&
+        id == other.id &&
+        nom == other.nom &&
+        description == other.description &&
+        logo == other.logo &&
+        listEquality.equals(themes, other.themes);
+  }
+
+  @override
+  int get hashCode =>
+      const ListEquality().hash([id, nom, description, logo, themes]);
+}
+
+ConfigurationStruct createConfigurationStruct({
+  int? id,
+  String? nom,
+  String? description,
+  String? logo,
+}) =>
+    ConfigurationStruct(
+      id: id,
+      nom: nom,
+      description: description,
+      logo: logo,
+    );

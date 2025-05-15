@@ -56,13 +56,21 @@ Future getEtablissementByIdApiAction(
       }
 
       // // etablissementTypeCuisines
-      final etablissementTypeCuisinesRes = await DioService.instance.get(
-          path: "/v1/etablissements/$id/${FFAppConstants.typeCuisineEndpoint}");
+      final etablissementTypeCuisinesRes = await DioService.instance
+          .get(path: "/api/v1/etablissements/$id/etablissementTypeCuisines");
       if ((etablissementTypeCuisinesRes.statusCode ?? 0) >= 200 &&
           (etablissementTypeCuisinesRes.statusCode ?? 0) < 300) {
         etablissement?.typesCuisine =
             List.from((etablissementTypeCuisinesRes.data ?? '[]'))
-                .map((v) => TypeCuisineStruct.maybeFromMap(v))
+                .map((v) {
+                  final e = TypeCuisineStruct.maybeFromMap(v);
+                  return TypeCuisineStruct(
+                    id: e?.idTypeCuisine,
+                    idTypeCuisine: e?.idTypeCuisine,
+                    nomTypeCuisine: e?.nomTypeCuisine,
+                    idEtablissement: e?.idEtablissement,
+                  );
+                })
                 .nonNulls
                 .toList();
       }

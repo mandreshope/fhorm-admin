@@ -1,12 +1,14 @@
 export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
+export 'add_type_chambres_api_action.dart' show addTypeChambresApiAction;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
 export 'add_categorie_api_action.dart' show addCategorieApiAction;
 export 'add_role_api_action.dart' show addRoleApiAction;
 export 'add_region_api_action.dart' show addRegionApiAction;
 export 'update_user_api_action.dart' show updateUserApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
+export 'delete_type_chambres_api_action.dart' show deleteTypeChambresApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
 export 'delete_categorie_api_action.dart' show deleteCategorieApiAction;
 export 'delete_region_api_action.dart' show deleteRegionApiAction;
@@ -18,8 +20,11 @@ export 'get_etablissements_api_action.dart' show getEtablissementsApiAction;
 export 'get_user_by_id_api_action.dart' show getUserByIdApiAction;
 export 'get_etablissement_by_id_api_action.dart'
     show getEtablissementByIdApiAction;
+export 'get_configurations_api_action.dart' show getConfigurationsApiAction;
 export 'get_utilisateurs_api_action.dart' show getUtilisateursApiAction;
 export 'get_type_cuisines_api_action.dart' show getTypeCuisinesApiAction;
+export 'get_type_chambres_by_id_api_action.dart'
+    show getTypeChambresByIdApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_categorie_by_id_api_action.dart' show getCategorieByIdApiAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
@@ -28,6 +33,10 @@ export 'get_region_by_id_api_action.dart' show getRegionByIdApiAction;
 export 'get_role_by_id_api_action.dart' show getRoleByIdApiAction;
 export 'get_promotions_api_action.dart' show getPromotionsApiAction;
 export 'add_etablissement_api_action.dart' show addEtablissementApiAction;
+export 'go_to_type_chambres_add_page_action.dart'
+    show goToTypeChambresAddPageAction;
+export 'go_to_type_chambres_edit_page_action.dart'
+    show goToTypeChambresEditPageAction;
 export 'get_roles_api_action.dart' show getRolesApiAction;
 export 'go_to_establishment_add_page_action.dart'
     show goToEstablishmentAddPageAction;
@@ -46,6 +55,8 @@ export 'image_url_to_f_f_uploaded_file_action.dart'
     show imageUrlToFFUploadedFileAction;
 export 'images_url_to_f_f_uploaded_files_action.dart'
     show imagesUrlToFFUploadedFilesAction;
+export 'update_type_chambres_api_action.dart' show updateTypeChambresApiAction;
 export 'update_role_api_action.dart' show updateRoleApiAction;
 export 'update_categorie_api_action.dart' show updateCategorieApiAction;
 export 'update_region_api_action.dart' show updateRegionApiAction;
+export 'show_color_picker_dialog_action.dart' show showColorPickerDialogAction;

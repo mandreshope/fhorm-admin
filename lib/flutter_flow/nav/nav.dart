@@ -67,7 +67,13 @@ const debugRouteLinkMap = {
   '/themesPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage',
   '/themesPageCopy':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPageCopy'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPageCopy',
+  '/typeChambresPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresPage',
+  '/typeChambresEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresEditPage',
+  '/typeChambresAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresAddPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -250,6 +256,26 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ThemesPageCopyWidget.routeName,
           path: ThemesPageCopyWidget.routePath,
           builder: (context, params) => ThemesPageCopyWidget(),
+        ),
+        FFRoute(
+          name: TypeChambresPageWidget.routeName,
+          path: TypeChambresPageWidget.routePath,
+          builder: (context, params) => TypeChambresPageWidget(),
+        ),
+        FFRoute(
+          name: TypeChambresEditPageWidget.routeName,
+          path: TypeChambresEditPageWidget.routePath,
+          builder: (context, params) => TypeChambresEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: TypeChambresAddPageWidget.routeName,
+          path: TypeChambresAddPageWidget.routePath,
+          builder: (context, params) => TypeChambresAddPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],

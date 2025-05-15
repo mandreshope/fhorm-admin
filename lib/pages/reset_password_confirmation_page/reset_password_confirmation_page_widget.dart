@@ -811,6 +811,7 @@ class _ResetPasswordConfirmationPageWidgetState
                                   ),
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         'Avez-vous déjà un compte ?',

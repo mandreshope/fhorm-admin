@@ -720,6 +720,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                   ),
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         'Mot de passe oublié ?',

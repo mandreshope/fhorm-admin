@@ -37,3 +37,9 @@ export '/pages/reset_password_confirmation_page/reset_password_confirmation_page
 export '/pages/themes_page/themes_page_widget.dart' show ThemesPageWidget;
 export '/pages/themes_page_copy/themes_page_copy_widget.dart'
     show ThemesPageCopyWidget;
+export '/pages/type_chambres_page/type_chambres_page_widget.dart'
+    show TypeChambresPageWidget;
+export '/pages/type_chambres_edit_page/type_chambres_edit_page_widget.dart'
+    show TypeChambresEditPageWidget;
+export '/pages/type_chambres_add_page/type_chambres_add_page_widget.dart'
+    show TypeChambresAddPageWidget;
