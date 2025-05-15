@@ -11,11 +11,13 @@ class PrixMenuStruct extends BaseStruct {
     int? idPrixMenu,
     double? montantMin,
     double? montantMax,
+    double? montantMoyen,
     List<LinkStruct>? links,
   })  : _id = id,
         _idPrixMenu = idPrixMenu,
         _montantMin = montantMin,
         _montantMax = montantMax,
+        _montantMoyen = montantMoyen,
         _links = links != null ? LoggableList(links) : null;
 
   // "id" field.
@@ -66,6 +68,19 @@ class PrixMenuStruct extends BaseStruct {
 
   bool hasMontantMax() => _montantMax != null;
 
+  // "montantMoyen" field.
+  double? _montantMoyen;
+  double get montantMoyen => _montantMoyen ?? 0.0;
+  set montantMoyen(double? val) {
+    _montantMoyen = val;
+    debugLog();
+  }
+
+  void incrementMontantMoyen(double amount) =>
+      montantMoyen = montantMoyen + amount;
+
+  bool hasMontantMoyen() => _montantMoyen != null;
+
   // "links" field.
   LoggableList<LinkStruct>? _links;
   List<LinkStruct> get links =>
@@ -91,6 +106,7 @@ class PrixMenuStruct extends BaseStruct {
         idPrixMenu: castToType<int>(data['idPrixMenu']),
         montantMin: castToType<double>(data['montantMin']),
         montantMax: castToType<double>(data['montantMax']),
+        montantMoyen: castToType<double>(data['montantMoyen']),
         links: getStructList(
           data['links'],
           LinkStruct.fromMap,
@@ -105,6 +121,7 @@ class PrixMenuStruct extends BaseStruct {
         'idPrixMenu': _idPrixMenu,
         'montantMin': _montantMin,
         'montantMax': _montantMax,
+        'montantMoyen': _montantMoyen,
         'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
@@ -124,6 +141,10 @@ class PrixMenuStruct extends BaseStruct {
         ),
         'montantMax': serializeParam(
           _montantMax,
+          ParamType.double,
+        ),
+        'montantMoyen': serializeParam(
+          _montantMoyen,
           ParamType.double,
         ),
         'links': serializeParam(
@@ -152,6 +173,11 @@ class PrixMenuStruct extends BaseStruct {
         ),
         montantMax: deserializeParam(
           data['montantMax'],
+          ParamType.double,
+          false,
+        ),
+        montantMoyen: deserializeParam(
+          data['montantMoyen'],
           ParamType.double,
           false,
         ),
@@ -188,6 +214,12 @@ class PrixMenuStruct extends BaseStruct {
           name: 'double',
           nullable: false,
         ),
+        'montantMoyen': debugSerializeParam(
+          montantMoyen,
+          ParamType.double,
+          name: 'double',
+          nullable: false,
+        ),
         'links': debugSerializeParam(
           _links,
           ParamType.DataStruct,
@@ -208,12 +240,13 @@ class PrixMenuStruct extends BaseStruct {
         idPrixMenu == other.idPrixMenu &&
         montantMin == other.montantMin &&
         montantMax == other.montantMax &&
+        montantMoyen == other.montantMoyen &&
         listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode => const ListEquality()
-      .hash([id, idPrixMenu, montantMin, montantMax, links]);
+      .hash([id, idPrixMenu, montantMin, montantMax, montantMoyen, links]);
 }
 
 PrixMenuStruct createPrixMenuStruct({
@@ -221,10 +254,12 @@ PrixMenuStruct createPrixMenuStruct({
   int? idPrixMenu,
   double? montantMin,
   double? montantMax,
+  double? montantMoyen,
 }) =>
     PrixMenuStruct(
       id: id,
       idPrixMenu: idPrixMenu,
       montantMin: montantMin,
       montantMax: montantMax,
+      montantMoyen: montantMoyen,
     );

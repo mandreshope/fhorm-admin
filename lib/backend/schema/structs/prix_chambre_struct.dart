@@ -11,10 +11,12 @@ class PrixChambreStruct extends BaseStruct {
     int? idPrixChambre,
     double? montantMin,
     double? montantMax,
+    double? montantMoyen,
   })  : _id = id,
         _idPrixChambre = idPrixChambre,
         _montantMin = montantMin,
-        _montantMax = montantMax;
+        _montantMax = montantMax,
+        _montantMoyen = montantMoyen;
 
   // "id" field.
   int? _id;
@@ -65,12 +67,26 @@ class PrixChambreStruct extends BaseStruct {
 
   bool hasMontantMax() => _montantMax != null;
 
+  // "montantMoyen" field.
+  double? _montantMoyen;
+  double get montantMoyen => _montantMoyen ?? 0.0;
+  set montantMoyen(double? val) {
+    _montantMoyen = val;
+    debugLog();
+  }
+
+  void incrementMontantMoyen(double amount) =>
+      montantMoyen = montantMoyen + amount;
+
+  bool hasMontantMoyen() => _montantMoyen != null;
+
   static PrixChambreStruct fromMap(Map<String, dynamic> data) =>
       PrixChambreStruct(
         id: castToType<int>(data['id']),
         idPrixChambre: castToType<int>(data['idPrixChambre']),
         montantMin: castToType<double>(data['montantMin']),
         montantMax: castToType<double>(data['montantMax']),
+        montantMoyen: castToType<double>(data['montantMoyen']),
       );
 
   static PrixChambreStruct? maybeFromMap(dynamic data) => data is Map
@@ -82,6 +98,7 @@ class PrixChambreStruct extends BaseStruct {
         'idPrixChambre': _idPrixChambre,
         'montantMin': _montantMin,
         'montantMax': _montantMax,
+        'montantMoyen': _montantMoyen,
       }.withoutNulls;
 
   @override
@@ -100,6 +117,10 @@ class PrixChambreStruct extends BaseStruct {
         ),
         'montantMax': serializeParam(
           _montantMax,
+          ParamType.double,
+        ),
+        'montantMoyen': serializeParam(
+          _montantMoyen,
           ParamType.double,
         ),
       }.withoutNulls;
@@ -123,6 +144,11 @@ class PrixChambreStruct extends BaseStruct {
         ),
         montantMax: deserializeParam(
           data['montantMax'],
+          ParamType.double,
+          false,
+        ),
+        montantMoyen: deserializeParam(
+          data['montantMoyen'],
           ParamType.double,
           false,
         ),
@@ -153,6 +179,12 @@ class PrixChambreStruct extends BaseStruct {
           name: 'double',
           nullable: false,
         ),
+        'montantMoyen': debugSerializeParam(
+          montantMoyen,
+          ParamType.double,
+          name: 'double',
+          nullable: false,
+        ),
       };
 
   @override
@@ -164,12 +196,13 @@ class PrixChambreStruct extends BaseStruct {
         id == other.id &&
         idPrixChambre == other.idPrixChambre &&
         montantMin == other.montantMin &&
-        montantMax == other.montantMax;
+        montantMax == other.montantMax &&
+        montantMoyen == other.montantMoyen;
   }
 
   @override
-  int get hashCode =>
-      const ListEquality().hash([id, idPrixChambre, montantMin, montantMax]);
+  int get hashCode => const ListEquality()
+      .hash([id, idPrixChambre, montantMin, montantMax, montantMoyen]);
 }
 
 PrixChambreStruct createPrixChambreStruct({
@@ -177,10 +210,12 @@ PrixChambreStruct createPrixChambreStruct({
   int? idPrixChambre,
   double? montantMin,
   double? montantMax,
+  double? montantMoyen,
 }) =>
     PrixChambreStruct(
       id: id,
       idPrixChambre: idPrixChambre,
       montantMin: montantMin,
       montantMax: montantMax,
+      montantMoyen: montantMoyen,
     );

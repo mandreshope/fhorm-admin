@@ -30,4 +30,16 @@ export '/pages/categories_add_page/categories_add_page_widget.dart'
     show CategoriesAddPageWidget;
 export '/pages/categories_edit_page/categories_edit_page_widget.dart'
     show CategoriesEditPageWidget;
+export '/pages/reset_password_page/reset_password_page_widget.dart'
+    show ResetPasswordPageWidget;
+export '/pages/reset_password_confirmation_page/reset_password_confirmation_page_widget.dart'
+    show ResetPasswordConfirmationPageWidget;
 export '/pages/themes_page/themes_page_widget.dart' show ThemesPageWidget;
+export '/pages/themes_page_copy/themes_page_copy_widget.dart'
+    show ThemesPageCopyWidget;
+export '/pages/type_chambres_page/type_chambres_page_widget.dart'
+    show TypeChambresPageWidget;
+export '/pages/type_chambres_edit_page/type_chambres_edit_page_widget.dart'
+    show TypeChambresEditPageWidget;
+export '/pages/type_chambres_add_page/type_chambres_add_page_widget.dart'
+    show TypeChambresAddPageWidget;
