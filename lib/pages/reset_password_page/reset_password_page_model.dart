@@ -1,6 +1,3 @@
-import '/backend/api_requests/api_calls.dart';
-import '/backend/schema/structs/index.dart';
-import '/components/alert_dialog_component/alert_dialog_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -28,9 +25,12 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
   String? _emailAddressTextControllerValidator(
       BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Le nom d\'utilisateur est requis';
+      return 'Ce champ est obligatoire';
     }
 
+    if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
+      return 'Has to be a valid email address.';
+    }
     return null;
   }
 
@@ -42,24 +42,6 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
   }
 
   bool? get isValidated => _isValidated;
-
-  // Stores action output result for [Custom Action - checkInternetConnexionAction] action in Button widget.
-  bool? _hasConnexion;
-  set hasConnexion(bool? value) {
-    _hasConnexion = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get hasConnexion => _hasConnexion;
-
-  // Stores action output result for [Backend Call - API (login)] action in Button widget.
-  ApiCallResponse? _apiResultxor;
-  set apiResultxor(ApiCallResponse? value) {
-    _apiResultxor = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultxor => _apiResultxor;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -96,22 +78,6 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordPage',
             name: 'bool',
-            nullable: true,
-          ),
-          'hasConnexion': debugSerializeParam(
-            hasConnexion,
-            ParamType.bool,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordPage',
-            name: 'bool',
-            nullable: true,
-          ),
-          'apiResultxor': debugSerializeParam(
-            apiResultxor,
-            ParamType.ApiResponse,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordPage',
-            name: 'ApiCallResponse',
             nullable: true,
           )
         },

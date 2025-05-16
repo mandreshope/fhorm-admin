@@ -243,7 +243,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ResetPasswordConfirmationPageWidget.routeName,
           path: ResetPasswordConfirmationPageWidget.routePath,
-          builder: (context, params) => ResetPasswordConfirmationPageWidget(),
+          builder: (context, params) => ResetPasswordConfirmationPageWidget(
+            user: params.getParam(
+              'user',
+              ParamType.String,
+            ),
+          ),
         ),
         FFRoute(
           name: ThemesPageWidget.routeName,
