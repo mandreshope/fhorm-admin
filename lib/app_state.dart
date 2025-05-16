@@ -32,6 +32,17 @@ class FFAppState extends ChangeNotifier {
     _safeInit(() {
       _token = prefs.getString('ff_token') ?? _token;
     });
+    _safeInit(() {
+      if (prefs.containsKey('ff_configuration')) {
+        try {
+          final serializedData = prefs.getString('ff_configuration') ?? '{}';
+          _configuration = ConfigurationStruct.fromSerializableMap(
+              jsonDecode(serializedData));
+        } catch (e) {
+          print("Can't decode persisted data type. Error: $e.");
+        }
+      }
+    });
   }
 
   void update(VoidCallback callback) {
@@ -63,6 +74,21 @@ class FFAppState extends ChangeNotifier {
     debugLogAppState(this);
   }
 
+  ConfigurationStruct _configuration = ConfigurationStruct();
+  ConfigurationStruct get configuration =>
+      _configuration?..logger = () => debugLogAppState(this);
+  set configuration(ConfigurationStruct value) {
+    _configuration = value;
+    prefs.setString('ff_configuration', value.serialize());
+    debugLogAppState(this);
+  }
+
+  void updateConfigurationStruct(Function(ConfigurationStruct) updateFn) {
+    updateFn(_configuration);
+    prefs.setString('ff_configuration', _configuration.serialize());
+    debugLogAppState(this);
+  }
+
   Map<String, DebugDataField> toDebugSerializableMap() => {
         'user': debugSerializeParam(
           user,
@@ -82,6 +108,16 @@ class FFAppState extends ChangeNotifier {
           searchReference:
               'reference=ChkKEQoFdG9rZW4SCGc1dXBsem5scgIIA3oAWgV0b2tlbg==',
           name: 'String',
+          nullable: false,
+        ),
+        'configuration': debugSerializeParam(
+          configuration,
+          ParamType.DataStruct,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CjsKGQoNY29uZmlndXJhdGlvbhIIeTNhZDlsbTJyHAgUKhgSFgoNQ29uZmlndXJhdGlvbhIFNWF3eG96AFoNY29uZmlndXJhdGlvbg==',
+          name: 'Configuration',
           nullable: false,
         )
       };
