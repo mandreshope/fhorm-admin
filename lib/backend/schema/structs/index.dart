@@ -4,6 +4,7 @@ export 'auth_struct.dart';
 export 'categorie_etablissement_struct.dart';
 export 'categorie_etablissement_page_struct.dart';
 export 'configuration_struct.dart';
+export 'configuration_page_struct.dart';
 export 'etablissement_struct.dart';
 export 'etablissement_page_struct.dart';
 export 'link_struct.dart';

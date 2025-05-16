@@ -12,11 +12,13 @@ class ConfigurationStruct extends BaseStruct {
     String? description,
     String? logo,
     List<ThemeStruct>? themes,
+    List<LinkStruct>? links,
   })  : _id = id,
         _nom = nom,
         _description = description,
         _logo = logo,
-        _themes = themes != null ? LoggableList(themes) : null;
+        _themes = themes != null ? LoggableList(themes) : null,
+        _links = links != null ? LoggableList(links) : null;
 
   // "id" field.
   int? _id;
@@ -80,6 +82,26 @@ class ConfigurationStruct extends BaseStruct {
 
   bool hasThemes() => _themes != null;
 
+  // "links" field.
+  LoggableList<LinkStruct>? _links;
+  List<LinkStruct> get links =>
+      (_links ?? LoggableList(const []))..logger = logger;
+  set links(List<LinkStruct>? val) {
+    if (val != null) {
+      _links = LoggableList(val);
+    } else {
+      _links = null;
+    }
+    debugLog();
+  }
+
+  void updateLinks(Function(List<LinkStruct>) updateFn) {
+    updateFn(_links ??= LoggableList([]));
+    debugLog();
+  }
+
+  bool hasLinks() => _links != null;
+
   static ConfigurationStruct fromMap(Map<String, dynamic> data) =>
       ConfigurationStruct(
         id: castToType<int>(data['id']),
@@ -89,6 +111,10 @@ class ConfigurationStruct extends BaseStruct {
         themes: getStructList(
           data['themes'],
           ThemeStruct.fromMap,
+        ),
+        links: getStructList(
+          data['links'],
+          LinkStruct.fromMap,
         ),
       );
 
@@ -102,6 +128,7 @@ class ConfigurationStruct extends BaseStruct {
         'description': _description,
         'logo': _logo,
         'themes': _themes?.map((e) => e.toMap()).toList(),
+        'links': _links?.map((e) => e.toMap()).toList(),
       }.withoutNulls;
 
   @override
@@ -124,6 +151,11 @@ class ConfigurationStruct extends BaseStruct {
         ),
         'themes': serializeParam(
           _themes,
+          ParamType.DataStruct,
+          isList: true,
+        ),
+        'links': serializeParam(
+          _links,
           ParamType.DataStruct,
           isList: true,
         ),
@@ -156,6 +188,12 @@ class ConfigurationStruct extends BaseStruct {
           ParamType.DataStruct,
           true,
           structBuilder: ThemeStruct.fromSerializableMap,
+        ),
+        links: deserializeStructParam<LinkStruct>(
+          data['links'],
+          ParamType.DataStruct,
+          true,
+          structBuilder: LinkStruct.fromSerializableMap,
         ),
       );
   @override
@@ -191,6 +229,13 @@ class ConfigurationStruct extends BaseStruct {
           name: 'Theme',
           nullable: false,
         ),
+        'links': debugSerializeParam(
+          _links,
+          ParamType.DataStruct,
+          isList: true,
+          name: 'Link',
+          nullable: false,
+        ),
       };
 
   @override
@@ -204,12 +249,13 @@ class ConfigurationStruct extends BaseStruct {
         nom == other.nom &&
         description == other.description &&
         logo == other.logo &&
-        listEquality.equals(themes, other.themes);
+        listEquality.equals(themes, other.themes) &&
+        listEquality.equals(links, other.links);
   }
 
   @override
   int get hashCode =>
-      const ListEquality().hash([id, nom, description, logo, themes]);
+      const ListEquality().hash([id, nom, description, logo, themes, links]);
 }
 
 ConfigurationStruct createConfigurationStruct({
