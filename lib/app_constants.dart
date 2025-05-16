@@ -18,6 +18,8 @@ abstract class FFAppConstants {
   static const String rolesEndpoint = 'roles';
   static const String configurationsEndpoint = 'configurations';
   static const String themesEndpoint = 'themes';
+  static const String resetPasswordRequestEndpoint = 'reset-request';
+  static const String resetPasswordEndpoint = 'reset-password';
   static Map<String, DebugDataField> toDebugSerializableMap() => {
         'borderRadius': debugSerializeParam(
           borderRadius,
@@ -176,6 +178,26 @@ abstract class FFAppConstants {
               'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
           searchReference:
               'reference=EiAKGAoOdGhlbWVzRW5kcG9pbnQSBmx5cG12YnICCAN6AFoOdGhlbWVzRW5kcG9pbnQ=',
+          name: 'String',
+          nullable: false,
+        ),
+        'resetPasswordRequestEndpoint': debugSerializeParam(
+          resetPasswordRequestEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=Ei4KJgoccmVzZXRQYXNzd29yZFJlcXVlc3RFbmRwb2ludBIGbmthMmg2cgIIA3oAWhxyZXNldFBhc3N3b3JkUmVxdWVzdEVuZHBvaW50',
+          name: 'String',
+          nullable: false,
+        ),
+        'resetPasswordEndpoint': debugSerializeParam(
+          resetPasswordEndpoint,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EicKHwoVcmVzZXRQYXNzd29yZEVuZHBvaW50EgZoNmFpMzFyAggDegBaFXJlc2V0UGFzc3dvcmRFbmRwb2ludA==',
           name: 'String',
           nullable: false,
         )

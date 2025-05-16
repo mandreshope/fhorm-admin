@@ -1,6 +1,8 @@
 export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
+export 'reset_password_request_api_action.dart'
+    show resetPasswordRequestApiAction;
 export 'add_type_chambres_api_action.dart' show addTypeChambresApiAction;
 export 'add_configuration_api_action.dart' show addConfigurationApiAction;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
@@ -54,6 +56,7 @@ export 'go_to_establishment_edit_page_action.dart'
 export 'go_to_region_edit_page_action.dart' show goToRegionEditPageAction;
 export 'go_to_user_add_page_action.dart' show goToUserAddPageAction;
 export 'go_to_user_edit_page_action.dart' show goToUserEditPageAction;
+export 'reset_password_api_action.dart' show resetPasswordApiAction;
 export 'image_url_to_f_f_uploaded_file_action.dart'
     show imageUrlToFFUploadedFileAction;
 export 'set_dark_color_theme_action.dart' show setDarkColorThemeAction;

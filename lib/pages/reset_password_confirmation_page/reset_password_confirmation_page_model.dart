@@ -1,6 +1,3 @@
-import '/backend/api_requests/api_calls.dart';
-import '/backend/schema/structs/index.dart';
-import '/components/alert_dialog_component/alert_dialog_component_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -23,24 +20,24 @@ class ResetPasswordConfirmationPageModel
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
-  // State field(s) for emailAddress widget.
-  FocusNode? emailAddressFocusNode;
-  TextEditingController? emailAddressTextController;
-  String? Function(BuildContext, String?)? emailAddressTextControllerValidator;
-  String? _emailAddressTextControllerValidator(
-      BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'Le nom d\'utilisateur est requis';
-    }
-
-    return null;
-  }
-
   // State field(s) for PasswordAddress widget.
   FocusNode? passwordAddressFocusNode;
   TextEditingController? passwordAddressTextController;
   String? Function(BuildContext, String?)?
       passwordAddressTextControllerValidator;
+  String? _passwordAddressTextControllerValidator(
+      BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Mot de passe is required';
+    }
+
+    if (val.length < 8) {
+      return 'Requires at least 8 characters.';
+    }
+
+    return null;
+  }
+
   // State field(s) for CPasswordAddress widget.
   FocusNode? cPasswordAddressFocusNode;
   TextEditingController? cPasswordAddressTextController;
@@ -55,39 +52,19 @@ class ResetPasswordConfirmationPageModel
 
   bool? get isValidated => _isValidated;
 
-  // Stores action output result for [Custom Action - checkInternetConnexionAction] action in Button widget.
-  bool? _hasConnexion;
-  set hasConnexion(bool? value) {
-    _hasConnexion = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get hasConnexion => _hasConnexion;
-
-  // Stores action output result for [Backend Call - API (login)] action in Button widget.
-  ApiCallResponse? _apiResultxor;
-  set apiResultxor(ApiCallResponse? value) {
-    _apiResultxor = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultxor => _apiResultxor;
-
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
   final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
   @override
   void initState(BuildContext context) {
-    emailAddressTextControllerValidator = _emailAddressTextControllerValidator;
+    passwordAddressTextControllerValidator =
+        _passwordAddressTextControllerValidator;
 
     debugLogWidgetClass(this);
   }
 
   @override
   void dispose() {
-    emailAddressFocusNode?.dispose();
-    emailAddressTextController?.dispose();
-
     passwordAddressFocusNode?.dispose();
     passwordAddressTextController?.dispose();
 
@@ -97,15 +74,19 @@ class ResetPasswordConfirmationPageModel
 
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
-        widgetStates: {
-          'emailAddressText': debugSerializeParam(
-            emailAddressTextController?.text,
+        widgetParameters: {
+          'user': debugSerializeParam(
+            widget?.user,
             ParamType.String,
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordConfirmationPage',
+            searchReference:
+                'reference=ShYKDgoEdXNlchIGbXpwazJvcgQIAyAAUAFaBHVzZXI=',
             name: 'String',
             nullable: true,
-          ),
+          )
+        }.withoutNulls,
+        widgetStates: {
           'passwordAddressText': debugSerializeParam(
             passwordAddressTextController?.text,
             ParamType.String,
@@ -130,22 +111,6 @@ class ResetPasswordConfirmationPageModel
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordConfirmationPage',
             name: 'bool',
-            nullable: true,
-          ),
-          'hasConnexion': debugSerializeParam(
-            hasConnexion,
-            ParamType.bool,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordConfirmationPage',
-            name: 'bool',
-            nullable: true,
-          ),
-          'apiResultxor': debugSerializeParam(
-            apiResultxor,
-            ParamType.ApiResponse,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordConfirmationPage',
-            name: 'ApiCallResponse',
             nullable: true,
           )
         },
