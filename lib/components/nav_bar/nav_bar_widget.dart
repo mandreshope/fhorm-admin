@@ -92,6 +92,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return Container(
       width: 115.6,
@@ -130,14 +131,32 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(14.0),
                       ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8.0),
-                        child: Image.asset(
-                          'assets/images/FHORM_LOGO1_1.png',
-                          width: 60.0,
-                          height: 60.0,
-                          fit: BoxFit.contain,
-                        ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (FFAppState().configuration.logo == null ||
+                              FFAppState().configuration.logo == '')
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8.0),
+                              child: Image.asset(
+                                'assets/images/FHORM_LOGO1_1.png',
+                                width: 60.0,
+                                height: 60.0,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          if (FFAppState().configuration.logo != null &&
+                              FFAppState().configuration.logo != '')
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8.0),
+                              child: Image.network(
+                                '${FFAppState().configuration.logo}',
+                                width: 60.0,
+                                height: 60.0,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ),

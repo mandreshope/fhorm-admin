@@ -74,6 +74,10 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget>
                       ?.text = _model.configState!.description;
                 });
               }),
+              Future(() async {
+                FFAppState().configuration = data;
+                safeSetState(() {});
+              }),
             ]);
           },
           (message) async {},
@@ -728,6 +732,52 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget>
                                                 ),
                                               );
                                             },
+                                          );
+                                          await actions
+                                              .getConfigurationByIdApiAction(
+                                            (data) async {
+                                              _model.configState = data;
+                                              safeSetState(() {});
+                                              await Future.wait([
+                                                Future(() async {
+                                                  await actions
+                                                      .imageUrlToFFUploadedFileAction(
+                                                    _model.configState?.logo,
+                                                    (file) async {
+                                                      _model.photoLogoFile =
+                                                          file;
+                                                      safeSetState(() {});
+                                                    },
+                                                  );
+                                                }),
+                                                Future(() async {
+                                                  safeSetState(() {
+                                                    _model
+                                                            .nomAppTextFieldComponentModel
+                                                            .textController
+                                                            ?.text =
+                                                        _model.configState!.nom;
+                                                  });
+                                                }),
+                                                Future(() async {
+                                                  safeSetState(() {
+                                                    _model
+                                                            .descriptionTextFieldComponentModel
+                                                            .textController
+                                                            ?.text =
+                                                        _model.configState!
+                                                            .description;
+                                                  });
+                                                }),
+                                                Future(() async {
+                                                  FFAppState().configuration =
+                                                      data;
+                                                  safeSetState(() {});
+                                                }),
+                                              ]);
+                                            },
+                                            (message) async {},
+                                            1,
                                           );
                                         }
 
