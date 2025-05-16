@@ -1,3 +1,4 @@
+import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
@@ -9,6 +10,7 @@ import '/flutter_flow/upload_data.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'themes_page_widget.dart' show ThemesPageWidget;
 import 'package:flutter/material.dart';
@@ -27,6 +29,27 @@ class ThemesPageModel extends FlutterFlowModel<ThemesPageWidget> {
   }
 
   FFUploadedFile? get photoLogoFile => _photoLogoFile;
+
+  ConfigurationStruct? _configState;
+  set configState(ConfigurationStruct? value) {
+    _configState = value;
+    debugLogWidgetClass(this);
+  }
+
+  ConfigurationStruct? get configState =>
+      _configState?..logger = () => debugLogWidgetClass(this);
+  void updateConfigStateStruct(Function(ConfigurationStruct) updateFn) {
+    updateFn(configState ??= ConfigurationStruct());
+    debugLogWidgetClass(this);
+  }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -84,18 +107,15 @@ class ThemesPageModel extends FlutterFlowModel<ThemesPageWidget> {
 
   String? _formTextFieldValidator1(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
-    if (!RegExp(kTextValidatorUsernameRegex).hasMatch(val)) {
-      return 'Must start with a letter and can only contain letters, digits and - or _.';
-    }
     return null;
   }
 
   String? _formTextFieldValidator2(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     return null;
@@ -113,6 +133,26 @@ class ThemesPageModel extends FlutterFlowModel<ThemesPageWidget> {
                 'reference=QhwKFgoNcGhvdG9Mb2dvRmlsZRIFODEzaWJyAggYUAFaDXBob3RvTG9nb0ZpbGViClRoZW1lc1BhZ2U=',
             name: 'FFUploadedFile',
             nullable: true,
+          ),
+          'configState': debugSerializeParam(
+            configState,
+            ParamType.DataStruct,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage',
+            searchReference:
+                'reference=QjQKFAoLY29uZmlnU3RhdGUSBXlqeHNxchwIFCoYEhYKDUNvbmZpZ3VyYXRpb24SBTVhd3hvUAFaC2NvbmZpZ1N0YXRlYgpUaGVtZXNQYWdl',
+            name: 'Configuration',
+            nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgU3NnBqaioHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViClRoZW1lc1BhZ2U=',
+            name: 'bool',
+            nullable: false,
           )
         },
         actionOutputs: {

@@ -66,8 +66,6 @@ const debugRouteLinkMap = {
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ResetPasswordConfirmationPage',
   '/themesPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage',
-  '/themesPageCopy':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPageCopy',
   '/typeChambresPage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresPage',
   '/typeChambresEditPage':
@@ -251,11 +249,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ThemesPageWidget.routeName,
           path: ThemesPageWidget.routePath,
           builder: (context, params) => ThemesPageWidget(),
-        ),
-        FFRoute(
-          name: ThemesPageCopyWidget.routeName,
-          path: ThemesPageCopyWidget.routePath,
-          builder: (context, params) => ThemesPageCopyWidget(),
         ),
         FFRoute(
           name: TypeChambresPageWidget.routeName,
