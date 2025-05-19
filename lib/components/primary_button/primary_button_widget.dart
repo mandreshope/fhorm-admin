@@ -1,9 +1,7 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'primary_button_model.dart';
@@ -37,18 +35,6 @@ class _PrimaryButtonWidgetState extends State<PrimaryButtonWidget>
   void initState() {
     super.initState();
     _model = createModel(context, () => PrimaryButtonModel());
-
-    // On component load action.
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await actions.getThemeColorByNameAction(
-        context,
-        'primary',
-        (value) async {
-          _model.primaryColor = value;
-          safeSetState(() {});
-        },
-      );
-    });
   }
 
   @override
@@ -107,6 +93,7 @@ class _PrimaryButtonWidgetState extends State<PrimaryButtonWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return FFButtonWidget(
       onPressed: () async {
@@ -117,7 +104,7 @@ class _PrimaryButtonWidgetState extends State<PrimaryButtonWidget>
         height: 40.0,
         padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
         iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        color: _model.primaryColor,
+        color: FFAppState().primaryColor,
         textStyle: FlutterFlowTheme.of(context).titleSmall.override(
               font: GoogleFonts.poppins(
                 fontWeight: FlutterFlowTheme.of(context).titleSmall.fontWeight,

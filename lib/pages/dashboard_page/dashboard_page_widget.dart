@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/actions/actions.dart' as action_blocks;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -37,7 +38,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (!(FFAppState().token != null && FFAppState().token != '')) {
+      if (FFAppState().token != null && FFAppState().token != '') {
+        await action_blocks.refreshAppColor(context);
+      } else {
         context.goNamed(
           SplashPageWidget.routeName,
           extra: <String, dynamic>{

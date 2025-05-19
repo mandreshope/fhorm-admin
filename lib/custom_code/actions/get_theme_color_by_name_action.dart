@@ -23,7 +23,7 @@ Future getThemeColorByNameAction(
   final res =
       FFAppState().configuration.themes.firstWhereOrNull((e) => e.nom == name);
   Color color;
-  if (Theme.of(context).brightness == Brightness.dark) {
+  if (Theme.of(context).brightness == Brightness.light) {
     color = fromCssColor(res?.lightValue ?? '#3D6BB2');
   } else {
     color = fromCssColor(res?.darkValue ?? '#3D6BB2');

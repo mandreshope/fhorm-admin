@@ -3,7 +3,6 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'dart:math';
 import '/actions/actions.dart' as action_blocks;
-import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -35,18 +34,6 @@ class _NightModeButtonWidgetState extends State<NightModeButtonWidget>
   void initState() {
     super.initState();
     _model = createModel(context, () => NightModeButtonModel());
-
-    // On component load action.
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await actions.getThemeColorByNameAction(
-        context,
-        'primary',
-        (value) async {
-          _model.primaryColor = value!;
-          safeSetState(() {});
-        },
-      );
-    });
 
     animationsMap.addAll({
       'containerOnActionTriggerAnimation': AnimationInfo(
@@ -127,6 +114,7 @@ class _NightModeButtonWidgetState extends State<NightModeButtonWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 12.0, 0.0),
@@ -152,16 +140,16 @@ class _NightModeButtonWidgetState extends State<NightModeButtonWidget>
             }
           }
 
-          await action_blocks.refreshAppColor(context);
+          await action_blocks.refreshAppColorSwitch(context);
         },
         child: Container(
           width: 80.0,
           height: 40.0,
           decoration: BoxDecoration(
-            color: _model.primaryColor,
+            color: FFAppState().primaryColor,
             borderRadius: BorderRadius.circular(20.0),
             border: Border.all(
-              color: _model.primaryColor,
+              color: FFAppState().primaryColor,
               width: 1.0,
             ),
           ),
