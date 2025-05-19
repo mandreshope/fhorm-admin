@@ -3,15 +3,15 @@ import '/components/back_button/back_button_widget.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/numeric_field_component/numeric_field_component_widget.dart';
+import '/components/primary_button/primary_button_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
-import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
-import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
@@ -21,7 +21,6 @@ import 'establishment_edit_page_widget.dart' show EstablishmentEditPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -265,15 +264,12 @@ class EstablishmentEditPageModel
   late NavBarModel navBarModel;
   // Model for BackButton component.
   late BackButtonModel backButtonModel;
-  // Stores action output result for [Validate Form] action in Button widget.
-  bool? _isValidate;
-  set isValidate(bool? value) {
-    _isValidate = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get isValidate => _isValidate;
-
+  // Model for NightModeButton component.
+  late NightModeButtonModel nightModeButtonModel;
+  // Model for PrimaryButton component.
+  late PrimaryButtonModel primaryButtonModel;
+  // Stores action output result for [Validate Form] action in PrimaryButton widget.
+  bool? isValidate;
   // Model for NomTextFieldComponent.
   late TextFieldComponentModel nomTextFieldComponentModel;
   // Model for PhoneTextFieldComponent.
@@ -348,6 +344,8 @@ class EstablishmentEditPageModel
   void initState(BuildContext context) {
     navBarModel = createModel(context, () => NavBarModel());
     backButtonModel = createModel(context, () => BackButtonModel());
+    nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    primaryButtonModel = createModel(context, () => PrimaryButtonModel());
     nomTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
     phoneTextFieldComponentModel =
@@ -409,6 +407,8 @@ class EstablishmentEditPageModel
   void dispose() {
     navBarModel.dispose();
     backButtonModel.dispose();
+    nightModeButtonModel.dispose();
+    primaryButtonModel.dispose();
     nomTextFieldComponentModel.dispose();
     phoneTextFieldComponentModel.dispose();
     adresseTextFieldComponentModel.dispose();
@@ -762,6 +762,10 @@ class EstablishmentEditPageModel
           'navBarModel (NavBar)': navBarModel?.toWidgetClassDebugData(),
           'backButtonModel (BackButton)':
               backButtonModel?.toWidgetClassDebugData(),
+          'nightModeButtonModel (NightModeButton)':
+              nightModeButtonModel?.toWidgetClassDebugData(),
+          'primaryButtonModel (PrimaryButton)':
+              primaryButtonModel?.toWidgetClassDebugData(),
           'nomTextFieldComponentModel (NomTextFieldComponent)':
               nomTextFieldComponentModel?.toWidgetClassDebugData(),
           'phoneTextFieldComponentModel (PhoneTextFieldComponent)':

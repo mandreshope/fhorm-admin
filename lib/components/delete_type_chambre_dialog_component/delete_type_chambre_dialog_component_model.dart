@@ -1,3 +1,4 @@
+import '/components/primary_button/primary_button_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -11,14 +12,23 @@ import 'package:provider/provider.dart';
 
 class DeleteTypeChambreDialogComponentModel
     extends FlutterFlowModel<DeleteTypeChambreDialogComponentWidget> {
+  ///  State fields for stateful widgets in this component.
+
+  // Model for PrimaryButton component.
+  late PrimaryButtonModel primaryButtonModel;
+
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
   final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
   @override
-  void initState(BuildContext context) {}
+  void initState(BuildContext context) {
+    primaryButtonModel = createModel(context, () => PrimaryButtonModel());
+  }
 
   @override
-  void dispose() {}
+  void dispose() {
+    primaryButtonModel.dispose();
+  }
 
   @override
   WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
@@ -37,6 +47,8 @@ class DeleteTypeChambreDialogComponentModel
         generatorVariables: debugGeneratorVariables,
         backendQueries: debugBackendQueries,
         componentStates: {
+          'primaryButtonModel (PrimaryButton)':
+              primaryButtonModel?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,

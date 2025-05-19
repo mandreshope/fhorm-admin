@@ -1,6 +1,7 @@
 import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/alert_dialog_component/alert_dialog_component_widget.dart';
+import '/components/primary_button/primary_button_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -47,32 +48,14 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
     return null;
   }
 
-  // Stores action output result for [Validate Form] action in Button widget.
-  bool? _isValidated;
-  set isValidated(bool? value) {
-    _isValidated = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get isValidated => _isValidated;
-
-  // Stores action output result for [Custom Action - checkInternetConnexionAction] action in Button widget.
-  bool? _hasConnexion;
-  set hasConnexion(bool? value) {
-    _hasConnexion = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get hasConnexion => _hasConnexion;
-
-  // Stores action output result for [Backend Call - API (login)] action in Button widget.
-  ApiCallResponse? _apiResultxor;
-  set apiResultxor(ApiCallResponse? value) {
-    _apiResultxor = value;
-    debugLogWidgetClass(this);
-  }
-
-  ApiCallResponse? get apiResultxor => _apiResultxor;
+  // Model for PrimaryButton component.
+  late PrimaryButtonModel primaryButtonModel;
+  // Stores action output result for [Validate Form] action in PrimaryButton widget.
+  bool? isValidated;
+  // Stores action output result for [Custom Action - checkInternetConnexionAction] action in PrimaryButton widget.
+  bool? hasConnexion;
+  // Stores action output result for [Backend Call - API (login)] action in PrimaryButton widget.
+  ApiCallResponse? apiResultxor;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -82,6 +65,7 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
     emailAddressTextControllerValidator = _emailAddressTextControllerValidator;
     passwordVisibility = false;
     passwordTextControllerValidator = _passwordTextControllerValidator;
+    primaryButtonModel = createModel(context, () => PrimaryButtonModel());
 
     debugLogWidgetClass(this);
   }
@@ -93,6 +77,8 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
 
     passwordFocusNode?.dispose();
     passwordTextController?.dispose();
+
+    primaryButtonModel.dispose();
   }
 
   @override
@@ -144,6 +130,8 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
         generatorVariables: debugGeneratorVariables,
         backendQueries: debugBackendQueries,
         componentStates: {
+          'primaryButtonModel (PrimaryButton)':
+              primaryButtonModel?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,

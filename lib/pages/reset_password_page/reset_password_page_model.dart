@@ -1,3 +1,4 @@
+import '/components/primary_button/primary_button_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -34,14 +35,10 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
     return null;
   }
 
-  // Stores action output result for [Validate Form] action in Button widget.
-  bool? _isValidated;
-  set isValidated(bool? value) {
-    _isValidated = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get isValidated => _isValidated;
+  // Model for PrimaryButton component.
+  late PrimaryButtonModel primaryButtonModel;
+  // Stores action output result for [Validate Form] action in PrimaryButton widget.
+  bool? isValidated;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -49,6 +46,7 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
   @override
   void initState(BuildContext context) {
     emailAddressTextControllerValidator = _emailAddressTextControllerValidator;
+    primaryButtonModel = createModel(context, () => PrimaryButtonModel());
 
     debugLogWidgetClass(this);
   }
@@ -57,6 +55,8 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
   void dispose() {
     emailAddressFocusNode?.dispose();
     emailAddressTextController?.dispose();
+
+    primaryButtonModel.dispose();
   }
 
   @override
@@ -84,6 +84,8 @@ class ResetPasswordPageModel extends FlutterFlowModel<ResetPasswordPageWidget> {
         generatorVariables: debugGeneratorVariables,
         backendQueries: debugBackendQueries,
         componentStates: {
+          'primaryButtonModel (PrimaryButton)':
+              primaryButtonModel?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,

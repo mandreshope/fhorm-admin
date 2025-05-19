@@ -2,15 +2,15 @@ import '/backend/schema/structs/index.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/password_text_field_component/password_text_field_component_widget.dart';
+import '/components/primary_button/primary_button_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
-import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
@@ -19,7 +19,6 @@ import '/index.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'users_edit_page_model.dart';
@@ -41,12 +40,10 @@ class UsersEditPageWidget extends StatefulWidget {
 }
 
 class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
-    with TickerProviderStateMixin, RouteAware {
+    with RouteAware {
   late UsersEditPageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
-
-  final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
@@ -136,28 +133,6 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
         );
       }
     });
-
-    animationsMap.addAll({
-      'containerOnActionTriggerAnimation': AnimationInfo(
-        trigger: AnimationTrigger.onActionTrigger,
-        applyInitialState: true,
-        effectsBuilder: () => [
-          MoveEffect(
-            curve: Curves.easeInOut,
-            delay: 0.0.ms,
-            duration: 300.0.ms,
-            begin: Offset(-40.0, 0.0),
-            end: Offset(0.0, 0.0),
-          ),
-        ],
-      ),
-    });
-    setupAnimations(
-      animationsMap.values.where((anim) =>
-          anim.trigger == AnimationTrigger.onActionTrigger ||
-          !anim.applyInitialState),
-      this,
-    );
   }
 
   @override
@@ -375,9 +350,8 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                                         .labelMedium
                                                                         .fontStyle,
                                                                   ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .primary,
+                                                                  color: FFAppState()
+                                                                      .primaryColor,
                                                                   letterSpacing:
                                                                       0.0,
                                                                   fontWeight:
@@ -440,150 +414,16 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                     Row(
                                       mainAxisSize: MainAxisSize.max,
                                       children: [
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 12.0, 0.0),
-                                          child: InkWell(
-                                            splashColor: Colors.transparent,
-                                            focusColor: Colors.transparent,
-                                            hoverColor: Colors.transparent,
-                                            highlightColor: Colors.transparent,
-                                            onTap: () async {
-                                              if ((Theme.of(context)
-                                                          .brightness ==
-                                                      Brightness.light) ==
-                                                  true) {
-                                                setDarkModeSetting(
-                                                    context, ThemeMode.dark);
-                                                if (animationsMap[
-                                                        'containerOnActionTriggerAnimation'] !=
-                                                    null) {
-                                                  animationsMap[
-                                                          'containerOnActionTriggerAnimation']!
-                                                      .controller
-                                                      .forward(from: 0.0);
-                                                }
-                                              } else {
-                                                setDarkModeSetting(
-                                                    context, ThemeMode.light);
-                                                if (animationsMap[
-                                                        'containerOnActionTriggerAnimation'] !=
-                                                    null) {
-                                                  animationsMap[
-                                                          'containerOnActionTriggerAnimation']!
-                                                      .controller
-                                                      .reverse();
-                                                }
-                                              }
-                                            },
-                                            child: Container(
-                                              width: 80.0,
-                                              height: 40.0,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .accent1,
-                                                borderRadius:
-                                                    BorderRadius.circular(20.0),
-                                                border: Border.all(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .accent1,
-                                                  width: 1.0,
-                                                ),
-                                              ),
-                                              child: Padding(
-                                                padding: EdgeInsets.all(2.0),
-                                                child: Stack(
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                          0.0, 0.0),
-                                                  children: [
-                                                    Align(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              -0.9, 0.0),
-                                                      child: Padding(
-                                                        padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    6.0,
-                                                                    0.0,
-                                                                    0.0,
-                                                                    0.0),
-                                                        child: Icon(
-                                                          Icons
-                                                              .wb_sunny_rounded,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .info,
-                                                          size: 24.0,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Align(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              1.0, 0.0),
-                                                      child: Padding(
-                                                        padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    0.0,
-                                                                    0.0,
-                                                                    6.0,
-                                                                    0.0),
-                                                        child: Icon(
-                                                          Icons
-                                                              .mode_night_rounded,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .info,
-                                                          size: 24.0,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Align(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              1.0, 0.0),
-                                                      child: Container(
-                                                        width: 36.0,
-                                                        height: 36.0,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .info,
-                                                          boxShadow: [
-                                                            BoxShadow(
-                                                              blurRadius: 4.0,
-                                                              color: Color(
-                                                                  0x430B0D0F),
-                                                              offset: Offset(
-                                                                0.0,
-                                                                2.0,
-                                                              ),
-                                                            )
-                                                          ],
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      30.0),
-                                                          shape: BoxShape
-                                                              .rectangle,
-                                                        ),
-                                                      ).animateOnActionTrigger(
-                                                        animationsMap[
-                                                            'containerOnActionTriggerAnimation']!,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
+                                        wrapWithModel(
+                                          model: _model.nightModeButtonModel,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: Builder(builder: (_) {
+                                            return DebugFlutterFlowModelContext(
+                                              rootModel: _model.rootModel,
+                                              child: NightModeButtonWidget(),
+                                            );
+                                          }),
                                         ),
                                         if (true == false)
                                           Padding(
@@ -733,120 +573,98 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                     width: double.infinity,
                                     decoration: BoxDecoration(),
                                     alignment: AlignmentDirectional(1.0, 0.0),
-                                    child: FFButtonWidget(
-                                      onPressed: () async {
-                                        _model.isValidate = true;
-                                        if (_model.formKey.currentState ==
-                                                null ||
-                                            !_model.formKey.currentState!
-                                                .validate()) {
-                                          _model.isValidate = false;
-                                        }
-                                        if (_model.isValidate == true) {
-                                          if (_model
-                                                  .passwordTextFieldComponentModel
-                                                  .textController
-                                                  .text ==
-                                              _model
-                                                  .cPasswordTextFieldComponentModel
-                                                  .textController
-                                                  .text) {
-                                            if (_model.roleSelectedState !=
-                                                null) {
-                                              await actions.updateUserApiAction(
-                                                UtilisateurStruct(
-                                                  nomUtilisateur: _model
-                                                      .usernameTextFieldComponentModel
-                                                      .textController
-                                                      .text,
-                                                  motDePasse: _model
-                                                      .passwordTextFieldComponentModel
-                                                      .textController
-                                                      .text,
-                                                  email: _model
-                                                      .emailTextFieldComponentModel
-                                                      .textController
-                                                      .text,
-                                                  prenom: _model
-                                                      .prenomTextFieldComponentModel
-                                                      .textController
-                                                      .text,
-                                                  nom: _model
-                                                      .nomTextFieldComponentModel
-                                                      .textController
-                                                      .text,
-                                                  dateNaissance: functions
-                                                      .toDateServerFunction(_model
-                                                          .birthdateSelectedState),
-                                                  actif: _model
-                                                      .actifBooleanFieldComponentModel
-                                                      .switchValue,
-                                                  role: RoleStruct(
-                                                    id: _model
-                                                        .roleSelectedState,
-                                                  ),
-                                                  id: widget!.id,
-                                                ),
-                                                () async {
-                                                  context.safePop();
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(
-                                                    SnackBar(
-                                                      content: Text(
-                                                        'Un utilisateur a été modifié avec succès',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodySmall
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodySmall
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .info,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
+                                    child: wrapWithModel(
+                                      model: _model.primaryButtonModel,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: Builder(builder: (_) {
+                                        return DebugFlutterFlowModelContext(
+                                          rootModel: _model.rootModel,
+                                          child: PrimaryButtonWidget(
+                                            text: 'Enregistrer',
+                                            onTap: () async {
+                                              _model.isValidate = true;
+                                              if (_model.formKey.currentState ==
+                                                      null ||
+                                                  !_model.formKey.currentState!
+                                                      .validate()) {
+                                                _model.isValidate = false;
+                                              }
+                                              if (_model.isValidate == true) {
+                                                if (_model
+                                                        .passwordTextFieldComponentModel
+                                                        .textController
+                                                        .text ==
+                                                    _model
+                                                        .cPasswordTextFieldComponentModel
+                                                        .textController
+                                                        .text) {
+                                                  if (_model
+                                                          .roleSelectedState !=
+                                                      null) {
+                                                    await actions
+                                                        .updateUserApiAction(
+                                                      UtilisateurStruct(
+                                                        nomUtilisateur: _model
+                                                            .usernameTextFieldComponentModel
+                                                            .textController
+                                                            .text,
+                                                        motDePasse: _model
+                                                            .passwordTextFieldComponentModel
+                                                            .textController
+                                                            .text,
+                                                        email: _model
+                                                            .emailTextFieldComponentModel
+                                                            .textController
+                                                            .text,
+                                                        prenom: _model
+                                                            .prenomTextFieldComponentModel
+                                                            .textController
+                                                            .text,
+                                                        nom: _model
+                                                            .nomTextFieldComponentModel
+                                                            .textController
+                                                            .text,
+                                                        dateNaissance: functions
+                                                            .toDateServerFunction(
+                                                                _model
+                                                                    .birthdateSelectedState),
+                                                        actif: _model
+                                                            .actifBooleanFieldComponentModel
+                                                            .switchValue,
+                                                        role: RoleStruct(
+                                                          id: _model
+                                                              .roleSelectedState,
+                                                        ),
+                                                        id: widget!.id,
                                                       ),
-                                                      duration: Duration(
-                                                          milliseconds: 4000),
-                                                      backgroundColor:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .success,
-                                                    ),
-                                                  );
-                                                },
-                                                (message) async {
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(
-                                                    SnackBar(
-                                                      content: Text(
-                                                        'Une erreur s\'est produite lors de la modification',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
+                                                      () async {
+                                                        context.safePop();
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                            content: Text(
+                                                              'Un utilisateur a été modifié avec succès',
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodySmall
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .poppins(
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .info,
+                                                                    letterSpacing:
+                                                                        0.0,
                                                                     fontWeight: FlutterFlowTheme.of(
                                                                             context)
                                                                         .bodySmall
@@ -856,20 +674,100 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                                         .bodySmall
                                                                         .fontStyle,
                                                                   ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .info,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
+                                                            ),
+                                                            duration: Duration(
+                                                                milliseconds:
+                                                                    4000),
+                                                            backgroundColor:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .success,
+                                                          ),
+                                                        );
+                                                      },
+                                                      (message) async {
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                            content: Text(
+                                                              'Une erreur s\'est produite lors de la modification',
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodySmall
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .poppins(
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .info,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                            ),
+                                                            duration: Duration(
+                                                                milliseconds:
+                                                                    4000),
+                                                            backgroundColor:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .error,
+                                                          ),
+                                                        );
+                                                      },
+                                                      _model.rolesState,
+                                                      widget!.id!,
+                                                    );
+                                                  } else {
+                                                    ScaffoldMessenger.of(
+                                                            context)
+                                                        .showSnackBar(
+                                                      SnackBar(
+                                                        content: Text(
+                                                          'Choisissez un rôle pour continuer',
+                                                          style: TextStyle(
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .info,
+                                                          ),
+                                                        ),
+                                                        duration: Duration(
+                                                            milliseconds: 4000),
+                                                        backgroundColor:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .error,
+                                                      ),
+                                                    );
+                                                  }
+                                                } else {
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'Le mot de passe ne correspond pas',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .info,
+                                                        ),
                                                       ),
                                                       duration: Duration(
                                                           milliseconds: 4000),
@@ -879,94 +777,14 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                               .error,
                                                     ),
                                                   );
-                                                },
-                                                _model.rolesState,
-                                                widget!.id!,
-                                              );
-                                            } else {
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Choisissez un rôle pour continuer',
-                                                    style: TextStyle(
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .info,
-                                                    ),
-                                                  ),
-                                                  duration: Duration(
-                                                      milliseconds: 4000),
-                                                  backgroundColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .error,
-                                                ),
-                                              );
-                                            }
-                                          } else {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(
-                                              SnackBar(
-                                                content: Text(
-                                                  'Le mot de passe ne correspond pas',
-                                                  style: TextStyle(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .info,
-                                                  ),
-                                                ),
-                                                duration: Duration(
-                                                    milliseconds: 4000),
-                                                backgroundColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .error,
-                                              ),
-                                            );
-                                          }
-                                        }
+                                                }
+                                              }
 
-                                        safeSetState(() {});
-                                      },
-                                      text: 'Enregistrer',
-                                      options: FFButtonOptions(
-                                        height: 40.0,
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            16.0, 0.0, 16.0, 0.0),
-                                        iconPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
-                                                0.0, 0.0, 0.0, 0.0),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        textStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              font: GoogleFonts.poppins(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontStyle,
-                                              ),
-                                              color: Colors.white,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                        elevation: 0.0,
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                      ),
+                                              safeSetState(() {});
+                                            },
+                                          ),
+                                        );
+                                      }),
                                     ),
                                   ),
                                 ),

@@ -1,13 +1,13 @@
 import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/night_mode_button/night_mode_button_widget.dart';
+import '/components/primary_button/primary_button_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
-import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
@@ -15,7 +15,6 @@ import '/index.dart';
 import 'categories_edit_page_widget.dart' show CategoriesEditPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -52,15 +51,12 @@ class CategoriesEditPageModel
   late NavBarModel navBarModel;
   // Model for SubNavBarComponent component.
   late SubNavBarComponentModel subNavBarComponentModel;
-  // Stores action output result for [Validate Form] action in Button widget.
-  bool? _isValidate;
-  set isValidate(bool? value) {
-    _isValidate = value;
-    debugLogWidgetClass(this);
-  }
-
-  bool? get isValidate => _isValidate;
-
+  // Model for NightModeButton component.
+  late NightModeButtonModel nightModeButtonModel;
+  // Model for PrimaryButton component.
+  late PrimaryButtonModel primaryButtonModel;
+  // Stores action output result for [Validate Form] action in PrimaryButton widget.
+  bool? isValidate;
   // Model for NomTextFieldComponent.
   late TextFieldComponentModel nomTextFieldComponentModel;
   // Model for DescriptionTextFieldComponent.
@@ -74,6 +70,8 @@ class CategoriesEditPageModel
     navBarModel = createModel(context, () => NavBarModel());
     subNavBarComponentModel =
         createModel(context, () => SubNavBarComponentModel());
+    nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    primaryButtonModel = createModel(context, () => PrimaryButtonModel());
     nomTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
     descriptionTextFieldComponentModel =
@@ -90,6 +88,8 @@ class CategoriesEditPageModel
   void dispose() {
     navBarModel.dispose();
     subNavBarComponentModel.dispose();
+    nightModeButtonModel.dispose();
+    primaryButtonModel.dispose();
     nomTextFieldComponentModel.dispose();
     descriptionTextFieldComponentModel.dispose();
   }
@@ -164,6 +164,10 @@ class CategoriesEditPageModel
           'navBarModel (NavBar)': navBarModel?.toWidgetClassDebugData(),
           'subNavBarComponentModel (SubNavBarComponent)':
               subNavBarComponentModel?.toWidgetClassDebugData(),
+          'nightModeButtonModel (NightModeButton)':
+              nightModeButtonModel?.toWidgetClassDebugData(),
+          'primaryButtonModel (PrimaryButton)':
+              primaryButtonModel?.toWidgetClassDebugData(),
           'nomTextFieldComponentModel (NomTextFieldComponent)':
               nomTextFieldComponentModel?.toWidgetClassDebugData(),
           'descriptionTextFieldComponentModel (DescriptionTextFieldComponent)':
