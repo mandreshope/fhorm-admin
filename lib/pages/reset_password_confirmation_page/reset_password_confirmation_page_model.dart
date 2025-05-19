@@ -24,6 +24,7 @@ class ResetPasswordConfirmationPageModel
   // State field(s) for PasswordAddress widget.
   FocusNode? passwordAddressFocusNode;
   TextEditingController? passwordAddressTextController;
+  late bool passwordAddressVisibility;
   String? Function(BuildContext, String?)?
       passwordAddressTextControllerValidator;
   String? _passwordAddressTextControllerValidator(
@@ -42,6 +43,7 @@ class ResetPasswordConfirmationPageModel
   // State field(s) for CPasswordAddress widget.
   FocusNode? cPasswordAddressFocusNode;
   TextEditingController? cPasswordAddressTextController;
+  late bool cPasswordAddressVisibility;
   String? Function(BuildContext, String?)?
       cPasswordAddressTextControllerValidator;
   // Model for PrimaryButton component.
@@ -54,8 +56,10 @@ class ResetPasswordConfirmationPageModel
   final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
   @override
   void initState(BuildContext context) {
+    passwordAddressVisibility = false;
     passwordAddressTextControllerValidator =
         _passwordAddressTextControllerValidator;
+    cPasswordAddressVisibility = false;
     primaryButtonModel = createModel(context, () => PrimaryButtonModel());
 
     debugLogWidgetClass(this);

@@ -249,7 +249,8 @@ class _ResetPasswordConfirmationPageWidgetState
                                             _model.passwordAddressFocusNode,
                                         autofocus: true,
                                         autofillHints: [AutofillHints.email],
-                                        obscureText: false,
+                                        obscureText:
+                                            !_model.passwordAddressVisibility,
                                         decoration: InputDecoration(
                                           labelText: 'Mot de passe',
                                           labelStyle: FlutterFlowTheme.of(
@@ -326,6 +327,24 @@ class _ResetPasswordConfirmationPageWidgetState
                                           contentPadding:
                                               EdgeInsetsDirectional.fromSTEB(
                                                   24.0, 24.0, 0.0, 24.0),
+                                          suffixIcon: InkWell(
+                                            onTap: () => safeSetState(
+                                              () => _model
+                                                      .passwordAddressVisibility =
+                                                  !_model
+                                                      .passwordAddressVisibility,
+                                            ),
+                                            focusNode:
+                                                FocusNode(skipTraversal: true),
+                                            child: Icon(
+                                              _model.passwordAddressVisibility
+                                                  ? Icons.visibility_outlined
+                                                  : Icons
+                                                      .visibility_off_outlined,
+                                              color: Color(0xFF757575),
+                                              size: 22.0,
+                                            ),
+                                          ),
                                         ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyLarge
@@ -373,7 +392,8 @@ class _ResetPasswordConfirmationPageWidgetState
                                             _model.cPasswordAddressFocusNode,
                                         autofocus: true,
                                         autofillHints: [AutofillHints.email],
-                                        obscureText: false,
+                                        obscureText:
+                                            !_model.cPasswordAddressVisibility,
                                         decoration: InputDecoration(
                                           labelText:
                                               'Confirmation mot de passe',
@@ -451,6 +471,24 @@ class _ResetPasswordConfirmationPageWidgetState
                                           contentPadding:
                                               EdgeInsetsDirectional.fromSTEB(
                                                   24.0, 24.0, 0.0, 24.0),
+                                          suffixIcon: InkWell(
+                                            onTap: () => safeSetState(
+                                              () => _model
+                                                      .cPasswordAddressVisibility =
+                                                  !_model
+                                                      .cPasswordAddressVisibility,
+                                            ),
+                                            focusNode:
+                                                FocusNode(skipTraversal: true),
+                                            child: Icon(
+                                              _model.cPasswordAddressVisibility
+                                                  ? Icons.visibility_outlined
+                                                  : Icons
+                                                      .visibility_off_outlined,
+                                              color: Color(0xFF757575),
+                                              size: 22.0,
+                                            ),
+                                          ),
                                         ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyLarge
@@ -573,6 +611,29 @@ class _ResetPasswordConfirmationPageWidgetState
                                                                           context)
                                                                       .success,
                                                             ),
+                                                          );
+                                                          if (Navigator.of(
+                                                                  context)
+                                                              .canPop()) {
+                                                            context.pop();
+                                                          }
+                                                          context.pushNamed(
+                                                            LoginPageWidget
+                                                                .routeName,
+                                                            extra: <String,
+                                                                dynamic>{
+                                                              kTransitionInfoKey:
+                                                                  TransitionInfo(
+                                                                hasTransition:
+                                                                    true,
+                                                                transitionType:
+                                                                    PageTransitionType
+                                                                        .fade,
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        0),
+                                                              ),
+                                                            },
                                                           );
                                                         },
                                                         (message) async {
