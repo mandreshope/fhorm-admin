@@ -39,3 +39,35 @@ Future refreshAppColor(BuildContext context) async {
     }),
   ]);
 }
+
+Future refreshAppColorSwitch(BuildContext context) async {
+  await Future.wait([
+    Future(() async {
+      await actions.getThemeColorByNameSwitchAction(
+        context,
+        FFAppConstants.primaryColor,
+        (value) async {
+          FFAppState().primaryColor = value!;
+        },
+      );
+    }),
+    Future(() async {
+      await actions.getThemeColorByNameSwitchAction(
+        context,
+        FFAppConstants.secondaryColor,
+        (value) async {
+          FFAppState().secondaryColor = value!;
+        },
+      );
+    }),
+    Future(() async {
+      await actions.getThemeColorByNameSwitchAction(
+        context,
+        FFAppConstants.navBarColor,
+        (value) async {
+          FFAppState().navBarColor = value!;
+        },
+      );
+    }),
+  ]);
+}

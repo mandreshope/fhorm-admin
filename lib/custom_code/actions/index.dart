@@ -32,6 +32,8 @@ export 'get_type_chambres_by_id_api_action.dart'
     show getTypeChambresByIdApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_categorie_by_id_api_action.dart' show getCategorieByIdApiAction;
+export 'get_theme_color_by_name_switch_action.dart'
+    show getThemeColorByNameSwitchAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
 export 'get_prix_plats_api_action.dart' show getPrixPlatsApiAction;
 export 'get_region_by_id_api_action.dart' show getRegionByIdApiAction;

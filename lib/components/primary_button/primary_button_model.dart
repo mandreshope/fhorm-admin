@@ -1,24 +1,12 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/custom_code/actions/index.dart' as actions;
 import 'primary_button_widget.dart' show PrimaryButtonWidget;
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class PrimaryButtonModel extends FlutterFlowModel<PrimaryButtonWidget> {
-  ///  Local state fields for this component.
-
-  Color? _primaryColor = Color(4282215346);
-  set primaryColor(Color? value) {
-    _primaryColor = value;
-    debugLogWidgetClass(this);
-  }
-
-  Color? get primaryColor => _primaryColor;
-
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
   final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
@@ -52,18 +40,6 @@ class PrimaryButtonModel extends FlutterFlowModel<PrimaryButtonWidget> {
             nullable: true,
           )
         }.withoutNulls,
-        localStates: {
-          'primaryColor': debugSerializeParam(
-            primaryColor,
-            ParamType.Color,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=PrimaryButton',
-            searchReference:
-                'reference=QhsKFQoMcHJpbWFyeUNvbG9yEgVpbDMzMHICCBZQAFoMcHJpbWFyeUNvbG9yYg1QcmltYXJ5QnV0dG9u',
-            name: 'Color',
-            nullable: true,
-          )
-        },
         generatorVariables: debugGeneratorVariables,
         backendQueries: debugBackendQueries,
         componentStates: {
