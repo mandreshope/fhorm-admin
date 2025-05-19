@@ -1,16 +1,15 @@
 import '/components/nav_bar/nav_bar_widget.dart';
-import '/flutter_flow/flutter_flow_animations.dart';
+import '/components/night_mode_button/night_mode_button_widget.dart';
+import '/components/primary_icon_button/primary_icon_button_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:math';
 import 'dart:ui';
 import '/index.dart';
 import 'dashboard_page_widget.dart' show DashboardPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -19,6 +18,10 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
 
   // Model for NavBar component.
   late NavBarModel navBarModel;
+  // Model for NightModeButton component.
+  late NightModeButtonModel nightModeButtonModel;
+  // Model for PrimaryIconButton component.
+  late PrimaryIconButtonModel primaryIconButtonModel;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -26,6 +29,9 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
   @override
   void initState(BuildContext context) {
     navBarModel = createModel(context, () => NavBarModel());
+    nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    primaryIconButtonModel =
+        createModel(context, () => PrimaryIconButtonModel());
 
     debugLogWidgetClass(this);
   }
@@ -33,6 +39,8 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
   @override
   void dispose() {
     navBarModel.dispose();
+    nightModeButtonModel.dispose();
+    primaryIconButtonModel.dispose();
   }
 
   @override
@@ -41,6 +49,10 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
         backendQueries: debugBackendQueries,
         componentStates: {
           'navBarModel (NavBar)': navBarModel?.toWidgetClassDebugData(),
+          'nightModeButtonModel (NightModeButton)':
+              nightModeButtonModel?.toWidgetClassDebugData(),
+          'primaryIconButtonModel (PrimaryIconButton)':
+              primaryIconButtonModel?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,

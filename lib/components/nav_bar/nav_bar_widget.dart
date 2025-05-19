@@ -98,7 +98,10 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
       width: 115.6,
       height: double.infinity,
       decoration: BoxDecoration(
-        color: FlutterFlowTheme.of(context).navBarColor,
+        color: valueOrDefault<Color>(
+          FFAppState().navBarColor,
+          FlutterFlowTheme.of(context).navBarColor,
+        ),
         boxShadow: [
           BoxShadow(
             blurRadius: 0.0,
@@ -207,7 +210,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               child: Icon(
                                 Icons.dashboard_rounded,
                                 color: widget!.selectedPageIndex == 0
-                                    ? FlutterFlowTheme.of(context).primary
+                                    ? FFAppState().primaryColor
                                     : FlutterFlowTheme.of(context).primaryText,
                                 size: 28.0,
                               ),
@@ -226,7 +229,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                             .fontStyle,
                                       ),
                                       color: widget!.selectedPageIndex == 0
-                                          ? FlutterFlowTheme.of(context).primary
+                                          ? FFAppState().primaryColor
                                           : FlutterFlowTheme.of(context)
                                               .primaryText,
                                       fontSize: 12.0,
@@ -280,7 +283,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               child: Icon(
                                 FFIcons.kestablishment,
                                 color: widget!.selectedPageIndex == 1
-                                    ? FlutterFlowTheme.of(context).primary
+                                    ? FFAppState().primaryColor
                                     : FlutterFlowTheme.of(context).primaryText,
                                 size: 20.0,
                               ),
@@ -300,7 +303,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                           .fontStyle,
                                     ),
                                     color: widget!.selectedPageIndex == 1
-                                        ? FlutterFlowTheme.of(context).primary
+                                        ? FFAppState().primaryColor
                                         : FlutterFlowTheme.of(context)
                                             .primaryText,
                                     fontSize: 12.0,
@@ -355,7 +358,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               child: Icon(
                                 Icons.settings_sharp,
                                 color: widget!.selectedPageIndex == 2
-                                    ? FlutterFlowTheme.of(context).primary
+                                    ? FFAppState().primaryColor
                                     : FlutterFlowTheme.of(context).primaryText,
                                 size: 24.0,
                               ),
@@ -376,7 +379,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                             .fontStyle,
                                       ),
                                       color: widget!.selectedPageIndex == 2
-                                          ? FlutterFlowTheme.of(context).primary
+                                          ? FFAppState().primaryColor
                                           : FlutterFlowTheme.of(context)
                                               .primaryText,
                                       fontSize: 12.0,
@@ -428,7 +431,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                   Divider(
                     height: 12.0,
                     thickness: 2.0,
-                    color: FlutterFlowTheme.of(context).accent1,
+                    color: FFAppState().primaryColor,
                   ),
                   Padding(
                     padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 5.0, 0.0),

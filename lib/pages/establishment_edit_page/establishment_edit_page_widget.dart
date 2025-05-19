@@ -3,15 +3,15 @@ import '/components/back_button/back_button_widget.dart';
 import '/components/boolean_field_component/boolean_field_component_widget.dart';
 import '/components/label_form/label_form_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
+import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/numeric_field_component/numeric_field_component_widget.dart';
+import '/components/primary_button/primary_button_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
-import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
-import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
@@ -20,7 +20,6 @@ import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'establishment_edit_page_model.dart';
@@ -43,13 +42,10 @@ class EstablishmentEditPageWidget extends StatefulWidget {
 }
 
 class _EstablishmentEditPageWidgetState
-    extends State<EstablishmentEditPageWidget>
-    with TickerProviderStateMixin, RouteAware {
+    extends State<EstablishmentEditPageWidget> with RouteAware {
   late EstablishmentEditPageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
-
-  final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
@@ -422,28 +418,6 @@ class _EstablishmentEditPageWidgetState
         debugLogWidgetClass(_model);
       });
     _model.prixPlatMaxTextFieldFocusNode ??= FocusNode();
-
-    animationsMap.addAll({
-      'containerOnActionTriggerAnimation': AnimationInfo(
-        trigger: AnimationTrigger.onActionTrigger,
-        applyInitialState: true,
-        effectsBuilder: () => [
-          MoveEffect(
-            curve: Curves.easeInOut,
-            delay: 0.0.ms,
-            duration: 300.0.ms,
-            begin: Offset(-40.0, 0.0),
-            end: Offset(0.0, 0.0),
-          ),
-        ],
-      ),
-    });
-    setupAnimations(
-      animationsMap.values.where((anim) =>
-          anim.trigger == AnimationTrigger.onActionTrigger ||
-          !anim.applyInitialState),
-      this,
-    );
   }
 
   @override
@@ -642,9 +616,8 @@ class _EstablishmentEditPageWidgetState
                                                                       .labelMedium
                                                                       .fontStyle,
                                                                 ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primary,
+                                                                color: FFAppState()
+                                                                    .primaryColor,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight:
@@ -706,152 +679,16 @@ class _EstablishmentEditPageWidgetState
                                       Row(
                                         mainAxisSize: MainAxisSize.max,
                                         children: [
-                                          Padding(
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 12.0, 0.0),
-                                            child: InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                if ((Theme.of(context)
-                                                            .brightness ==
-                                                        Brightness.light) ==
-                                                    true) {
-                                                  setDarkModeSetting(
-                                                      context, ThemeMode.dark);
-                                                  if (animationsMap[
-                                                          'containerOnActionTriggerAnimation'] !=
-                                                      null) {
-                                                    animationsMap[
-                                                            'containerOnActionTriggerAnimation']!
-                                                        .controller
-                                                        .forward(from: 0.0);
-                                                  }
-                                                } else {
-                                                  setDarkModeSetting(
-                                                      context, ThemeMode.light);
-                                                  if (animationsMap[
-                                                          'containerOnActionTriggerAnimation'] !=
-                                                      null) {
-                                                    animationsMap[
-                                                            'containerOnActionTriggerAnimation']!
-                                                        .controller
-                                                        .reverse();
-                                                  }
-                                                }
-                                              },
-                                              child: Container(
-                                                width: 80.0,
-                                                height: 40.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .accent1,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          20.0),
-                                                  border: Border.all(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .accent1,
-                                                    width: 1.0,
-                                                  ),
-                                                ),
-                                                child: Padding(
-                                                  padding: EdgeInsets.all(2.0),
-                                                  child: Stack(
-                                                    alignment:
-                                                        AlignmentDirectional(
-                                                            0.0, 0.0),
-                                                    children: [
-                                                      Align(
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                -0.9, 0.0),
-                                                        child: Padding(
-                                                          padding:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      6.0,
-                                                                      0.0,
-                                                                      0.0,
-                                                                      0.0),
-                                                          child: Icon(
-                                                            Icons
-                                                                .wb_sunny_rounded,
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .info,
-                                                            size: 24.0,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Align(
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                1.0, 0.0),
-                                                        child: Padding(
-                                                          padding:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      0.0,
-                                                                      0.0,
-                                                                      6.0,
-                                                                      0.0),
-                                                          child: Icon(
-                                                            Icons
-                                                                .mode_night_rounded,
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .info,
-                                                            size: 24.0,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Align(
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                1.0, 0.0),
-                                                        child: Container(
-                                                          width: 36.0,
-                                                          height: 36.0,
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .info,
-                                                            boxShadow: [
-                                                              BoxShadow(
-                                                                blurRadius: 4.0,
-                                                                color: Color(
-                                                                    0x430B0D0F),
-                                                                offset: Offset(
-                                                                  0.0,
-                                                                  2.0,
-                                                                ),
-                                                              )
-                                                            ],
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        30.0),
-                                                            shape: BoxShape
-                                                                .rectangle,
-                                                          ),
-                                                        ).animateOnActionTrigger(
-                                                          animationsMap[
-                                                              'containerOnActionTriggerAnimation']!,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
+                                          wrapWithModel(
+                                            model: _model.nightModeButtonModel,
+                                            updateCallback: () =>
+                                                safeSetState(() {}),
+                                            child: Builder(builder: (_) {
+                                              return DebugFlutterFlowModelContext(
+                                                rootModel: _model.rootModel,
+                                                child: NightModeButtonWidget(),
+                                              );
+                                            }),
                                           ),
                                           if (true == false)
                                             Padding(
@@ -1006,322 +843,305 @@ class _EstablishmentEditPageWidgetState
                                     width: double.infinity,
                                     decoration: BoxDecoration(),
                                     alignment: AlignmentDirectional(1.0, 0.0),
-                                    child: FFButtonWidget(
-                                      onPressed: () async {
-                                        _model.isValidate = true;
-                                        if (_model.formKey.currentState ==
-                                                null ||
-                                            !_model.formKey.currentState!
-                                                .validate()) {
-                                          _model.isValidate = false;
-                                        }
-                                        if (_model.isValidate == true) {
-                                          if ((_model.regionSelectedState !=
-                                                  null) &&
-                                              (_model.categorieSelectedState !=
-                                                  null) &&
-                                              (_model.photoProfileFile !=
-                                                      null &&
-                                                  (_model.photoProfileFile
-                                                          ?.bytes?.isNotEmpty ??
-                                                      false))) {
-                                            await actions
-                                                .updateEtablissementApiAction(
-                                              EtablissementStruct(
-                                                idEtablissement: widget!.id,
-                                                nomEtablissement: _model
-                                                    .nomTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                adresseEtablissement: _model
-                                                    .adresseTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                telephoneEtablissement: _model
-                                                    .phoneTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                emailEtablissement: _model
-                                                    .emailTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                siteWebEtablissement: _model
-                                                    .siteTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                descriptionEtablissement: _model
-                                                    .descriptionTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                ouvertureEtablissement: _model
-                                                    .ouvertureTextFieldComponentModel
-                                                    .textController
-                                                    .text,
-                                                latitudeEtablissement: functions
-                                                    .toDoubleFunction(_model
-                                                        .latitudeNumericFieldComponentModel
-                                                        .textController
-                                                        .text),
-                                                longitudeEtablissement: functions
-                                                    .toDoubleFunction(_model
-                                                        .longitudeNumericFieldComponentModel
-                                                        .textController
-                                                        .text),
-                                                parkingPrivee: _model
-                                                    .parkingPriveBooleanFieldComponentModel
-                                                    .switchValue,
-                                                nombreChambre: functions
-                                                    .toIntFunction(_model
-                                                        .nbrChambreNumericFieldComponentModel
-                                                        .textController
-                                                        .text),
-                                                nombreEtoile: functions
-                                                    .toIntFunction(_model
-                                                        .nbrEtoileNumericFieldComponentModel
-                                                        .textController
-                                                        .text),
-                                                categorieEtablissement: functions
-                                                    .toCategorieFunction(_model
-                                                        .categorieSelectedState),
-                                                region: functions
-                                                    .toRegionFunction(_model
-                                                        .regionSelectedState),
-                                                typesCuisine: functions
-                                                    .toListCuisineFunction(_model
-                                                        .typeCuisineSelectedState
-                                                        .toList()),
-                                                typeChambre: functions
-                                                    .toListTypeChambreFunction(
-                                                        _model
-                                                            .typeChambreSelectedState
-                                                            .toList()),
-                                                prixMenu: PrixMenuStruct(
-                                                  id: _model.establishmentState
-                                                      ?.prixMenu?.id,
-                                                  idPrixMenu: _model
-                                                      .establishmentState
-                                                      ?.prixMenu
-                                                      ?.id,
-                                                  montantMin: functions
-                                                      .toDoubleFunction(_model
-                                                          .prixMenuMinTextFieldTextController
-                                                          .text),
-                                                  montantMax: functions
-                                                      .toDoubleFunction(_model
-                                                          .prixMenuMaxTextFieldTextController
-                                                          .text),
-                                                ),
-                                                prixPlat: PrixPlatStruct(
-                                                  id: _model.establishmentState
-                                                      ?.prixPlat?.id,
-                                                  idPrixPlat: _model
-                                                      .establishmentState
-                                                      ?.prixPlat
-                                                      ?.id,
-                                                  montantMin: functions
-                                                      .toDoubleFunction(_model
-                                                          .prixPlatMinTextFieldTextController
-                                                          .text),
-                                                  montantMax: functions
-                                                      .toDoubleFunction(_model
-                                                          .prixPlatMaxTextFieldTextController
-                                                          .text),
-                                                ),
-                                                promotions: functions
-                                                    .toListPromotionFunction(_model
-                                                        .promotionSelectedState
-                                                        .toList()),
-                                              ),
-                                              _model.photoProfileFile,
-                                              _model.galleryPhotos.toList(),
-                                              () async {
-                                                context.safePop();
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      'Modification d\'un établissement réussi',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodySmall
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .info,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontStyle,
-                                                              ),
-                                                    ),
-                                                    duration: Duration(
-                                                        milliseconds: 4000),
-                                                    backgroundColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .success,
-                                                  ),
-                                                );
-                                              },
-                                              (message) async {
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      message!,
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodySmall
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .info,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontStyle,
-                                                              ),
-                                                    ),
-                                                    duration: Duration(
-                                                        milliseconds: 4000),
-                                                    backgroundColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .error,
-                                                  ),
-                                                );
-                                              },
-                                              _model.typeCuisinesState,
-                                              _model.typeChambresState,
-                                              _model.promotionsState,
-                                              widget!.id!,
-                                            );
-                                          } else {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(
-                                              SnackBar(
-                                                content: Text(
-                                                  'Veuillez remplir tous les champs obligatoires',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font:
-                                                            GoogleFonts.poppins(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .info,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontStyle,
+                                    child: wrapWithModel(
+                                      model: _model.primaryButtonModel,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: Builder(builder: (_) {
+                                        return DebugFlutterFlowModelContext(
+                                          rootModel: _model.rootModel,
+                                          child: PrimaryButtonWidget(
+                                            text: 'Enregistrer',
+                                            onTap: () async {
+                                              _model.isValidate = true;
+                                              if (_model.formKey.currentState ==
+                                                      null ||
+                                                  !_model.formKey.currentState!
+                                                      .validate()) {
+                                                _model.isValidate = false;
+                                              }
+                                              if (_model.isValidate == true) {
+                                                if ((_model.regionSelectedState != null) &&
+                                                    (_model.categorieSelectedState !=
+                                                        null) &&
+                                                    (_model.photoProfileFile !=
+                                                            null &&
+                                                        (_model
+                                                                .photoProfileFile
+                                                                ?.bytes
+                                                                ?.isNotEmpty ??
+                                                            false))) {
+                                                  await actions
+                                                      .updateEtablissementApiAction(
+                                                    EtablissementStruct(
+                                                      idEtablissement:
+                                                          widget!.id,
+                                                      nomEtablissement: _model
+                                                          .nomTextFieldComponentModel
+                                                          .textController
+                                                          .text,
+                                                      adresseEtablissement: _model
+                                                          .adresseTextFieldComponentModel
+                                                          .textController
+                                                          .text,
+                                                      telephoneEtablissement: _model
+                                                          .phoneTextFieldComponentModel
+                                                          .textController
+                                                          .text,
+                                                      emailEtablissement: _model
+                                                          .emailTextFieldComponentModel
+                                                          .textController
+                                                          .text,
+                                                      siteWebEtablissement: _model
+                                                          .siteTextFieldComponentModel
+                                                          .textController
+                                                          .text,
+                                                      descriptionEtablissement:
+                                                          _model
+                                                              .descriptionTextFieldComponentModel
+                                                              .textController
+                                                              .text,
+                                                      ouvertureEtablissement: _model
+                                                          .ouvertureTextFieldComponentModel
+                                                          .textController
+                                                          .text,
+                                                      latitudeEtablissement: functions
+                                                          .toDoubleFunction(_model
+                                                              .latitudeNumericFieldComponentModel
+                                                              .textController
+                                                              .text),
+                                                      longitudeEtablissement: functions
+                                                          .toDoubleFunction(_model
+                                                              .longitudeNumericFieldComponentModel
+                                                              .textController
+                                                              .text),
+                                                      parkingPrivee: _model
+                                                          .parkingPriveBooleanFieldComponentModel
+                                                          .switchValue,
+                                                      nombreChambre: functions
+                                                          .toIntFunction(_model
+                                                              .nbrChambreNumericFieldComponentModel
+                                                              .textController
+                                                              .text),
+                                                      nombreEtoile: functions
+                                                          .toIntFunction(_model
+                                                              .nbrEtoileNumericFieldComponentModel
+                                                              .textController
+                                                              .text),
+                                                      categorieEtablissement: functions
+                                                          .toCategorieFunction(
+                                                              _model
+                                                                  .categorieSelectedState),
+                                                      region: functions
+                                                          .toRegionFunction(_model
+                                                              .regionSelectedState),
+                                                      typesCuisine: functions
+                                                          .toListCuisineFunction(
+                                                              _model
+                                                                  .typeCuisineSelectedState
+                                                                  .toList()),
+                                                      typeChambre: functions
+                                                          .toListTypeChambreFunction(
+                                                              _model
+                                                                  .typeChambreSelectedState
+                                                                  .toList()),
+                                                      prixMenu: PrixMenuStruct(
+                                                        id: _model
+                                                            .establishmentState
+                                                            ?.prixMenu
+                                                            ?.id,
+                                                        idPrixMenu: _model
+                                                            .establishmentState
+                                                            ?.prixMenu
+                                                            ?.id,
+                                                        montantMin: functions
+                                                            .toDoubleFunction(_model
+                                                                .prixMenuMinTextFieldTextController
+                                                                .text),
+                                                        montantMax: functions
+                                                            .toDoubleFunction(_model
+                                                                .prixMenuMaxTextFieldTextController
+                                                                .text),
                                                       ),
-                                                ),
-                                                duration: Duration(
-                                                    milliseconds: 4000),
-                                                backgroundColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .error,
-                                              ),
-                                            );
-                                          }
-                                        }
+                                                      prixPlat: PrixPlatStruct(
+                                                        id: _model
+                                                            .establishmentState
+                                                            ?.prixPlat
+                                                            ?.id,
+                                                        idPrixPlat: _model
+                                                            .establishmentState
+                                                            ?.prixPlat
+                                                            ?.id,
+                                                        montantMin: functions
+                                                            .toDoubleFunction(_model
+                                                                .prixPlatMinTextFieldTextController
+                                                                .text),
+                                                        montantMax: functions
+                                                            .toDoubleFunction(_model
+                                                                .prixPlatMaxTextFieldTextController
+                                                                .text),
+                                                      ),
+                                                      promotions: functions
+                                                          .toListPromotionFunction(
+                                                              _model
+                                                                  .promotionSelectedState
+                                                                  .toList()),
+                                                    ),
+                                                    _model.photoProfileFile,
+                                                    _model.galleryPhotos
+                                                        .toList(),
+                                                    () async {
+                                                      context.safePop();
+                                                      ScaffoldMessenger.of(
+                                                              context)
+                                                          .showSnackBar(
+                                                        SnackBar(
+                                                          content: Text(
+                                                            'Modification d\'un établissement réussi',
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodySmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                                ),
+                                                          ),
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  4000),
+                                                          backgroundColor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .success,
+                                                        ),
+                                                      );
+                                                    },
+                                                    (message) async {
+                                                      ScaffoldMessenger.of(
+                                                              context)
+                                                          .showSnackBar(
+                                                        SnackBar(
+                                                          content: Text(
+                                                            message!,
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodySmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                                ),
+                                                          ),
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  4000),
+                                                          backgroundColor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .error,
+                                                        ),
+                                                      );
+                                                    },
+                                                    _model.typeCuisinesState,
+                                                    _model.typeChambresState,
+                                                    _model.promotionsState,
+                                                    widget!.id!,
+                                                  );
+                                                } else {
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'Veuillez remplir tous les champs obligatoires',
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                                ),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                    ),
+                                                  );
+                                                }
+                                              }
 
-                                        safeSetState(() {});
-                                      },
-                                      text: 'Enregistrer',
-                                      options: FFButtonOptions(
-                                        height: 40.0,
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            16.0, 0.0, 16.0, 0.0),
-                                        iconPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
-                                                0.0, 0.0, 0.0, 0.0),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        textStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              font: GoogleFonts.poppins(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontStyle,
-                                              ),
-                                              color: Colors.white,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                        elevation: 0.0,
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                      ),
+                                              safeSetState(() {});
+                                            },
+                                          ),
+                                        );
+                                      }),
                                     ),
                                   ),
                                 ),

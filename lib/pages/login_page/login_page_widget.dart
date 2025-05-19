@@ -1,6 +1,7 @@
 import '/backend/api_requests/api_calls.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/alert_dialog_component/alert_dialog_component_widget.dart';
+import '/components/primary_button/primary_button_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -523,196 +524,183 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                   ),
                                   Align(
                                     alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: Builder(
-                                      builder: (context) => Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 0.0, 0.0, 16.0),
-                                        child: FFButtonWidget(
-                                          onPressed: () async {
-                                            _model.isValidated = true;
-                                            if (_model.formKey.currentState ==
-                                                    null ||
-                                                !_model.formKey.currentState!
-                                                    .validate()) {
-                                              safeSetState(() =>
-                                                  _model.isValidated = false);
-                                              return;
-                                            }
-                                            if (_model.isValidated == true) {
-                                              _model.hasConnexion = await actions
-                                                  .checkInternetConnexionAction();
-                                              if (_model.hasConnexion == true) {
-                                                _model.apiResultxor =
-                                                    await LoginCall.call(
-                                                  username: _model
-                                                      .emailAddressTextController
-                                                      .text,
-                                                  password: _model
-                                                      .passwordTextController
-                                                      .text,
-                                                );
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 20.0),
+                                      child: Container(
+                                        width: 200.0,
+                                        height: 50.0,
+                                        decoration: BoxDecoration(),
+                                        child: Builder(
+                                          builder: (context) => wrapWithModel(
+                                            model: _model.primaryButtonModel,
+                                            updateCallback: () =>
+                                                safeSetState(() {}),
+                                            child: Builder(builder: (_) {
+                                              return DebugFlutterFlowModelContext(
+                                                rootModel: _model.rootModel,
+                                                child: PrimaryButtonWidget(
+                                                  text: 'Se connecter',
+                                                  onTap: () async {
+                                                    _model.isValidated = true;
+                                                    if (_model.formKey
+                                                                .currentState ==
+                                                            null ||
+                                                        !_model.formKey
+                                                            .currentState!
+                                                            .validate()) {
+                                                      safeSetState(() => _model
+                                                          .isValidated = false);
+                                                      return;
+                                                    }
+                                                    if (_model.isValidated ==
+                                                        true) {
+                                                      _model.hasConnexion =
+                                                          await actions
+                                                              .checkInternetConnexionAction();
+                                                      if (_model.hasConnexion ==
+                                                          true) {
+                                                        _model.apiResultxor =
+                                                            await LoginCall
+                                                                .call(
+                                                          username: _model
+                                                              .emailAddressTextController
+                                                              .text,
+                                                          password: _model
+                                                              .passwordTextController
+                                                              .text,
+                                                        );
 
-                                                if ((_model.apiResultxor
-                                                        ?.succeeded ??
-                                                    true)) {
-                                                  FFAppState().user =
-                                                      AuthStruct.maybeFromMap(
-                                                          (_model.apiResultxor
-                                                                  ?.jsonBody ??
-                                                              ''))!;
-                                                  FFAppState()
-                                                      .token = AuthStruct
-                                                          .maybeFromMap((_model
-                                                                  .apiResultxor
-                                                                  ?.jsonBody ??
-                                                              ''))!
-                                                      .token;
-                                                  safeSetState(() {});
+                                                        if ((_model.apiResultxor
+                                                                ?.succeeded ??
+                                                            true)) {
+                                                          FFAppState().user = AuthStruct
+                                                              .maybeFromMap((_model
+                                                                      .apiResultxor
+                                                                      ?.jsonBody ??
+                                                                  ''))!;
+                                                          FFAppState()
+                                                              .token = AuthStruct
+                                                                  .maybeFromMap((_model
+                                                                          .apiResultxor
+                                                                          ?.jsonBody ??
+                                                                      ''))!
+                                                              .token;
+                                                          safeSetState(() {});
 
-                                                  context.goNamed(
-                                                    DashboardPageWidget
-                                                        .routeName,
-                                                    extra: <String, dynamic>{
-                                                      kTransitionInfoKey:
-                                                          TransitionInfo(
-                                                        hasTransition: true,
-                                                        transitionType:
-                                                            PageTransitionType
-                                                                .fade,
-                                                        duration: Duration(
-                                                            milliseconds: 0),
-                                                      ),
-                                                    },
-                                                  );
-                                                } else {
-                                                  await showDialog(
-                                                    context: context,
-                                                    builder: (dialogContext) {
-                                                      return Dialog(
-                                                        elevation: 0,
-                                                        insetPadding:
-                                                            EdgeInsets.zero,
-                                                        backgroundColor:
-                                                            Colors.transparent,
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                    0.0, 0.0)
-                                                                .resolve(
-                                                                    Directionality.of(
-                                                                        context)),
-                                                        child: GestureDetector(
-                                                          onTap: () {
-                                                            FocusScope.of(
-                                                                    dialogContext)
-                                                                .unfocus();
-                                                            FocusManager
-                                                                .instance
-                                                                .primaryFocus
-                                                                ?.unfocus();
+                                                          context.goNamed(
+                                                            DashboardPageWidget
+                                                                .routeName,
+                                                            extra: <String,
+                                                                dynamic>{
+                                                              kTransitionInfoKey:
+                                                                  TransitionInfo(
+                                                                hasTransition:
+                                                                    true,
+                                                                transitionType:
+                                                                    PageTransitionType
+                                                                        .fade,
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        0),
+                                                              ),
+                                                            },
+                                                          );
+                                                        } else {
+                                                          await showDialog(
+                                                            context: context,
+                                                            builder:
+                                                                (dialogContext) {
+                                                              return Dialog(
+                                                                elevation: 0,
+                                                                insetPadding:
+                                                                    EdgeInsets
+                                                                        .zero,
+                                                                backgroundColor:
+                                                                    Colors
+                                                                        .transparent,
+                                                                alignment: AlignmentDirectional(
+                                                                        0.0,
+                                                                        0.0)
+                                                                    .resolve(
+                                                                        Directionality.of(
+                                                                            context)),
+                                                                child:
+                                                                    GestureDetector(
+                                                                  onTap: () {
+                                                                    FocusScope.of(
+                                                                            dialogContext)
+                                                                        .unfocus();
+                                                                    FocusManager
+                                                                        .instance
+                                                                        .primaryFocus
+                                                                        ?.unfocus();
+                                                                  },
+                                                                  child:
+                                                                      Container(
+                                                                    width:
+                                                                        100.0,
+                                                                    child:
+                                                                        AlertDialogComponentWidget(
+                                                                      message:
+                                                                          'Nom d\'utilisateur ou mot de passe introuvable',
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                          );
+                                                        }
+                                                      } else {
+                                                        await showDialog(
+                                                          context: context,
+                                                          builder:
+                                                              (dialogContext) {
+                                                            return Dialog(
+                                                              elevation: 0,
+                                                              insetPadding:
+                                                                  EdgeInsets
+                                                                      .zero,
+                                                              backgroundColor:
+                                                                  Colors
+                                                                      .transparent,
+                                                              alignment: AlignmentDirectional(
+                                                                      0.0, 0.0)
+                                                                  .resolve(
+                                                                      Directionality.of(
+                                                                          context)),
+                                                              child:
+                                                                  GestureDetector(
+                                                                onTap: () {
+                                                                  FocusScope.of(
+                                                                          dialogContext)
+                                                                      .unfocus();
+                                                                  FocusManager
+                                                                      .instance
+                                                                      .primaryFocus
+                                                                      ?.unfocus();
+                                                                },
+                                                                child:
+                                                                    Container(
+                                                                  width: 100.0,
+                                                                  child:
+                                                                      AlertDialogComponentWidget(
+                                                                    message:
+                                                                        'Veuillez vérifier votre connexion Internet et réessayer, s’il vous plaît.',
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            );
                                                           },
-                                                          child: Container(
-                                                            width: 100.0,
-                                                            child:
-                                                                AlertDialogComponentWidget(
-                                                              message:
-                                                                  'Nom d\'utilisateur ou mot de passe introuvable',
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      );
-                                                    },
-                                                  );
-                                                }
-                                              } else {
-                                                await showDialog(
-                                                  context: context,
-                                                  builder: (dialogContext) {
-                                                    return Dialog(
-                                                      elevation: 0,
-                                                      insetPadding:
-                                                          EdgeInsets.zero,
-                                                      backgroundColor:
-                                                          Colors.transparent,
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                                  0.0, 0.0)
-                                                              .resolve(
-                                                                  Directionality.of(
-                                                                      context)),
-                                                      child: GestureDetector(
-                                                        onTap: () {
-                                                          FocusScope.of(
-                                                                  dialogContext)
-                                                              .unfocus();
-                                                          FocusManager.instance
-                                                              .primaryFocus
-                                                              ?.unfocus();
-                                                        },
-                                                        child: Container(
-                                                          width: 100.0,
-                                                          child:
-                                                              AlertDialogComponentWidget(
-                                                            message:
-                                                                'Veuillez vérifier votre connexion Internet et réessayer, s’il vous plaît.',
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              }
-                                            }
+                                                        );
+                                                      }
+                                                    }
 
-                                            safeSetState(() {});
-                                          },
-                                          text: 'Se connecter',
-                                          options: FFButtonOptions(
-                                            width: 230.0,
-                                            height: 52.0,
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 0.0, 0.0),
-                                            iconPadding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 0.0, 0.0),
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
-                                            textStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .override(
-                                                      font: GoogleFonts.poppins(
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .titleSmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .titleSmall
-                                                                .fontStyle,
-                                                      ),
-                                                      color: Colors.white,
-                                                      letterSpacing: 0.0,
-                                                      fontWeight:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .titleSmall
-                                                              .fontWeight,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .titleSmall
-                                                              .fontStyle,
-                                                    ),
-                                            elevation: 3.0,
-                                            borderSide: BorderSide(
-                                              color: Colors.transparent,
-                                              width: 1.0,
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
+                                                    safeSetState(() {});
+                                                  },
+                                                ),
+                                              );
+                                            }),
                                           ),
                                         ),
                                       ),

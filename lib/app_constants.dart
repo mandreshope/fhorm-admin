@@ -20,6 +20,10 @@ abstract class FFAppConstants {
   static const String themesEndpoint = 'themes';
   static const String resetPasswordRequestEndpoint = 'reset-request';
   static const String resetPasswordEndpoint = 'reset-password';
+  static const int configurationId = 1;
+  static const String primaryColor = 'primary';
+  static const String secondaryColor = 'secondary';
+  static const String navBarColor = 'navBar';
   static Map<String, DebugDataField> toDebugSerializableMap() => {
         'borderRadius': debugSerializeParam(
           borderRadius,
@@ -198,6 +202,46 @@ abstract class FFAppConstants {
               'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
           searchReference:
               'reference=EicKHwoVcmVzZXRQYXNzd29yZEVuZHBvaW50EgZoNmFpMzFyAggDegBaFXJlc2V0UGFzc3dvcmRFbmRwb2ludA==',
+          name: 'String',
+          nullable: false,
+        ),
+        'configurationId': debugSerializeParam(
+          configurationId,
+          ParamType.int,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiEKGQoPY29uZmlndXJhdGlvbklkEgZnMHdhazlyAggBegBaD2NvbmZpZ3VyYXRpb25JZA==',
+          name: 'int',
+          nullable: false,
+        ),
+        'primaryColor': debugSerializeParam(
+          primaryColor,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=Eh4KFgoMcHJpbWFyeUNvbG9yEgZ3azg5a3ByAggDegBaDHByaW1hcnlDb2xvcg==',
+          name: 'String',
+          nullable: false,
+        ),
+        'secondaryColor': debugSerializeParam(
+          secondaryColor,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=EiAKGAoOc2Vjb25kYXJ5Q29sb3ISBnF2MjVlMXICCAN6AFoOc2Vjb25kYXJ5Q29sb3I=',
+          name: 'String',
+          nullable: false,
+        ),
+        'navBarColor': debugSerializeParam(
+          navBarColor,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=constant',
+          searchReference:
+              'reference=Eh0KFQoLbmF2QmFyQ29sb3ISBjF5dG52MHICCAN6AFoLbmF2QmFyQ29sb3I=',
           name: 'String',
           nullable: false,
         )

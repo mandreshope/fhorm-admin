@@ -80,3 +80,7 @@ String? toDateServerFunction(DateTime? date) {
 DateTime? dateTimeParseFunction(String? dateString) {
   return DateTime.tryParse(dateString ?? '');
 }
+
+Color makeColorTransparentFunction(Color color) {
+  return color.withValues(alpha: 0.5);
+}

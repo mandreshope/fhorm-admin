@@ -1,6 +1,7 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'dart:ui';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -93,12 +94,13 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return Container(
       width: 230.0,
       height: double.infinity,
       decoration: BoxDecoration(
-        color: FlutterFlowTheme.of(context).navBarColor2,
+        color: FFAppState().navBarColor,
       ),
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 20.0),
@@ -187,7 +189,11 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 0
-                    ? Color(0x3F3D6BB2)
+                    ? valueOrDefault<Color>(
+                        functions.makeColorTransparentFunction(
+                            FFAppState().primaryColor),
+                        FlutterFlowTheme.of(context).primary,
+                      )
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -260,7 +266,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                         height: 40.0,
                         decoration: BoxDecoration(
                           color: widget!.selectedPageIndex == 0
-                              ? FlutterFlowTheme.of(context).primary
+                              ? FFAppState().primaryColor
                               : Color(0x00000000),
                         ),
                       ),
@@ -273,7 +279,11 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 1
-                    ? Color(0x3F3D6BB2)
+                    ? valueOrDefault<Color>(
+                        functions.makeColorTransparentFunction(
+                            FFAppState().primaryColor),
+                        FlutterFlowTheme.of(context).primary,
+                      )
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -346,7 +356,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                         height: 40.0,
                         decoration: BoxDecoration(
                           color: widget!.selectedPageIndex == 1
-                              ? FlutterFlowTheme.of(context).primary
+                              ? FFAppState().primaryColor
                               : Color(0x00000000),
                         ),
                       ),
@@ -359,7 +369,11 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 2
-                    ? Color(0x3F3D6BB2)
+                    ? valueOrDefault<Color>(
+                        functions.makeColorTransparentFunction(
+                            FFAppState().primaryColor),
+                        FlutterFlowTheme.of(context).primary,
+                      )
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -432,7 +446,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                         height: 40.0,
                         decoration: BoxDecoration(
                           color: widget!.selectedPageIndex == 2
-                              ? FlutterFlowTheme.of(context).primary
+                              ? FFAppState().primaryColor
                               : Color(0x00000000),
                         ),
                       ),
@@ -473,7 +487,11 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 3
-                    ? Color(0x3F3D6BB2)
+                    ? valueOrDefault<Color>(
+                        functions.makeColorTransparentFunction(
+                            FFAppState().primaryColor),
+                        FlutterFlowTheme.of(context).primary,
+                      )
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -546,7 +564,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                         height: 40.0,
                         decoration: BoxDecoration(
                           color: widget!.selectedPageIndex == 3
-                              ? FlutterFlowTheme.of(context).primary
+                              ? FFAppState().primaryColor
                               : Color(0x00000000),
                         ),
                       ),
@@ -559,7 +577,11 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 4
-                    ? Color(0x3F3D6BB2)
+                    ? valueOrDefault<Color>(
+                        functions.makeColorTransparentFunction(
+                            FFAppState().primaryColor),
+                        FlutterFlowTheme.of(context).primary,
+                      )
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -632,7 +654,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                         height: 40.0,
                         decoration: BoxDecoration(
                           color: widget!.selectedPageIndex == 4
-                              ? FlutterFlowTheme.of(context).primary
+                              ? FFAppState().primaryColor
                               : Color(0x00000000),
                         ),
                       ),
@@ -645,7 +667,11 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
               width: double.infinity,
               decoration: BoxDecoration(
                 color: widget!.selectedPageIndex == 5
-                    ? Color(0x3F3D6BB2)
+                    ? valueOrDefault<Color>(
+                        functions.makeColorTransparentFunction(
+                            FFAppState().primaryColor),
+                        FlutterFlowTheme.of(context).primary,
+                      )
                     : Color(0x00000000),
               ),
               alignment: AlignmentDirectional(0.0, 0.0),
@@ -718,7 +744,7 @@ class _SubNavBarComponentWidgetState extends State<SubNavBarComponentWidget>
                         height: 40.0,
                         decoration: BoxDecoration(
                           color: widget!.selectedPageIndex == 5
-                              ? FlutterFlowTheme.of(context).primary
+                              ? FFAppState().primaryColor
                               : Color(0x00000000),
                         ),
                       ),

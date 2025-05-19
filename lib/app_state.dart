@@ -43,6 +43,14 @@ class FFAppState extends ChangeNotifier {
         }
       }
     });
+    _safeInit(() {
+      _primaryColor =
+          _colorFromIntValue(prefs.getInt('ff_primaryColor')) ?? _primaryColor;
+    });
+    _safeInit(() {
+      _navBarColor =
+          _colorFromIntValue(prefs.getInt('ff_navBarColor')) ?? _navBarColor;
+    });
   }
 
   void update(VoidCallback callback) {
@@ -89,6 +97,30 @@ class FFAppState extends ChangeNotifier {
     debugLogAppState(this);
   }
 
+  Color _primaryColor = Color(4282215346);
+  Color get primaryColor => _primaryColor;
+  set primaryColor(Color value) {
+    _primaryColor = value;
+    prefs.setInt('ff_primaryColor', value.value);
+    debugLogAppState(this);
+  }
+
+  Color _secondaryColor = Color(4294550580);
+  Color get secondaryColor => _secondaryColor;
+  set secondaryColor(Color value) {
+    _secondaryColor = value;
+
+    debugLogAppState(this);
+  }
+
+  Color _navBarColor = Color(4293653503);
+  Color get navBarColor => _navBarColor;
+  set navBarColor(Color value) {
+    _navBarColor = value;
+    prefs.setInt('ff_navBarColor', value.value);
+    debugLogAppState(this);
+  }
+
   Map<String, DebugDataField> toDebugSerializableMap() => {
         'user': debugSerializeParam(
           user,
@@ -119,6 +151,36 @@ class FFAppState extends ChangeNotifier {
               'reference=CjsKGQoNY29uZmlndXJhdGlvbhIIeTNhZDlsbTJyHAgUKhgSFgoNQ29uZmlndXJhdGlvbhIFNWF3eG96AFoNY29uZmlndXJhdGlvbg==',
           name: 'Configuration',
           nullable: false,
+        ),
+        'primaryColor': debugSerializeParam(
+          primaryColor,
+          ParamType.Color,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CiAKGAoMcHJpbWFyeUNvbG9yEgh2YnJ6OHQwdHICCBZ6AFoMcHJpbWFyeUNvbG9y',
+          name: 'Color',
+          nullable: false,
+        ),
+        'secondaryColor': debugSerializeParam(
+          secondaryColor,
+          ParamType.Color,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CiIKGgoOc2Vjb25kYXJ5Q29sb3ISCHA2c2JsNHYwcgIIFnoAWg5zZWNvbmRhcnlDb2xvcg==',
+          name: 'Color',
+          nullable: false,
+        ),
+        'navBarColor': debugSerializeParam(
+          navBarColor,
+          ParamType.Color,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=Ch8KFwoLbmF2QmFyQ29sb3ISCDZuNDJkbmozcgIIFnoAWgtuYXZCYXJDb2xvcg==',
+          name: 'Color',
+          nullable: false,
         )
       };
 }
@@ -133,4 +195,11 @@ Future _safeInitAsync(Function() initializeField) async {
   try {
     await initializeField();
   } catch (_) {}
+}
+
+Color? _colorFromIntValue(int? val) {
+  if (val == null) {
+    return null;
+  }
+  return Color(val);
 }
