@@ -93,32 +93,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) => appStateNotifier.showSplashImage
-          ? Builder(
-              builder: (context) => Container(
-                color: Colors.transparent,
-                child: Image.asset(
-                  'assets/images/FHORM_LOGO1_1.png',
-                  fit: BoxFit.none,
-                ),
-              ),
-            )
-          : SplashPageWidget(),
+      errorBuilder: (context, state) => SplashPageWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
-          builder: (context, _) => appStateNotifier.showSplashImage
-              ? Builder(
-                  builder: (context) => Container(
-                    color: Colors.transparent,
-                    child: Image.asset(
-                      'assets/images/FHORM_LOGO1_1.png',
-                      fit: BoxFit.none,
-                    ),
-                  ),
-                )
-              : SplashPageWidget(),
+          builder: (context, _) => SplashPageWidget(),
         ),
         FFRoute(
           name: LoginPageWidget.routeName,
