@@ -720,7 +720,7 @@ class _CategoriesAddPageWidgetState extends State<CategoriesAddPageWidget>
                                                                   'Description',
                                                               hintText:
                                                                   'Description',
-                                                              isRequired: true,
+                                                              isRequired: false,
                                                               maxLines: 10,
                                                               minLines: 1,
                                                             ),

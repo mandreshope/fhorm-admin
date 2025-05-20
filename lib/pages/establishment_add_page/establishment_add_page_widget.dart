@@ -475,7 +475,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                     .fromSTEB(
                                                         0.0, 4.0, 0.0, 0.0),
                                                 child: Text(
-                                                  'Ajout',
+                                                  'Création',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .labelMedium

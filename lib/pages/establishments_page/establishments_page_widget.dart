@@ -1080,7 +1080,7 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                             MainAxisSize.max,
                                                         mainAxisAlignment:
                                                             MainAxisAlignment
-                                                                .center,
+                                                                .start,
                                                         children: [
                                                           Builder(
                                                             builder: (context) =>

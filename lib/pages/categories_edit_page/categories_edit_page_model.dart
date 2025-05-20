@@ -77,9 +77,7 @@ class CategoriesEditPageModel
     descriptionTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
     nomTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator1;
-    descriptionTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator2;
+        _formTextFieldValidator;
 
     debugLogWidgetClass(this);
   }
@@ -96,15 +94,7 @@ class CategoriesEditPageModel
 
   /// Additional helper methods.
 
-  String? _formTextFieldValidator1(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator2(BuildContext context, String? val) {
+  String? _formTextFieldValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'hintText is required';
     }

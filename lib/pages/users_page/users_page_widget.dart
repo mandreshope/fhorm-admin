@@ -1024,7 +1024,7 @@ class _UsersPageWidgetState extends State<UsersPageWidget> with RouteAware {
                                                           MainAxisSize.max,
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
-                                                              .center,
+                                                              .start,
                                                       children: [
                                                         Builder(
                                                           builder: (context) =>
