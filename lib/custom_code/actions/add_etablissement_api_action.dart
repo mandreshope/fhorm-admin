@@ -41,7 +41,12 @@ Future addEtablissementApiAction(
         // idTypeChambre: selected?.id,
         nomTypeChambre: selected?.nomTypeChambre,
         descriptionTypeChambre: selected?.descriptionTypeChambre,
-        // prixChambres: selected?.prixChambres,
+        prixChambre: PrixChambreStruct(
+          idPrixChambre: selected?.prixChambre.id,
+          montantMin: selected?.prixChambre.montantMin,
+          montantMax: selected?.prixChambre.montantMax,
+          montantMoyen: selected?.prixChambre.montantMoyen,
+        ),
         // imageTypeChambre: selected?.imageTypeChambre,
       );
     }).toList();

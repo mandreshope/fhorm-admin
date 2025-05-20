@@ -1,6 +1,6 @@
 import '/backend/schema/structs/index.dart';
 import '/components/delete_role_dialog_component/delete_role_dialog_component_widget.dart';
-import '/components/edit_primary_button_widget.dart';
+import '/components/edit_primary_button/edit_primary_button_widget.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/primary_icon_button/primary_icon_button_widget.dart';

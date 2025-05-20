@@ -79,6 +79,16 @@ class TextFieldComponentModel
                 'reference=Sh8KEgoIbWluTGluZXMSBjlzenQ2cCoDEgExcgQIASAAUABaCG1pbkxpbmVz',
             name: 'int',
             nullable: false,
+          ),
+          'maxLength': debugSerializeParam(
+            widget?.maxLength,
+            ParamType.int,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TextFieldComponent',
+            searchReference:
+                'reference=ShsKEwoJbWF4TGVuZ3RoEgZrOHNoOHdyBAgBIABQAFoJbWF4TGVuZ3Ro',
+            name: 'int',
+            nullable: true,
           )
         }.withoutNulls,
         widgetStates: {

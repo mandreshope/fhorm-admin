@@ -15,6 +15,7 @@ class TextFieldComponentWidget extends StatefulWidget {
     bool? isRequired,
     int? maxLines,
     int? minLines,
+    this.maxLength,
   })  : this.isRequired = isRequired ?? false,
         this.maxLines = maxLines ?? 1,
         this.minLines = minLines ?? 1;
@@ -24,6 +25,7 @@ class TextFieldComponentWidget extends StatefulWidget {
   final bool isRequired;
   final int maxLines;
   final int minLines;
+  final int? maxLength;
 
   @override
   State<TextFieldComponentWidget> createState() =>
@@ -236,6 +238,12 @@ class _TextFieldComponentWidgetState extends State<TextFieldComponentWidget>
                   ),
               maxLines: widget!.maxLines,
               minLines: widget!.minLines,
+              maxLength: widget!.maxLength,
+              buildCounter: (context,
+                      {required currentLength,
+                      required isFocused,
+                      maxLength}) =>
+                  null,
               cursorColor: FlutterFlowTheme.of(context).primaryText,
               validator: _model.textControllerValidator.asValidator(context),
             ),

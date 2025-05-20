@@ -426,22 +426,10 @@ class EstablishmentAddPageModel
         _formTextFieldValidator2;
     adresseTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator3;
-    emailTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator4;
-    siteWebFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator5;
-    nbrChambreNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator6;
-    latitudeNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator7;
-    longitudeNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator8;
     ouvertureTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator9;
+        _formTextFieldValidator4;
     descriptionTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator10;
-    nbrEtoileNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator11;
+        _formTextFieldValidator5;
 
     debugLogWidgetClass(this);
   }
@@ -620,7 +608,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator1(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     return null;
@@ -628,7 +616,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator2(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     return null;
@@ -636,7 +624,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator3(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     return null;
@@ -644,7 +632,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator4(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     return null;
@@ -652,58 +640,7 @@ class EstablishmentAddPageModel
 
   String? _formTextFieldValidator5(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    if (!RegExp(kTextValidatorWebsiteRegex).hasMatch(val)) {
-      return 'Has to be a valid website.';
-    }
-    return null;
-  }
-
-  String? _formTextFieldValidator6(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator7(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator8(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator9(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator10(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator11(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     return null;
