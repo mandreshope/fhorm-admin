@@ -808,7 +808,7 @@ class _CategoriesEditPageWidgetState extends State<CategoriesEditPageWidget>
                                                                       hintText:
                                                                           'Description',
                                                                       isRequired:
-                                                                          true,
+                                                                          false,
                                                                       maxLines:
                                                                           10,
                                                                       minLines:

@@ -820,7 +820,7 @@ class _RolesPageWidgetState extends State<RolesPageWidget> with RouteAware {
                                                           MainAxisSize.max,
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
-                                                              .center,
+                                                              .start,
                                                       children: [
                                                         Builder(
                                                           builder: (context) =>

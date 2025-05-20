@@ -827,7 +827,7 @@ class _TypeChambresPageWidgetState extends State<TypeChambresPageWidget>
                                                           MainAxisSize.max,
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
-                                                              .center,
+                                                              .start,
                                                       children: [
                                                         Builder(
                                                           builder: (context) =>

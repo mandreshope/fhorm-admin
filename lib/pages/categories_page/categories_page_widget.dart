@@ -825,7 +825,7 @@ class _CategoriesPageWidgetState extends State<CategoriesPageWidget>
                                                           MainAxisSize.max,
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
-                                                              .center,
+                                                              .start,
                                                       children: [
                                                         Builder(
                                                           builder: (context) =>
