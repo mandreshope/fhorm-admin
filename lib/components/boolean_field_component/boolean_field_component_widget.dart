@@ -98,6 +98,7 @@ class _BooleanFieldComponentWidgetState
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -182,8 +183,8 @@ class _BooleanFieldComponentWidgetState
                   onChanged: (newValue) async {
                     safeSetState(() => _model.switchValue = newValue!);
                   },
-                  activeColor: FlutterFlowTheme.of(context).primary,
-                  activeTrackColor: FlutterFlowTheme.of(context).primary,
+                  activeColor: FFAppState().primaryColor,
+                  activeTrackColor: FFAppState().primaryColor,
                   inactiveTrackColor: FlutterFlowTheme.of(context).alternate,
                   inactiveThumbColor:
                       FlutterFlowTheme.of(context).secondaryBackground,

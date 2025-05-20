@@ -383,22 +383,10 @@ class EstablishmentEditPageModel
         _formTextFieldValidator2;
     adresseTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator3;
-    emailTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator4;
-    siteTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator5;
-    nbrChambreNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator6;
-    latitudeNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator7;
-    longitudeNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator8;
     ouvertureTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator9;
+        _formTextFieldValidator4;
     descriptionTextFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator10;
-    nbrEtoileNumericFieldComponentModel.textControllerValidator =
-        _formTextFieldValidator11;
+        _formTextFieldValidator5;
 
     debugLogWidgetClass(this);
   }
@@ -477,54 +465,6 @@ class EstablishmentEditPageModel
   }
 
   String? _formTextFieldValidator5(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator6(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator7(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator8(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator9(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator10(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'hintText is required';
-    }
-
-    return null;
-  }
-
-  String? _formTextFieldValidator11(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'hintText is required';
     }

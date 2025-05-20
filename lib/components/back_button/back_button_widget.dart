@@ -85,13 +85,17 @@ class _BackButtonWidgetState extends State<BackButtonWidget> with RouteAware {
     DebugFlutterFlowModelContext.maybeOf(context)
         ?.parentModelCallback
         ?.call(_model);
+    context.watch<FFAppState>();
 
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 0.0, 0.0),
       child: FlutterFlowIconButton(
         borderRadius: 60.0,
         buttonSize: 40.0,
-        fillColor: FlutterFlowTheme.of(context).secondary,
+        fillColor: valueOrDefault<Color>(
+          FFAppState().secondaryColor,
+          FlutterFlowTheme.of(context).secondary,
+        ),
         icon: Icon(
           Icons.arrow_back_ios_sharp,
           color: FlutterFlowTheme.of(context).info,

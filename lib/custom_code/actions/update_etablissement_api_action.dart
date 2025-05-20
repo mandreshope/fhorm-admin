@@ -25,6 +25,8 @@ Future updateEtablissementApiAction(
   int idEtablissement,
 ) async {
   try {
+    debugPrint(
+        "===========> imageProfil name: ${imageProfil?.name} bytes: ${imageProfil?.bytes?.length}");
     etablissement?.typesCuisine = etablissement.typesCuisine.map((v) {
       final selected = typeCuisineState?.content
           .firstWhereOrNull((s) => s.id == v.idTypeCuisine);
@@ -42,7 +44,12 @@ Future updateEtablissementApiAction(
         idTypeChambre: selected?.id,
         nomTypeChambre: selected?.nomTypeChambre,
         descriptionTypeChambre: selected?.descriptionTypeChambre,
-        prixChambre: selected?.prixChambre,
+        prixChambre: PrixChambreStruct(
+          idPrixChambre: selected?.prixChambre.id,
+          montantMin: selected?.prixChambre.montantMin,
+          montantMax: selected?.prixChambre.montantMax,
+          montantMoyen: selected?.prixChambre.montantMoyen,
+        ),
         // imageTypeChambre: selected?.imageTypeChambre,
       );
     }).toList();
@@ -67,16 +74,17 @@ Future updateEtablissementApiAction(
 
     var data = FormData.fromMap({
       if (imageProfil != null)
-        'imageProfil': MultipartFile.fromBytes(
-          imageProfil.bytes!,
-          filename: imageProfil.name,
-          contentType: DioMediaType('image', 'jpeg'),
-        ),
+        if (imageProfil.name != null)
+          'imageProfil': MultipartFile.fromBytes(
+            imageProfil.bytes!,
+            filename: imageProfil.name,
+            contentType: DioMediaType('image', 'jpeg'),
+          ),
       if (imagesGalerie != null && imagesGalerie.isNotEmpty)
         'imagesGalerie': imagesGalerie
             .map((image) => MultipartFile.fromBytes(
                   image.bytes!,
-                  filename: image.name,
+                  filename: image.name ?? 'fileName',
                   contentType: DioMediaType('image', 'jpeg'),
                 ))
             .toList(),

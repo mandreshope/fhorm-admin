@@ -43,7 +43,12 @@ Future showColorPickerDialogAction(
         ),
         actions: <Widget>[
           TextButton(
-            child: const Text('Annuler'),
+            child: Text(
+              'Annuler',
+              style: FlutterFlowTheme.of(context)
+                  .titleSmall
+                  .override(color: FlutterFlowTheme.of(context).primaryText),
+            ),
             onPressed: () {
               Navigator.of(context).pop();
             },
@@ -55,7 +60,7 @@ Future showColorPickerDialogAction(
               height: 40.0,
               padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
               iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-              color: FlutterFlowTheme.of(context).primary,
+              color: FFAppState().primaryColor,
               textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                     font: GoogleFonts.poppins(
                       fontWeight:

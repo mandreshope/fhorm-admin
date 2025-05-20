@@ -324,7 +324,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                             borderSide: BorderSide(
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .alternate,
+                                                      .error,
                                               width: 2.0,
                                             ),
                                             borderRadius:
@@ -335,7 +335,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                             borderSide: BorderSide(
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .alternate,
+                                                      .error,
                                               width: 2.0,
                                             ),
                                             borderRadius:
@@ -362,6 +362,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                         .bodyLarge
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -413,6 +414,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           .labelLarge
                                                           .fontStyle,
                                                 ),
+                                                fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
@@ -503,6 +505,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                         .bodyLarge
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)

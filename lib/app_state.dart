@@ -48,6 +48,10 @@ class FFAppState extends ChangeNotifier {
           _colorFromIntValue(prefs.getInt('ff_primaryColor')) ?? _primaryColor;
     });
     _safeInit(() {
+      _secondaryColor = _colorFromIntValue(prefs.getInt('ff_secondaryColor')) ??
+          _secondaryColor;
+    });
+    _safeInit(() {
       _navBarColor =
           _colorFromIntValue(prefs.getInt('ff_navBarColor')) ?? _navBarColor;
     });
@@ -109,7 +113,7 @@ class FFAppState extends ChangeNotifier {
   Color get secondaryColor => _secondaryColor;
   set secondaryColor(Color value) {
     _secondaryColor = value;
-
+    prefs.setInt('ff_secondaryColor', value.value);
     debugLogAppState(this);
   }
 
