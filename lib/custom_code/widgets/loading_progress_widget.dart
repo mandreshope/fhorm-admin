@@ -37,7 +37,8 @@ class _LoadingProgressWidgetState extends State<LoadingProgressWidget> {
       child: CircularProgressIndicator(
         value: widget.value,
         strokeWidth: 2,
-        valueColor: AlwaysStoppedAnimation<Color>(widget.color ?? Colors.black),
+        valueColor: AlwaysStoppedAnimation<Color>(
+            widget.color ?? FFAppState().primaryColor),
       ),
     );
   }

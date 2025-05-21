@@ -802,7 +802,6 @@ class _RolesEditPageWidgetState extends State<RolesEditPageWidget>
                                 child: custom_widgets.LoadingProgressWidget(
                                   width: 30.0,
                                   height: 30.0,
-                                  color: FlutterFlowTheme.of(context).primary,
                                 ),
                               ),
                             ),

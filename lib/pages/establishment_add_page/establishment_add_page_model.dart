@@ -345,6 +345,10 @@ class EstablishmentAddPageModel
   FFUploadedFile uploadedLocalFile2 =
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
+  bool isDataUploading3 = false;
+  FFUploadedFile uploadedLocalFile3 =
+      FFUploadedFile(bytes: Uint8List.fromList([]));
+
   // Model for LabelForm component.
   late LabelFormModel labelFormModel1;
   // Model for LabelForm component.
