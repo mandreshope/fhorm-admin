@@ -20,13 +20,17 @@ Future updateConfigurationApiAction(
   Future Function(String? message)? onError,
 ) async {
   try {
+    debugPrint(
+        "===========> imageProfil ${imageProfil?.name} ${imageProfil?.bytes?.length}");
+    debugPrint("===========> config theme ${config?.themes}");
     var data = FormData.fromMap({
       if (imageProfil != null)
-        'logo': MultipartFile.fromBytes(
-          imageProfil.bytes!,
-          filename: imageProfil.name,
-          contentType: DioMediaType('image', 'jpeg'),
-        ),
+        if (imageProfil.name != null)
+          'logo': MultipartFile.fromBytes(
+            imageProfil.bytes!,
+            filename: imageProfil.name,
+            contentType: DioMediaType('image', 'jpeg'),
+          ),
       'configuration': MultipartFile.fromString(
         jsonEncode(config?.toMap()),
         contentType: DioMediaType("application", "json"),
