@@ -1823,101 +1823,89 @@ class _EstablishmentEditPageWidgetState
                                                                   ),
                                                                 ],
                                                               ),
-                                                              InkWell(
-                                                                splashColor: Colors
-                                                                    .transparent,
-                                                                focusColor: Colors
-                                                                    .transparent,
-                                                                hoverColor: Colors
-                                                                    .transparent,
-                                                                highlightColor:
-                                                                    Colors
-                                                                        .transparent,
-                                                                onTap:
-                                                                    () async {
-                                                                  final selectedMedia =
-                                                                      await selectMedia(
-                                                                    mediaSource:
-                                                                        MediaSource
-                                                                            .photoGallery,
-                                                                    multiImage:
-                                                                        false,
-                                                                  );
-                                                                  if (selectedMedia !=
-                                                                          null &&
-                                                                      selectedMedia.every((m) => validateFileFormat(
-                                                                          m.storagePath,
-                                                                          context))) {
-                                                                    safeSetState(() =>
-                                                                        _model.isDataUploading1 =
-                                                                            true);
-                                                                    var selectedUploadedFiles =
-                                                                        <FFUploadedFile>[];
+                                                              Container(
+                                                                width: double
+                                                                    .infinity,
+                                                                height: 200.0,
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryBackground,
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              8.0),
+                                                                ),
+                                                                alignment:
+                                                                    AlignmentDirectional(
+                                                                        0.0,
+                                                                        0.0),
+                                                                child: Column(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .min,
+                                                                  children: [
+                                                                    if (_model.photoProfileFile ==
+                                                                            null ||
+                                                                        (_model.photoProfileFile?.bytes?.isEmpty ??
+                                                                            true))
+                                                                      InkWell(
+                                                                        splashColor:
+                                                                            Colors.transparent,
+                                                                        focusColor:
+                                                                            Colors.transparent,
+                                                                        hoverColor:
+                                                                            Colors.transparent,
+                                                                        highlightColor:
+                                                                            Colors.transparent,
+                                                                        onTap:
+                                                                            () async {
+                                                                          final selectedMedia =
+                                                                              await selectMedia(
+                                                                            mediaSource:
+                                                                                MediaSource.photoGallery,
+                                                                            multiImage:
+                                                                                false,
+                                                                          );
+                                                                          if (selectedMedia != null &&
+                                                                              selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
+                                                                            safeSetState(() =>
+                                                                                _model.isDataUploading1 = true);
+                                                                            var selectedUploadedFiles =
+                                                                                <FFUploadedFile>[];
 
-                                                                    try {
-                                                                      selectedUploadedFiles = selectedMedia
-                                                                          .map((m) => FFUploadedFile(
-                                                                                name: m.storagePath.split('/').last,
-                                                                                bytes: m.bytes,
-                                                                                height: m.dimensions?.height,
-                                                                                width: m.dimensions?.width,
-                                                                                blurHash: m.blurHash,
-                                                                              ))
-                                                                          .toList();
-                                                                    } finally {
-                                                                      _model.isDataUploading1 =
-                                                                          false;
-                                                                    }
-                                                                    if (selectedUploadedFiles
-                                                                            .length ==
-                                                                        selectedMedia
-                                                                            .length) {
-                                                                      safeSetState(
-                                                                          () {
-                                                                        _model.uploadedLocalFile1 =
-                                                                            selectedUploadedFiles.first;
-                                                                      });
-                                                                    } else {
-                                                                      safeSetState(
-                                                                          () {});
-                                                                      return;
-                                                                    }
-                                                                  }
+                                                                            try {
+                                                                              selectedUploadedFiles = selectedMedia
+                                                                                  .map((m) => FFUploadedFile(
+                                                                                        name: m.storagePath.split('/').last,
+                                                                                        bytes: m.bytes,
+                                                                                        height: m.dimensions?.height,
+                                                                                        width: m.dimensions?.width,
+                                                                                        blurHash: m.blurHash,
+                                                                                      ))
+                                                                                  .toList();
+                                                                            } finally {
+                                                                              _model.isDataUploading1 = false;
+                                                                            }
+                                                                            if (selectedUploadedFiles.length ==
+                                                                                selectedMedia.length) {
+                                                                              safeSetState(() {
+                                                                                _model.uploadedLocalFile1 = selectedUploadedFiles.first;
+                                                                              });
+                                                                            } else {
+                                                                              safeSetState(() {});
+                                                                              return;
+                                                                            }
+                                                                          }
 
-                                                                  _model.photoProfileFile =
-                                                                      _model
-                                                                          .uploadedLocalFile1;
-                                                                  safeSetState(
-                                                                      () {});
-                                                                },
-                                                                child:
-                                                                    Container(
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 200.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            8.0),
-                                                                  ),
-                                                                  alignment:
-                                                                      AlignmentDirectional(
-                                                                          0.0,
-                                                                          0.0),
-                                                                  child: Column(
-                                                                    mainAxisSize:
-                                                                        MainAxisSize
-                                                                            .min,
-                                                                    children: [
-                                                                      if (_model.photoProfileFile ==
-                                                                              null ||
-                                                                          (_model.photoProfileFile?.bytes?.isEmpty ??
-                                                                              true))
-                                                                        Container(
+                                                                          _model.photoProfileFile =
+                                                                              _model.uploadedLocalFile1;
+                                                                          safeSetState(
+                                                                              () {});
+                                                                        },
+                                                                        child:
+                                                                            Container(
                                                                           width:
                                                                               100.0,
                                                                           height:
@@ -1959,34 +1947,97 @@ class _EstablishmentEditPageWidgetState
                                                                             ),
                                                                           ),
                                                                         ),
+                                                                      ),
+                                                                    if (_model.photoProfileFile !=
+                                                                            null &&
+                                                                        (_model.photoProfileFile?.bytes?.isNotEmpty ??
+                                                                            false))
                                                                       Container(
+                                                                        width:
+                                                                            120.0,
+                                                                        height:
+                                                                            120.0,
                                                                         decoration:
                                                                             BoxDecoration(
-                                                                          color:
-                                                                              FlutterFlowTheme.of(context).primaryBackground,
                                                                           borderRadius:
                                                                               BorderRadius.circular(8.0),
                                                                         ),
                                                                         child:
-                                                                            Visibility(
-                                                                          visible:
-                                                                              _model.photoProfileFile != null && (_model.photoProfileFile?.bytes?.isNotEmpty ?? false),
-                                                                          child:
-                                                                              ClipRRect(
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                            child:
-                                                                                Image.memory(
-                                                                              _model.photoProfileFile?.bytes ?? Uint8List.fromList([]),
-                                                                              width: 100.0,
-                                                                              height: 100.0,
-                                                                              fit: BoxFit.cover,
+                                                                            Stack(
+                                                                          alignment: AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0),
+                                                                          children: [
+                                                                            Container(
+                                                                              decoration: BoxDecoration(
+                                                                                color: FlutterFlowTheme.of(context).primaryBackground,
+                                                                                borderRadius: BorderRadius.circular(8.0),
+                                                                              ),
+                                                                              child: ClipRRect(
+                                                                                borderRadius: BorderRadius.circular(8.0),
+                                                                                child: Image.memory(
+                                                                                  _model.photoProfileFile?.bytes ?? Uint8List.fromList([]),
+                                                                                  width: 100.0,
+                                                                                  height: 100.0,
+                                                                                  fit: BoxFit.cover,
+                                                                                ),
+                                                                              ),
                                                                             ),
-                                                                          ),
+                                                                            Align(
+                                                                              alignment: AlignmentDirectional(1.0, -1.0),
+                                                                              child: FlutterFlowIconButton(
+                                                                                borderRadius: 60.0,
+                                                                                buttonSize: 35.0,
+                                                                                fillColor: valueOrDefault<Color>(
+                                                                                  FFAppState().primaryColor,
+                                                                                  FlutterFlowTheme.of(context).primary,
+                                                                                ),
+                                                                                icon: Icon(
+                                                                                  Icons.edit_sharp,
+                                                                                  color: FlutterFlowTheme.of(context).info,
+                                                                                  size: 20.0,
+                                                                                ),
+                                                                                onPressed: () async {
+                                                                                  final selectedMedia = await selectMedia(
+                                                                                    mediaSource: MediaSource.photoGallery,
+                                                                                    multiImage: false,
+                                                                                  );
+                                                                                  if (selectedMedia != null && selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
+                                                                                    safeSetState(() => _model.isDataUploading2 = true);
+                                                                                    var selectedUploadedFiles = <FFUploadedFile>[];
+
+                                                                                    try {
+                                                                                      selectedUploadedFiles = selectedMedia
+                                                                                          .map((m) => FFUploadedFile(
+                                                                                                name: m.storagePath.split('/').last,
+                                                                                                bytes: m.bytes,
+                                                                                                height: m.dimensions?.height,
+                                                                                                width: m.dimensions?.width,
+                                                                                                blurHash: m.blurHash,
+                                                                                              ))
+                                                                                          .toList();
+                                                                                    } finally {
+                                                                                      _model.isDataUploading2 = false;
+                                                                                    }
+                                                                                    if (selectedUploadedFiles.length == selectedMedia.length) {
+                                                                                      safeSetState(() {
+                                                                                        _model.uploadedLocalFile2 = selectedUploadedFiles.first;
+                                                                                      });
+                                                                                    } else {
+                                                                                      safeSetState(() {});
+                                                                                      return;
+                                                                                    }
+                                                                                  }
+
+                                                                                  _model.photoProfileFile = _model.uploadedLocalFile2;
+                                                                                  safeSetState(() {});
+                                                                                },
+                                                                              ),
+                                                                            ),
+                                                                          ],
                                                                         ),
                                                                       ),
-                                                                    ],
-                                                                  ),
+                                                                  ],
                                                                 ),
                                                               ),
                                                             ].divide(SizedBox(
@@ -2155,7 +2206,7 @@ class _EstablishmentEditPageWidgetState
                                                                           if (selectedMedia != null &&
                                                                               selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
                                                                             safeSetState(() =>
-                                                                                _model.isDataUploading2 = true);
+                                                                                _model.isDataUploading3 = true);
                                                                             var selectedUploadedFiles =
                                                                                 <FFUploadedFile>[];
 
@@ -2170,12 +2221,12 @@ class _EstablishmentEditPageWidgetState
                                                                                       ))
                                                                                   .toList();
                                                                             } finally {
-                                                                              _model.isDataUploading2 = false;
+                                                                              _model.isDataUploading3 = false;
                                                                             }
                                                                             if (selectedUploadedFiles.length ==
                                                                                 selectedMedia.length) {
                                                                               safeSetState(() {
-                                                                                _model.uploadedLocalFile2 = selectedUploadedFiles.first;
+                                                                                _model.uploadedLocalFile3 = selectedUploadedFiles.first;
                                                                               });
                                                                             } else {
                                                                               safeSetState(() {});
@@ -2184,7 +2235,7 @@ class _EstablishmentEditPageWidgetState
                                                                           }
 
                                                                           _model
-                                                                              .addToGalleryPhotos(_model.uploadedLocalFile2);
+                                                                              .addToGalleryPhotos(_model.uploadedLocalFile3);
                                                                           safeSetState(
                                                                               () {});
                                                                         },
@@ -3559,7 +3610,6 @@ class _EstablishmentEditPageWidgetState
                                 child: custom_widgets.LoadingProgressWidget(
                                   width: 30.0,
                                   height: 30.0,
-                                  color: FlutterFlowTheme.of(context).primary,
                                 ),
                               ),
                             ),

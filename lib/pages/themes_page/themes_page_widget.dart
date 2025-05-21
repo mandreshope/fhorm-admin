@@ -1044,6 +1044,8 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                           BoxDecoration(
                                                                         color: FlutterFlowTheme.of(context)
                                                                             .primaryBackground,
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(8.0),
                                                                       ),
                                                                       child:
                                                                           ClipRRect(
