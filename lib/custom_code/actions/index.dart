@@ -22,6 +22,8 @@ export 'get_categories_api_action.dart' show getCategoriesApiAction;
 export 'get_etablissements_api_action.dart' show getEtablissementsApiAction;
 export 'get_configuration_by_id_api_action.dart'
     show getConfigurationByIdApiAction;
+export 'get_etablissements_by_name_api_action.dart'
+    show getEtablissementsByNameApiAction;
 export 'get_user_by_id_api_action.dart' show getUserByIdApiAction;
 export 'get_etablissement_by_id_api_action.dart'
     show getEtablissementByIdApiAction;
