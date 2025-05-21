@@ -134,7 +134,6 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         body: Row(
           mainAxisSize: MainAxisSize.max,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -597,7 +596,13 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    if (_model.loadingState == false)
+                                    if ((_model.loadingState == false) &&
+                                        ((_model.establishmentsState?.content !=
+                                                    null &&
+                                                (_model.establishmentsState
+                                                        ?.content)!
+                                                    .isNotEmpty) ==
+                                            true))
                                       Expanded(
                                         child: Container(
                                           width: double.infinity,
@@ -617,9 +622,16 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                             ),
                                           ),
                                           child: Visibility(
-                                            visible:
-                                                _model.establishmentsState !=
-                                                    null,
+                                            visible: (_model
+                                                        .establishmentsState !=
+                                                    null) &&
+                                                ((_model.establishmentsState
+                                                                ?.content !=
+                                                            null &&
+                                                        (_model.establishmentsState
+                                                                ?.content)!
+                                                            .isNotEmpty) ==
+                                                    true),
                                             child: Builder(
                                               builder: (context) {
                                                 final establishment = _model
@@ -1274,6 +1286,46 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                               ),
                                             ),
                                           ),
+                                        ),
+                                      ),
+                                    if ((_model.loadingState == false) &&
+                                        ((_model.establishmentsState?.content !=
+                                                    null &&
+                                                (_model.establishmentsState
+                                                        ?.content)!
+                                                    .isNotEmpty) ==
+                                            false))
+                                      Container(
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(),
+                                        child: Text(
+                                          'Aucun résultat ne correspond à vos critères',
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.poppins(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                         ),
                                       ),
                                   ],
