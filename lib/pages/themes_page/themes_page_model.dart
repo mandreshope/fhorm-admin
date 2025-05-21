@@ -4,6 +4,7 @@ import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/primary_button/primary_button_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -68,8 +69,12 @@ class ThemesPageModel extends FlutterFlowModel<ThemesPageWidget> {
   late TextFieldComponentModel nomAppTextFieldComponentModel;
   // Model for DescriptionTextFieldComponent.
   late TextFieldComponentModel descriptionTextFieldComponentModel;
-  bool isDataUploading = false;
-  FFUploadedFile uploadedLocalFile =
+  bool isDataUploading1 = false;
+  FFUploadedFile uploadedLocalFile1 =
+      FFUploadedFile(bytes: Uint8List.fromList([]));
+
+  bool isDataUploading2 = false;
+  FFUploadedFile uploadedLocalFile2 =
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
