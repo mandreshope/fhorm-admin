@@ -46,7 +46,11 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (FFAppState().token != null && FFAppState().token != '') {
+        _model.loadingState = true;
+        safeSetState(() {});
         await _model.refreshEstablissements(context);
+        safeSetState(() {});
+        _model.loadingState = false;
         safeSetState(() {});
       } else {
         context.goNamed(

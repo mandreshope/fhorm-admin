@@ -93,7 +93,6 @@ class EstablishmentsPageModel
 
   /// Action blocks.
   Future refreshEstablissements(BuildContext context) async {
-    loadingState = true;
     await actions.getEtablissementsApiAction(
       (data) async {
         establishmentsState = data;
@@ -116,7 +115,6 @@ class EstablishmentsPageModel
       },
       0,
     );
-    loadingState = false;
   }
 
   @override
