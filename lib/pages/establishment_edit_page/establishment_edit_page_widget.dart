@@ -6,6 +6,7 @@ import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/numeric_field_component/numeric_field_component_widget.dart';
 import '/components/primary_button/primary_button_widget.dart';
+import '/components/secondary_button/secondary_button_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -843,207 +844,529 @@ class _EstablishmentEditPageWidgetState
                                     width: double.infinity,
                                     decoration: BoxDecoration(),
                                     alignment: AlignmentDirectional(1.0, 0.0),
-                                    child: wrapWithModel(
-                                      model: _model.primaryButtonModel,
-                                      updateCallback: () => safeSetState(() {}),
-                                      child: Builder(builder: (_) {
-                                        return DebugFlutterFlowModelContext(
-                                          rootModel: _model.rootModel,
-                                          child: PrimaryButtonWidget(
-                                            text: 'Enregistrer',
-                                            onTap: () async {
-                                              _model.isValidate = true;
-                                              if (_model.formKey.currentState ==
-                                                      null ||
-                                                  !_model.formKey.currentState!
-                                                      .validate()) {
-                                                _model.isValidate = false;
-                                              }
-                                              if (_model.isValidate == true) {
-                                                if ((_model.regionSelectedState != null) &&
-                                                    (_model.categorieSelectedState !=
-                                                        null) &&
-                                                    (_model.photoProfileFile !=
-                                                            null &&
-                                                        (_model
-                                                                .photoProfileFile
-                                                                ?.bytes
-                                                                ?.isNotEmpty ??
-                                                            false))) {
-                                                  await actions
-                                                      .updateEtablissementApiAction(
-                                                    EtablissementStruct(
-                                                      idEtablissement:
-                                                          widget!.id,
-                                                      nomEtablissement: _model
-                                                          .nomTextFieldComponentModel
-                                                          .textController
-                                                          .text,
-                                                      adresseEtablissement: _model
-                                                          .adresseTextFieldComponentModel
-                                                          .textController
-                                                          .text,
-                                                      telephoneEtablissement: _model
-                                                          .phoneTextFieldComponentModel
-                                                          .textController
-                                                          .text,
-                                                      emailEtablissement: _model
-                                                          .emailTextFieldComponentModel
-                                                          .textController
-                                                          .text,
-                                                      siteWebEtablissement: _model
-                                                          .siteTextFieldComponentModel
-                                                          .textController
-                                                          .text,
-                                                      descriptionEtablissement:
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        wrapWithModel(
+                                          model: _model.secondaryButtonModel,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: Builder(builder: (_) {
+                                            return DebugFlutterFlowModelContext(
+                                              rootModel: _model.rootModel,
+                                              child: SecondaryButtonWidget(
+                                                text: 'Annuler',
+                                                onTap: () async {
+                                                  await Future.wait([
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .nomTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .nomEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .phoneTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .telephoneEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .adresseTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .adresseEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .emailTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .emailEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .siteTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .siteWebEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .nbrChambreNumericFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .nombreChambre
+                                                                .toString();
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .latitudeNumericFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .latitudeEtablissement
+                                                                .toString();
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .longitudeNumericFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .longitudeEtablissement
+                                                                .toString();
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .ouvertureTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .ouvertureEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .descriptionTextFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .descriptionEtablissement;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model
+                                                                .nbrEtoileNumericFieldComponentModel
+                                                                .textController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .nombreEtoile
+                                                                .toString();
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model.parkingPriveBooleanFieldComponentModel
+                                                                .switchValue =
+                                                            _model
+                                                                .establishmentState!
+                                                                .parkingPrivee;
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      await actions
+                                                          .imageUrlToFFUploadedFileAction(
+                                                        _model
+                                                            .establishmentState
+                                                            ?.imageProfilEtablissement,
+                                                        (file) async {
+                                                          _model.photoProfileFile =
+                                                              file;
+                                                          safeSetState(() {});
+                                                        },
+                                                      );
+                                                    }),
+                                                    Future(() async {
+                                                      await actions
+                                                          .imagesUrlToFFUploadedFilesAction(
+                                                        _model
+                                                            .establishmentState
+                                                            ?.imagesGalerieEtablissement,
+                                                        (files) async {
+                                                          _model.galleryPhotos =
+                                                              files.toList().cast<
+                                                                  FFUploadedFile>();
+                                                          safeSetState(() {});
+                                                        },
+                                                      );
+                                                    }),
+                                                    Future(() async {
+                                                      _model.regionSelectedState =
                                                           _model
-                                                              .descriptionTextFieldComponentModel
+                                                              .establishmentState
+                                                              ?.region
+                                                              ?.id;
+                                                      _model.categorieSelectedState =
+                                                          _model
+                                                              .establishmentState
+                                                              ?.categorieEtablissement
+                                                              ?.id;
+                                                      _model.typeCuisineSelectedState =
+                                                          _model
+                                                              .establishmentState!
+                                                              .typesCuisine
+                                                              .map((e) => e.id)
+                                                              .toList()
+                                                              .cast<int>();
+                                                      _model.typeChambreSelectedState =
+                                                          _model
+                                                              .establishmentState!
+                                                              .typeChambre
+                                                              .map((e) => e.id)
+                                                              .toList()
+                                                              .cast<int>();
+                                                      _model.promotionSelectedState =
+                                                          _model
+                                                              .establishmentState!
+                                                              .promotions
+                                                              .map((e) => e.id)
+                                                              .toList()
+                                                              .cast<int>();
+                                                      safeSetState(() {});
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model.prixMenuMinTextFieldTextController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .prixMenu
+                                                                .montantMin
+                                                                .toString();
+                                                      });
+                                                      safeSetState(() {
+                                                        _model.prixMenuMaxTextFieldTextController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .prixMenu
+                                                                .montantMax
+                                                                .toString();
+                                                      });
+                                                    }),
+                                                    Future(() async {
+                                                      safeSetState(() {
+                                                        _model.prixPlatMinTextFieldTextController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .prixPlat
+                                                                .montantMin
+                                                                .toString();
+                                                      });
+                                                      safeSetState(() {
+                                                        _model.prixPlatMaxTextFieldTextController
+                                                                ?.text =
+                                                            _model
+                                                                .establishmentState!
+                                                                .prixPlat
+                                                                .montantMax
+                                                                .toString();
+                                                      });
+                                                    }),
+                                                  ]);
+                                                },
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                        wrapWithModel(
+                                          model: _model.primaryButtonModel,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: Builder(builder: (_) {
+                                            return DebugFlutterFlowModelContext(
+                                              rootModel: _model.rootModel,
+                                              child: PrimaryButtonWidget(
+                                                text: 'Enregistrer',
+                                                onTap: () async {
+                                                  _model.isValidate = true;
+                                                  if (_model.formKey
+                                                              .currentState ==
+                                                          null ||
+                                                      !_model
+                                                          .formKey.currentState!
+                                                          .validate()) {
+                                                    _model.isValidate = false;
+                                                  }
+                                                  if (_model.isValidate ==
+                                                      true) {
+                                                    if ((_model.regionSelectedState != null) &&
+                                                        (_model.categorieSelectedState !=
+                                                            null) &&
+                                                        (_model.photoProfileFile !=
+                                                                null &&
+                                                            (_model
+                                                                    .photoProfileFile
+                                                                    ?.bytes
+                                                                    ?.isNotEmpty ??
+                                                                false))) {
+                                                      await actions
+                                                          .updateEtablissementApiAction(
+                                                        EtablissementStruct(
+                                                          idEtablissement:
+                                                              widget!.id,
+                                                          nomEtablissement: _model
+                                                              .nomTextFieldComponentModel
                                                               .textController
                                                               .text,
-                                                      ouvertureEtablissement: _model
-                                                          .ouvertureTextFieldComponentModel
-                                                          .textController
-                                                          .text,
-                                                      latitudeEtablissement: functions
-                                                          .toDoubleFunction(_model
-                                                              .latitudeNumericFieldComponentModel
-                                                              .textController
-                                                              .text),
-                                                      longitudeEtablissement: functions
-                                                          .toDoubleFunction(_model
-                                                              .longitudeNumericFieldComponentModel
-                                                              .textController
-                                                              .text),
-                                                      parkingPrivee: _model
-                                                          .parkingPriveBooleanFieldComponentModel
-                                                          .switchValue,
-                                                      nombreChambre: functions
-                                                          .toIntFunction(_model
-                                                              .nbrChambreNumericFieldComponentModel
-                                                              .textController
-                                                              .text),
-                                                      nombreEtoile: functions
-                                                          .toIntFunction(_model
-                                                              .nbrEtoileNumericFieldComponentModel
-                                                              .textController
-                                                              .text),
-                                                      categorieEtablissement: functions
-                                                          .toCategorieFunction(
+                                                          adresseEtablissement:
                                                               _model
-                                                                  .categorieSelectedState),
-                                                      region: functions
-                                                          .toRegionFunction(_model
-                                                              .regionSelectedState),
-                                                      typesCuisine: functions
-                                                          .toListCuisineFunction(
+                                                                  .adresseTextFieldComponentModel
+                                                                  .textController
+                                                                  .text,
+                                                          telephoneEtablissement:
                                                               _model
-                                                                  .typeCuisineSelectedState
-                                                                  .toList()),
-                                                      typeChambre: functions
-                                                          .toListTypeChambreFunction(
+                                                                  .phoneTextFieldComponentModel
+                                                                  .textController
+                                                                  .text,
+                                                          emailEtablissement: _model
+                                                              .emailTextFieldComponentModel
+                                                              .textController
+                                                              .text,
+                                                          siteWebEtablissement:
                                                               _model
-                                                                  .typeChambreSelectedState
-                                                                  .toList()),
-                                                      prixMenu: PrixMenuStruct(
-                                                        id: _model
-                                                            .establishmentState
-                                                            ?.prixMenu
-                                                            ?.id,
-                                                        idPrixMenu: _model
-                                                            .establishmentState
-                                                            ?.prixMenu
-                                                            ?.id,
-                                                        montantMin: functions
-                                                            .toDoubleFunction(_model
-                                                                .prixMenuMinTextFieldTextController
-                                                                .text),
-                                                        montantMax: functions
-                                                            .toDoubleFunction(_model
-                                                                .prixMenuMaxTextFieldTextController
-                                                                .text),
-                                                      ),
-                                                      prixPlat: PrixPlatStruct(
-                                                        id: _model
-                                                            .establishmentState
-                                                            ?.prixPlat
-                                                            ?.id,
-                                                        idPrixPlat: _model
-                                                            .establishmentState
-                                                            ?.prixPlat
-                                                            ?.id,
-                                                        montantMin: functions
-                                                            .toDoubleFunction(_model
-                                                                .prixPlatMinTextFieldTextController
-                                                                .text),
-                                                        montantMax: functions
-                                                            .toDoubleFunction(_model
-                                                                .prixPlatMaxTextFieldTextController
-                                                                .text),
-                                                      ),
-                                                      promotions: functions
-                                                          .toListPromotionFunction(
+                                                                  .siteTextFieldComponentModel
+                                                                  .textController
+                                                                  .text,
+                                                          descriptionEtablissement:
                                                               _model
-                                                                  .promotionSelectedState
-                                                                  .toList()),
-                                                    ),
-                                                    _model.photoProfileFile,
-                                                    _model.galleryPhotos
-                                                        .toList(),
-                                                    () async {
-                                                      context.safePop();
-                                                      ScaffoldMessenger.of(
-                                                              context)
-                                                          .showSnackBar(
-                                                        SnackBar(
-                                                          content: Text(
-                                                            'Modification d\'un établissement réussi',
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .bodySmall
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodySmall
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodySmall
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .info,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
+                                                                  .descriptionTextFieldComponentModel
+                                                                  .textController
+                                                                  .text,
+                                                          ouvertureEtablissement:
+                                                              _model
+                                                                  .ouvertureTextFieldComponentModel
+                                                                  .textController
+                                                                  .text,
+                                                          latitudeEtablissement:
+                                                              functions.toDoubleFunction(_model
+                                                                  .latitudeNumericFieldComponentModel
+                                                                  .textController
+                                                                  .text),
+                                                          longitudeEtablissement:
+                                                              functions.toDoubleFunction(_model
+                                                                  .longitudeNumericFieldComponentModel
+                                                                  .textController
+                                                                  .text),
+                                                          parkingPrivee: _model
+                                                              .parkingPriveBooleanFieldComponentModel
+                                                              .switchValue,
+                                                          nombreChambre: functions
+                                                              .toIntFunction(_model
+                                                                  .nbrChambreNumericFieldComponentModel
+                                                                  .textController
+                                                                  .text),
+                                                          nombreEtoile: functions
+                                                              .toIntFunction(_model
+                                                                  .nbrEtoileNumericFieldComponentModel
+                                                                  .textController
+                                                                  .text),
+                                                          categorieEtablissement:
+                                                              functions
+                                                                  .toCategorieFunction(
+                                                                      _model
+                                                                          .categorieSelectedState),
+                                                          region: functions
+                                                              .toRegionFunction(
+                                                                  _model
+                                                                      .regionSelectedState),
+                                                          typesCuisine: functions
+                                                              .toListCuisineFunction(
+                                                                  _model
+                                                                      .typeCuisineSelectedState
+                                                                      .toList()),
+                                                          typeChambre: functions
+                                                              .toListTypeChambreFunction(
+                                                                  _model
+                                                                      .typeChambreSelectedState
+                                                                      .toList()),
+                                                          prixMenu:
+                                                              PrixMenuStruct(
+                                                            id: _model
+                                                                .establishmentState
+                                                                ?.prixMenu
+                                                                ?.id,
+                                                            idPrixMenu: _model
+                                                                .establishmentState
+                                                                ?.prixMenu
+                                                                ?.id,
+                                                            montantMin: functions
+                                                                .toDoubleFunction(
+                                                                    _model
+                                                                        .prixMenuMinTextFieldTextController
+                                                                        .text),
+                                                            montantMax: functions
+                                                                .toDoubleFunction(
+                                                                    _model
+                                                                        .prixMenuMaxTextFieldTextController
+                                                                        .text),
                                                           ),
-                                                          duration: Duration(
-                                                              milliseconds:
-                                                                  4000),
-                                                          backgroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .success,
+                                                          prixPlat:
+                                                              PrixPlatStruct(
+                                                            id: _model
+                                                                .establishmentState
+                                                                ?.prixPlat
+                                                                ?.id,
+                                                            idPrixPlat: _model
+                                                                .establishmentState
+                                                                ?.prixPlat
+                                                                ?.id,
+                                                            montantMin: functions
+                                                                .toDoubleFunction(
+                                                                    _model
+                                                                        .prixPlatMinTextFieldTextController
+                                                                        .text),
+                                                            montantMax: functions
+                                                                .toDoubleFunction(
+                                                                    _model
+                                                                        .prixPlatMaxTextFieldTextController
+                                                                        .text),
+                                                          ),
+                                                          promotions: functions
+                                                              .toListPromotionFunction(
+                                                                  _model
+                                                                      .promotionSelectedState
+                                                                      .toList()),
                                                         ),
+                                                        _model.photoProfileFile,
+                                                        _model.galleryPhotos
+                                                            .toList(),
+                                                        () async {
+                                                          context.safePop();
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                'Modification d\'un établissement réussi',
+                                                                style: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodySmall
+                                                                    .override(
+                                                                      font: GoogleFonts
+                                                                          .poppins(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .bodySmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .bodySmall
+                                                                            .fontStyle,
+                                                                      ),
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .info,
+                                                                      letterSpacing:
+                                                                          0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .success,
+                                                            ),
+                                                          );
+                                                        },
+                                                        (message) async {
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                message!,
+                                                                style: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodySmall
+                                                                    .override(
+                                                                      font: GoogleFonts
+                                                                          .poppins(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .bodySmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .bodySmall
+                                                                            .fontStyle,
+                                                                      ),
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .info,
+                                                                      letterSpacing:
+                                                                          0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .error,
+                                                            ),
+                                                          );
+                                                        },
+                                                        _model
+                                                            .typeCuisinesState,
+                                                        _model
+                                                            .typeChambresState,
+                                                        _model.promotionsState,
+                                                        widget!.id!,
                                                       );
-                                                    },
-                                                    (message) async {
+                                                    } else {
                                                       ScaffoldMessenger.of(
                                                               context)
                                                           .showSnackBar(
                                                         SnackBar(
                                                           content: Text(
-                                                            message!,
+                                                            'Veuillez remplir tous les champs obligatoires',
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .bodySmall
@@ -1083,65 +1406,16 @@ class _EstablishmentEditPageWidgetState
                                                                   .error,
                                                         ),
                                                       );
-                                                    },
-                                                    _model.typeCuisinesState,
-                                                    _model.typeChambresState,
-                                                    _model.promotionsState,
-                                                    widget!.id!,
-                                                  );
-                                                } else {
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(
-                                                    SnackBar(
-                                                      content: Text(
-                                                        'Veuillez remplir tous les champs obligatoires',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodySmall
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodySmall
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .info,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
-                                                      ),
-                                                      duration: Duration(
-                                                          milliseconds: 4000),
-                                                      backgroundColor:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .error,
-                                                    ),
-                                                  );
-                                                }
-                                              }
+                                                    }
+                                                  }
 
-                                              safeSetState(() {});
-                                            },
-                                          ),
-                                        );
-                                      }),
+                                                  safeSetState(() {});
+                                                },
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                      ].divide(SizedBox(width: 10.0)),
                                     ),
                                   ),
                                 ),

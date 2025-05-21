@@ -6,6 +6,7 @@ import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/numeric_field_component/numeric_field_component_widget.dart';
 import '/components/primary_button/primary_button_widget.dart';
+import '/components/secondary_button/secondary_button_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -266,6 +267,8 @@ class EstablishmentEditPageModel
   late BackButtonModel backButtonModel;
   // Model for NightModeButton component.
   late NightModeButtonModel nightModeButtonModel;
+  // Model for SecondaryButton component.
+  late SecondaryButtonModel secondaryButtonModel;
   // Model for PrimaryButton component.
   late PrimaryButtonModel primaryButtonModel;
   // Stores action output result for [Validate Form] action in PrimaryButton widget.
@@ -349,6 +352,7 @@ class EstablishmentEditPageModel
     navBarModel = createModel(context, () => NavBarModel());
     backButtonModel = createModel(context, () => BackButtonModel());
     nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    secondaryButtonModel = createModel(context, () => SecondaryButtonModel());
     primaryButtonModel = createModel(context, () => PrimaryButtonModel());
     nomTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
@@ -400,6 +404,7 @@ class EstablishmentEditPageModel
     navBarModel.dispose();
     backButtonModel.dispose();
     nightModeButtonModel.dispose();
+    secondaryButtonModel.dispose();
     primaryButtonModel.dispose();
     nomTextFieldComponentModel.dispose();
     phoneTextFieldComponentModel.dispose();
@@ -708,6 +713,8 @@ class EstablishmentEditPageModel
               backButtonModel?.toWidgetClassDebugData(),
           'nightModeButtonModel (NightModeButton)':
               nightModeButtonModel?.toWidgetClassDebugData(),
+          'secondaryButtonModel (SecondaryButton)':
+              secondaryButtonModel?.toWidgetClassDebugData(),
           'primaryButtonModel (PrimaryButton)':
               primaryButtonModel?.toWidgetClassDebugData(),
           'nomTextFieldComponentModel (NomTextFieldComponent)':
