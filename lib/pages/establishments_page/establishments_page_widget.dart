@@ -13,6 +13,7 @@ import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -400,6 +401,28 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                             controller: _model.textController,
                                             focusNode:
                                                 _model.textFieldFocusNode,
+                                            onChanged: (_) =>
+                                                EasyDebounce.debounce(
+                                              '_model.textController',
+                                              Duration(milliseconds: 2000),
+                                              () async {
+                                                _model.loadingState = true;
+                                                safeSetState(() {});
+                                                await actions
+                                                    .getEtablissementsByNameApiAction(
+                                                  (data) async {
+                                                    _model.establishmentsState =
+                                                        data;
+                                                    safeSetState(() {});
+                                                  },
+                                                  (message) async {},
+                                                  0,
+                                                  _model.textController.text,
+                                                );
+                                                _model.loadingState = false;
+                                                safeSetState(() {});
+                                              },
+                                            ),
                                             autofocus: false,
                                             obscureText: false,
                                             decoration: InputDecoration(

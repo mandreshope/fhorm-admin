@@ -438,7 +438,7 @@ class _ResetPasswordPageWidgetState extends State<ResetPasswordPageWidget>
                                                             .showSnackBar(
                                                           SnackBar(
                                                             content: Text(
-                                                              message!,
+                                                              'L’adresse e-mail saisie ne correspond à aucun compte. Veuillez vérifier et réessayer',
                                                               style: FlutterFlowTheme
                                                                       .of(context)
                                                                   .bodySmall
