@@ -1,7 +1,11 @@
 import '/backend/schema/structs/index.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -120,47 +124,211 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
         children: [
           Container(
             width: double.infinity,
-            height: 100.0,
+            height: 117.29,
             decoration: BoxDecoration(),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
+                  width: 115.0,
+                  height: 110.0,
                   decoration: BoxDecoration(),
-                  child: Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(16.0, 24.0, 16.0, 10.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14.0),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (FFAppState().configuration.logo == null ||
-                              FFAppState().configuration.logo == '')
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8.0),
-                              child: Image.asset(
-                                'assets/images/FHORM_LOGO1_1.png',
-                                width: 60.0,
-                                height: 60.0,
-                                fit: BoxFit.contain,
+                  child: Align(
+                    alignment: AlignmentDirectional(0.0, 0.0),
+                    child: Stack(
+                      alignment: AlignmentDirectional(0.0, 0.0),
+                      children: [
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 24.0, 0.0, 10.0),
+                          child: Container(
+                            width: 60.0,
+                            height: 60.0,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14.0),
+                            ),
+                            child: Stack(
+                              children: [
+                                if (FFAppState().configuration.logo == null ||
+                                    FFAppState().configuration.logo == '')
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    child: Image.asset(
+                                      'assets/images/FHORM_LOGO1_1.png',
+                                      width: 60.0,
+                                      height: 60.0,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                if (FFAppState().configuration.logo != null &&
+                                    FFAppState().configuration.logo != '')
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    child: Image.network(
+                                      '${FFAppState().configuration.logo}',
+                                      width: 60.0,
+                                      height: 60.0,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (_model.loadingState == false)
+                          Align(
+                            alignment: AlignmentDirectional(0.61, 0.85),
+                            child: FlutterFlowIconButton(
+                              borderRadius: 60.0,
+                              buttonSize: 30.0,
+                              fillColor: FFAppState().primaryColor,
+                              icon: Icon(
+                                Icons.edit,
+                                color: FlutterFlowTheme.of(context).info,
+                                size: 15.0,
+                              ),
+                              onPressed: () async {
+                                final selectedMedia = await selectMedia(
+                                  mediaSource: MediaSource.photoGallery,
+                                  multiImage: false,
+                                );
+                                if (selectedMedia != null &&
+                                    selectedMedia.every((m) =>
+                                        validateFileFormat(
+                                            m.storagePath, context))) {
+                                  safeSetState(
+                                      () => _model.isDataUploading = true);
+                                  var selectedUploadedFiles =
+                                      <FFUploadedFile>[];
+
+                                  try {
+                                    selectedUploadedFiles = selectedMedia
+                                        .map((m) => FFUploadedFile(
+                                              name:
+                                                  m.storagePath.split('/').last,
+                                              bytes: m.bytes,
+                                              height: m.dimensions?.height,
+                                              width: m.dimensions?.width,
+                                              blurHash: m.blurHash,
+                                            ))
+                                        .toList();
+                                  } finally {
+                                    _model.isDataUploading = false;
+                                  }
+                                  if (selectedUploadedFiles.length ==
+                                      selectedMedia.length) {
+                                    safeSetState(() {
+                                      _model.uploadedLocalFile =
+                                          selectedUploadedFiles.first;
+                                    });
+                                  } else {
+                                    safeSetState(() {});
+                                    return;
+                                  }
+                                }
+
+                                if (_model.uploadedLocalFile != null &&
+                                    (_model.uploadedLocalFile.bytes
+                                            ?.isNotEmpty ??
+                                        false)) {
+                                  _model.loadingState = true;
+                                  safeSetState(() {});
+                                  await actions.updateConfigurationApiAction(
+                                    FFAppState().configuration,
+                                    _model.uploadedLocalFile,
+                                    () async {
+                                      await actions
+                                          .getConfigurationByIdApiAction(
+                                        (data) async {
+                                          FFAppState().configuration = data;
+                                          safeSetState(() {});
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'Changement de logo réussi',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodySmall
+                                                    .override(
+                                                      font: GoogleFonts.poppins(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontStyle,
+                                                      ),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .info,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodySmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodySmall
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                              duration:
+                                                  Duration(milliseconds: 4000),
+                                              backgroundColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .success,
+                                            ),
+                                          );
+                                        },
+                                        (message) async {},
+                                        FFAppConstants.configurationId,
+                                      );
+                                    },
+                                    (message) async {},
+                                  );
+                                  _model.loadingState = false;
+                                  safeSetState(() {});
+                                }
+                              },
+                            ),
+                          ),
+                        if (_model.loadingState == true)
+                          Align(
+                            alignment: AlignmentDirectional(0.61, 0.85),
+                            child: Container(
+                              width: 35.0,
+                              height: 35.0,
+                              decoration: BoxDecoration(
+                                color: FlutterFlowTheme.of(context)
+                                    .secondaryBackground,
+                                borderRadius: BorderRadius.circular(60.0),
+                              ),
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              child: Align(
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Padding(
+                                  padding: EdgeInsets.all(6.0),
+                                  child: Container(
+                                    width: 25.0,
+                                    height: 25.0,
+                                    child: custom_widgets.LoadingProgressWidget(
+                                      width: 25.0,
+                                      height: 25.0,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          if (FFAppState().configuration.logo != null &&
-                              FFAppState().configuration.logo != '')
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8.0),
-                              child: Image.network(
-                                '${FFAppState().configuration.logo}',
-                                width: 60.0,
-                                height: 60.0,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
