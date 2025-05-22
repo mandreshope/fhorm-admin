@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'type_chambres_page_widget.dart' show TypeChambresPageWidget;
 import 'package:easy_debounce/easy_debounce.dart';
@@ -35,6 +36,14 @@ class TypeChambresPageModel extends FlutterFlowModel<TypeChambresPageWidget> {
     updateFn(typeChambresState ??= TypeChambrePageStruct());
     debugLogWidgetClass(this);
   }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -109,6 +118,16 @@ class TypeChambresPageModel extends FlutterFlowModel<TypeChambresPageWidget> {
                 'reference=QjwKGgoRdHlwZUNoYW1icmVzU3RhdGUSBXFpNmIxch4IFCoaEhgKD1R5cGVDaGFtYnJlUGFnZRIFY29jcjhQAVoRdHlwZUNoYW1icmVzU3RhdGViEFR5cGVDaGFtYnJlc1BhZ2U=',
             name: 'TypeChambrePage',
             nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgVtN2h4ZCoHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViEFR5cGVDaGFtYnJlc1BhZ2U=',
+            name: 'bool',
+            nullable: false,
           )
         },
         widgetStates: {
