@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -604,12 +605,12 @@ class _RegionsPageWidgetState extends State<RegionsPageWidget> with RouteAware {
                                           visible: _model.regionsState != null,
                                           child: Builder(
                                             builder: (context) {
-                                              final region = _model
-                                                      .regionsState?.content
-                                                      ?.map((e) => e)
-                                                      .toList()
-                                                      ?.toList() ??
-                                                  [];
+                                              final region = functions
+                                                  .sortRegionsByNameFunction(
+                                                      _model
+                                                          .regionsState!.content
+                                                          .toList())
+                                                  .toList();
                                               _model.debugGeneratorVariables[
                                                       'region${region.length > 100 ? ' (first 100)' : ''}'] =
                                                   debugSerializeParam(

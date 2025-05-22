@@ -2,6 +2,7 @@ import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/primary_button/primary_button_widget.dart';
+import '/components/secondary_button/secondary_button_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -53,6 +54,8 @@ class CategoriesEditPageModel
   late SubNavBarComponentModel subNavBarComponentModel;
   // Model for NightModeButton component.
   late NightModeButtonModel nightModeButtonModel;
+  // Model for CancelSecondaryButton.
+  late SecondaryButtonModel cancelSecondaryButtonModel;
   // Model for PrimaryButton component.
   late PrimaryButtonModel primaryButtonModel;
   // Stores action output result for [Validate Form] action in PrimaryButton widget.
@@ -71,6 +74,8 @@ class CategoriesEditPageModel
     subNavBarComponentModel =
         createModel(context, () => SubNavBarComponentModel());
     nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    cancelSecondaryButtonModel =
+        createModel(context, () => SecondaryButtonModel());
     primaryButtonModel = createModel(context, () => PrimaryButtonModel());
     nomTextFieldComponentModel =
         createModel(context, () => TextFieldComponentModel());
@@ -87,6 +92,7 @@ class CategoriesEditPageModel
     navBarModel.dispose();
     subNavBarComponentModel.dispose();
     nightModeButtonModel.dispose();
+    cancelSecondaryButtonModel.dispose();
     primaryButtonModel.dispose();
     nomTextFieldComponentModel.dispose();
     descriptionTextFieldComponentModel.dispose();
@@ -156,6 +162,8 @@ class CategoriesEditPageModel
               subNavBarComponentModel?.toWidgetClassDebugData(),
           'nightModeButtonModel (NightModeButton)':
               nightModeButtonModel?.toWidgetClassDebugData(),
+          'cancelSecondaryButtonModel (CancelSecondaryButton)':
+              cancelSecondaryButtonModel?.toWidgetClassDebugData(),
           'primaryButtonModel (PrimaryButton)':
               primaryButtonModel?.toWidgetClassDebugData(),
           'nomTextFieldComponentModel (NomTextFieldComponent)':

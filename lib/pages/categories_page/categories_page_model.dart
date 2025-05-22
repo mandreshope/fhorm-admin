@@ -12,8 +12,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'categories_page_widget.dart' show CategoriesPageWidget;
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -35,6 +37,14 @@ class CategoriesPageModel extends FlutterFlowModel<CategoriesPageWidget> {
     updateFn(categoriesState ??= CategorieEtablissementPageStruct());
     debugLogWidgetClass(this);
   }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -109,6 +119,16 @@ class CategoriesPageModel extends FlutterFlowModel<CategoriesPageWidget> {
                 'reference=QkUKGAoPY2F0ZWdvcmllc1N0YXRlEgVxaTZiMXIpCBQqJRIjChpDYXRlZ29yaWVFdGFibGlzc2VtZW50UGFnZRIFbzA2bzhQAVoPY2F0ZWdvcmllc1N0YXRlYg5DYXRlZ29yaWVzUGFnZQ==',
             name: 'CategorieEtablissementPage',
             nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=CategoriesPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgVmZjZqNyoHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViDkNhdGVnb3JpZXNQYWdl',
+            name: 'bool',
+            nullable: false,
           )
         },
         widgetStates: {
