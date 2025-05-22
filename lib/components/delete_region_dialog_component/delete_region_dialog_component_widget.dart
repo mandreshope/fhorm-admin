@@ -168,7 +168,7 @@ class _DeleteRegionDialogComponentWidgetState
                   Expanded(
                     child: FFButtonWidget(
                       onPressed: () async {
-                        await actions.deleteRoleApiAction(
+                        await actions.deleteRegionApiAction(
                           widget!.id!,
                           () async {
                             context.safePop();
@@ -206,7 +206,41 @@ class _DeleteRegionDialogComponentWidgetState
                               ),
                             );
                           },
-                          (message) async {},
+                          (message) async {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  message!,
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        font: GoogleFonts.poppins(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontStyle,
+                                        ),
+                                        color:
+                                            FlutterFlowTheme.of(context).info,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).error,
+                              ),
+                            );
+                          },
                         );
                       },
                       text: 'Oui',

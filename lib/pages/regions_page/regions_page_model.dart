@@ -12,9 +12,11 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'regions_page_widget.dart' show RegionsPageWidget;
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -35,6 +37,14 @@ class RegionsPageModel extends FlutterFlowModel<RegionsPageWidget> {
     updateFn(regionsState ??= RegionPageStruct());
     debugLogWidgetClass(this);
   }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -109,6 +119,16 @@ class RegionsPageModel extends FlutterFlowModel<RegionsPageWidget> {
                 'reference=QjIKFQoMcmVnaW9uc1N0YXRlEgVxaTZiMXIZCBQqFRITCgpSZWdpb25QYWdlEgV5MHV3NFABWgxyZWdpb25zU3RhdGViC1JlZ2lvbnNQYWdl',
             name: 'RegionPage',
             nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RegionsPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgVqeXZ1OSoHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViC1JlZ2lvbnNQYWdl',
+            name: 'bool',
+            nullable: false,
           )
         },
         widgetStates: {

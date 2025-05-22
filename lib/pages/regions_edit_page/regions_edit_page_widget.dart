@@ -2,6 +2,7 @@ import '/backend/schema/structs/index.dart';
 import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/primary_button/primary_button_widget.dart';
+import '/components/secondary_button/secondary_button_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -517,133 +518,169 @@ class _RegionsEditPageWidgetState extends State<RegionsEditPageWidget>
                                     width: double.infinity,
                                     decoration: BoxDecoration(),
                                     alignment: AlignmentDirectional(1.0, 0.0),
-                                    child: wrapWithModel(
-                                      model: _model.primaryButtonModel,
-                                      updateCallback: () => safeSetState(() {}),
-                                      child: Builder(builder: (_) {
-                                        return DebugFlutterFlowModelContext(
-                                          rootModel: _model.rootModel,
-                                          child: PrimaryButtonWidget(
-                                            text: 'Enregistrer',
-                                            onTap: () async {
-                                              _model.isValidate = true;
-                                              if (_model.formKey.currentState ==
-                                                      null ||
-                                                  !_model.formKey.currentState!
-                                                      .validate()) {
-                                                _model.isValidate = false;
-                                              }
-                                              if (_model.isValidate == true) {
-                                                await actions
-                                                    .updateRegionApiAction(
-                                                  RegionStruct(
-                                                    nomRegion: _model
-                                                        .nomTextFieldComponentModel
-                                                        .textController
-                                                        .text,
-                                                  ),
-                                                  () async {
-                                                    context.safePop();
-                                                    ScaffoldMessenger.of(
-                                                            context)
-                                                        .showSnackBar(
-                                                      SnackBar(
-                                                        content: Text(
-                                                          'Modification d\'une region réussi',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodySmall
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .info,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                        duration: Duration(
-                                                            milliseconds: 4000),
-                                                        backgroundColor:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .success,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        wrapWithModel(
+                                          model:
+                                              _model.cancelSecondaryButtonModel,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: Builder(builder: (_) {
+                                            return DebugFlutterFlowModelContext(
+                                              rootModel: _model.rootModel,
+                                              child: SecondaryButtonWidget(
+                                                text: 'Annuler',
+                                                onTap: () async {
+                                                  safeSetState(() {
+                                                    _model
+                                                            .nomTextFieldComponentModel
+                                                            .textController
+                                                            ?.text =
+                                                        _model.regionState!
+                                                            .nomRegion;
+                                                  });
+                                                },
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                        wrapWithModel(
+                                          model: _model.primaryButtonModel,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: Builder(builder: (_) {
+                                            return DebugFlutterFlowModelContext(
+                                              rootModel: _model.rootModel,
+                                              child: PrimaryButtonWidget(
+                                                text: 'Enregistrer',
+                                                onTap: () async {
+                                                  _model.isValidate = true;
+                                                  if (_model.formKey
+                                                              .currentState ==
+                                                          null ||
+                                                      !_model
+                                                          .formKey.currentState!
+                                                          .validate()) {
+                                                    _model.isValidate = false;
+                                                  }
+                                                  if (_model.isValidate ==
+                                                      true) {
+                                                    await actions
+                                                        .updateRegionApiAction(
+                                                      RegionStruct(
+                                                        nomRegion: _model
+                                                            .nomTextFieldComponentModel
+                                                            .textController
+                                                            .text,
                                                       ),
+                                                      () async {
+                                                        context.safePop();
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                            content: Text(
+                                                              'Modification d\'une region réussi',
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodySmall
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .poppins(
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .info,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                            ),
+                                                            duration: Duration(
+                                                                milliseconds:
+                                                                    4000),
+                                                            backgroundColor:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .success,
+                                                          ),
+                                                        );
+                                                      },
+                                                      (message) async {
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                            content: Text(
+                                                              message!,
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodySmall
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .poppins(
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .info,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                            ),
+                                                            duration: Duration(
+                                                                milliseconds:
+                                                                    4000),
+                                                            backgroundColor:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .error,
+                                                          ),
+                                                        );
+                                                      },
+                                                      widget!.id!,
                                                     );
-                                                  },
-                                                  (message) async {
-                                                    ScaffoldMessenger.of(
-                                                            context)
-                                                        .showSnackBar(
-                                                      SnackBar(
-                                                        content: Text(
-                                                          message!,
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodySmall
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodySmall
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .info,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodySmall
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                        duration: Duration(
-                                                            milliseconds: 4000),
-                                                        backgroundColor:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .error,
-                                                      ),
-                                                    );
-                                                  },
-                                                  widget!.id!,
-                                                );
-                                              }
+                                                  }
 
-                                              safeSetState(() {});
-                                            },
-                                          ),
-                                        );
-                                      }),
+                                                  safeSetState(() {});
+                                                },
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                      ].divide(SizedBox(width: 10.0)),
                                     ),
                                   ),
                                 ),
