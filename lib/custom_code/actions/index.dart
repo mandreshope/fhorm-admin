@@ -17,6 +17,8 @@ export 'delete_categorie_api_action.dart' show deleteCategorieApiAction;
 export 'delete_region_api_action.dart' show deleteRegionApiAction;
 export 'delete_role_api_action.dart' show deleteRoleApiAction;
 export 'dio_service.dart' show dioService;
+export 'get_categories_by_name_api_action.dart'
+    show getCategoriesByNameApiAction;
 export 'delete_user_api_action.dart' show deleteUserApiAction;
 export 'get_categories_api_action.dart' show getCategoriesApiAction;
 export 'get_etablissements_api_action.dart' show getEtablissementsApiAction;
@@ -30,17 +32,23 @@ export 'get_etablissement_by_id_api_action.dart'
 export 'get_configurations_api_action.dart' show getConfigurationsApiAction;
 export 'get_utilisateurs_api_action.dart' show getUtilisateursApiAction;
 export 'get_type_cuisines_api_action.dart' show getTypeCuisinesApiAction;
+export 'get_regions_by_name_api_action.dart' show getRegionsByNameApiAction;
 export 'get_type_chambres_by_id_api_action.dart'
     show getTypeChambresByIdApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
+export 'get_roles_by_name_api_action.dart' show getRolesByNameApiAction;
 export 'get_categorie_by_id_api_action.dart' show getCategorieByIdApiAction;
 export 'get_theme_color_by_name_switch_action.dart'
     show getThemeColorByNameSwitchAction;
 export 'get_prix_menus_api_action.dart' show getPrixMenusApiAction;
+export 'get_type_chambres_by_name_api_action.dart'
+    show getTypeChambresByNameApiAction;
 export 'get_prix_plats_api_action.dart' show getPrixPlatsApiAction;
 export 'get_region_by_id_api_action.dart' show getRegionByIdApiAction;
 export 'get_role_by_id_api_action.dart' show getRoleByIdApiAction;
 export 'get_promotions_api_action.dart' show getPromotionsApiAction;
+export 'get_utilisateurs_by_name_api_action.dart'
+    show getUtilisateursByNameApiAction;
 export 'add_etablissement_api_action.dart' show addEtablissementApiAction;
 export 'go_to_type_chambres_add_page_action.dart'
     show goToTypeChambresAddPageAction;

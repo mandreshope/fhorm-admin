@@ -34,6 +34,11 @@ List<TypeCuisineStruct>? toListCuisineFunction(List<int>? ids) {
   return ids.map((e) => TypeCuisineStruct(idTypeCuisine: e)).toList();
 }
 
+List<RegionStruct> sortRegionsByNameFunction(List<RegionStruct> data) {
+  data.sort((a, b) => a.nomRegion.compareTo(b.nomRegion));
+  return data;
+}
+
 RegionStruct? toRegionFunction(int? id) {
   if (id == null) return null;
   return RegionStruct(idRegion: id);
@@ -83,4 +88,10 @@ DateTime? dateTimeParseFunction(String? dateString) {
 
 Color makeColorTransparentFunction(Color color) {
   return color.withValues(alpha: 0.5);
+}
+
+List<EtablissementStruct> sortEtablissementsFunction(
+    List<EtablissementStruct> data) {
+  data.sort((a, b) => a.nomEtablissement.compareTo(b.nomEtablissement));
+  return data;
 }
