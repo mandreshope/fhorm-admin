@@ -12,7 +12,9 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -43,7 +45,11 @@ class _RolesPageWidgetState extends State<RolesPageWidget> with RouteAware {
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (FFAppState().token != null && FFAppState().token != '') {
+        _model.loadingState = true;
+        safeSetState(() {});
         await _model.refreshRoles(context);
+        safeSetState(() {});
+        _model.loadingState = false;
         safeSetState(() {});
       } else {
         context.goNamed(
@@ -410,6 +416,27 @@ class _RolesPageWidgetState extends State<RolesPageWidget> with RouteAware {
                                             controller: _model.textController,
                                             focusNode:
                                                 _model.textFieldFocusNode,
+                                            onChanged: (_) =>
+                                                EasyDebounce.debounce(
+                                              '_model.textController',
+                                              Duration(milliseconds: 500),
+                                              () async {
+                                                _model.loadingState = true;
+                                                safeSetState(() {});
+                                                await actions
+                                                    .getRolesByNameApiAction(
+                                                  (data) async {
+                                                    _model.rolesState = data;
+                                                    safeSetState(() {});
+                                                  },
+                                                  (message) async {},
+                                                  0,
+                                                  _model.textController.text,
+                                                );
+                                                _model.loadingState = false;
+                                                safeSetState(() {});
+                                              },
+                                            ),
                                             autofocus: false,
                                             obscureText: false,
                                             decoration: InputDecoration(
@@ -583,77 +610,78 @@ class _RolesPageWidgetState extends State<RolesPageWidget> with RouteAware {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Expanded(
-                                      child: Container(
-                                        width: double.infinity,
-                                        height:
-                                            MediaQuery.sizeOf(context).height *
-                                                1.0,
-                                        decoration: BoxDecoration(
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryBackground,
-                                          borderRadius:
-                                              BorderRadius.circular(8.0),
-                                          border: Border.all(
+                                    if ((_model.loadingState == false) &&
+                                        ((_model.rolesState?.content != null &&
+                                                (_model.rolesState?.content)!
+                                                    .isNotEmpty) ==
+                                            true))
+                                      Expanded(
+                                        child: Container(
+                                          width: double.infinity,
+                                          height: MediaQuery.sizeOf(context)
+                                                  .height *
+                                              1.0,
+                                          decoration: BoxDecoration(
                                             color: FlutterFlowTheme.of(context)
-                                                .alternate,
-                                            width: 1.0,
+                                                .secondaryBackground,
+                                            borderRadius:
+                                                BorderRadius.circular(8.0),
+                                            border: Border.all(
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .alternate,
+                                              width: 1.0,
+                                            ),
                                           ),
-                                        ),
-                                        child: Visibility(
-                                          visible: _model.rolesState != null,
-                                          child: Builder(
-                                            builder: (context) {
-                                              final role = _model
-                                                      .rolesState?.content
-                                                      ?.map((e) => e)
-                                                      .toList()
-                                                      ?.toList() ??
-                                                  [];
-                                              _model.debugGeneratorVariables[
-                                                      'role${role.length > 100 ? ' (first 100)' : ''}'] =
-                                                  debugSerializeParam(
-                                                role.take(100),
-                                                ParamType.DataStruct,
-                                                isList: true,
-                                                link:
-                                                    'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesPage',
-                                                name: 'Role',
-                                                nullable: false,
-                                              );
-                                              debugLogWidgetClass(_model);
+                                          child: Visibility(
+                                            visible: (_model.loadingState ==
+                                                    false) &&
+                                                ((_model.rolesState?.content !=
+                                                            null &&
+                                                        (_model.rolesState
+                                                                ?.content)!
+                                                            .isNotEmpty) ==
+                                                    true),
+                                            child: Builder(
+                                              builder: (context) {
+                                                final role = _model
+                                                        .rolesState?.content
+                                                        ?.map((e) => e)
+                                                        .toList()
+                                                        ?.toList() ??
+                                                    [];
+                                                _model.debugGeneratorVariables[
+                                                        'role${role.length > 100 ? ' (first 100)' : ''}'] =
+                                                    debugSerializeParam(
+                                                  role.take(100),
+                                                  ParamType.DataStruct,
+                                                  isList: true,
+                                                  link:
+                                                      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=RolesPage',
+                                                  name: 'Role',
+                                                  nullable: false,
+                                                );
+                                                debugLogWidgetClass(_model);
 
-                                              return FlutterFlowDataTable<
-                                                  RoleStruct>(
-                                                controller: _model
-                                                    .paginatedDataTableController,
-                                                data: role,
-                                                columnsBuilder:
-                                                    (onSortChanged) => [
-                                                  DataColumn2(
-                                                    label:
-                                                        DefaultTextStyle.merge(
-                                                      softWrap: true,
-                                                      child: Text(
-                                                        'Nom',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
+                                                return FlutterFlowDataTable<
+                                                    RoleStruct>(
+                                                  controller: _model
+                                                      .paginatedDataTableController,
+                                                  data: role,
+                                                  columnsBuilder:
+                                                      (onSortChanged) => [
+                                                    DataColumn2(
+                                                      label: DefaultTextStyle
+                                                          .merge(
+                                                        softWrap: true,
+                                                        child: Text(
+                                                          'Nom',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .labelLarge
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .labelLarge
@@ -663,309 +691,384 @@ class _RolesPageWidgetState extends State<RolesPageWidget> with RouteAware {
                                                                       .labelLarge
                                                                       .fontStyle,
                                                                 ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                  DataColumn2(
-                                                    label:
-                                                        DefaultTextStyle.merge(
-                                                      softWrap: true,
-                                                      child: Text(
+                                                    DataColumn2(
+                                                      label: DefaultTextStyle
+                                                          .merge(
+                                                        softWrap: true,
+                                                        child: Text(
+                                                          '',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .labelLarge
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    DataColumn2(
+                                                      label: DefaultTextStyle
+                                                          .merge(
+                                                        softWrap: true,
+                                                        child: Text(
+                                                          'Actions',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .labelLarge
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                  dataRowBuilder: (roleItem,
+                                                          roleIndex,
+                                                          selected,
+                                                          onSelectChanged) =>
+                                                      DataRow(
+                                                    color: MaterialStateProperty
+                                                        .all(
+                                                      roleIndex % 2 == 0
+                                                          ? FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondaryBackground
+                                                          : FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primaryBackground,
+                                                    ),
+                                                    cells: [
+                                                      Text(
+                                                        roleItem.nom,
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                      ),
+                                                      Text(
                                                         '',
                                                         style:
                                                             FlutterFlowTheme.of(
                                                                     context)
-                                                                .labelLarge
+                                                                .bodyMedium
                                                                 .override(
                                                                   font: GoogleFonts
                                                                       .poppins(
                                                                     fontWeight: FlutterFlowTheme.of(
                                                                             context)
-                                                                        .labelLarge
+                                                                        .bodyMedium
                                                                         .fontWeight,
                                                                     fontStyle: FlutterFlowTheme.of(
                                                                             context)
-                                                                        .labelLarge
+                                                                        .bodyMedium
                                                                         .fontStyle,
                                                                   ),
                                                                   letterSpacing:
                                                                       0.0,
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .labelLarge
+                                                                      .bodyMedium
                                                                       .fontWeight,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .labelLarge
+                                                                      .bodyMedium
                                                                       .fontStyle,
                                                                 ),
                                                       ),
-                                                    ),
-                                                  ),
-                                                  DataColumn2(
-                                                    label:
-                                                        DefaultTextStyle.merge(
-                                                      softWrap: true,
-                                                      child: Text(
-                                                        'Actions',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
+                                                      Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Builder(
+                                                            builder: (context) =>
+                                                                FlutterFlowIconButton(
+                                                              borderRadius: 8.0,
+                                                              buttonSize: 40.0,
+                                                              fillColor:
+                                                                  FlutterFlowTheme.of(
                                                                           context)
-                                                                      .labelLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                                dataRowBuilder: (roleItem,
-                                                        roleIndex,
-                                                        selected,
-                                                        onSelectChanged) =>
-                                                    DataRow(
-                                                  color:
-                                                      MaterialStateProperty.all(
-                                                    roleIndex % 2 == 0
-                                                        ? FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondaryBackground
-                                                        : FlutterFlowTheme.of(
-                                                                context)
-                                                            .primaryBackground,
-                                                  ),
-                                                  cells: [
-                                                    Text(
-                                                      roleItem.nom,
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                                      .error,
+                                                              icon: Icon(
+                                                                Icons
+                                                                    .delete_rounded,
+                                                                color: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
+                                                                    .info,
+                                                                size: 24.0,
                                                               ),
-                                                    ),
-                                                    Text(
-                                                      '',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                    ),
-                                                    Row(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Builder(
-                                                          builder: (context) =>
-                                                              FlutterFlowIconButton(
-                                                            borderRadius: 8.0,
-                                                            buttonSize: 40.0,
-                                                            fillColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .error,
-                                                            icon: Icon(
-                                                              Icons
-                                                                  .delete_rounded,
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .info,
-                                                              size: 24.0,
-                                                            ),
-                                                            onPressed:
-                                                                () async {
-                                                              await showDialog(
-                                                                context:
-                                                                    context,
-                                                                builder:
-                                                                    (dialogContext) {
-                                                                  return Dialog(
-                                                                    elevation:
-                                                                        0,
-                                                                    insetPadding:
-                                                                        EdgeInsets
-                                                                            .zero,
-                                                                    backgroundColor:
-                                                                        Colors
-                                                                            .transparent,
-                                                                    alignment: AlignmentDirectional(
-                                                                            0.0,
-                                                                            0.0)
-                                                                        .resolve(
-                                                                            Directionality.of(context)),
-                                                                    child:
-                                                                        GestureDetector(
-                                                                      onTap:
-                                                                          () {
-                                                                        FocusScope.of(dialogContext)
-                                                                            .unfocus();
-                                                                        FocusManager
-                                                                            .instance
-                                                                            .primaryFocus
-                                                                            ?.unfocus();
-                                                                      },
+                                                              onPressed:
+                                                                  () async {
+                                                                await showDialog(
+                                                                  context:
+                                                                      context,
+                                                                  builder:
+                                                                      (dialogContext) {
+                                                                    return Dialog(
+                                                                      elevation:
+                                                                          0,
+                                                                      insetPadding:
+                                                                          EdgeInsets
+                                                                              .zero,
+                                                                      backgroundColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      alignment: AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0)
+                                                                          .resolve(
+                                                                              Directionality.of(context)),
                                                                       child:
-                                                                          Container(
-                                                                        width:
-                                                                            200.0,
+                                                                          GestureDetector(
+                                                                        onTap:
+                                                                            () {
+                                                                          FocusScope.of(dialogContext)
+                                                                              .unfocus();
+                                                                          FocusManager
+                                                                              .instance
+                                                                              .primaryFocus
+                                                                              ?.unfocus();
+                                                                        },
                                                                         child:
-                                                                            DeleteRoleDialogComponentWidget(
-                                                                          id: roleItem
-                                                                              .id,
-                                                                          name:
-                                                                              roleItem.nom,
+                                                                            Container(
+                                                                          width:
+                                                                              200.0,
+                                                                          child:
+                                                                              DeleteRoleDialogComponentWidget(
+                                                                            id: roleItem.id,
+                                                                            name:
+                                                                                roleItem.nom,
+                                                                          ),
                                                                         ),
                                                                       ),
-                                                                    ),
-                                                                  );
-                                                                },
-                                                              );
+                                                                    );
+                                                                  },
+                                                                );
 
-                                                              await _model
-                                                                  .refreshRoles(
-                                                                      context);
-                                                              safeSetState(
-                                                                  () {});
-                                                            },
+                                                                await _model
+                                                                    .refreshRoles(
+                                                                        context);
+                                                                safeSetState(
+                                                                    () {});
+                                                              },
+                                                            ),
                                                           ),
-                                                        ),
-                                                        wrapWithModel(
-                                                          model: _model
-                                                              .editPrimaryButtonModels
-                                                              .getModel(
-                                                            roleItem.id
-                                                                .toString(),
-                                                            roleIndex,
-                                                          ),
-                                                          updateCallback: () =>
-                                                              safeSetState(
-                                                                  () {}),
-                                                          child: Builder(
-                                                              builder: (_) {
-                                                            return DebugFlutterFlowModelContext(
-                                                              rootModel: _model
-                                                                  .rootModel,
-                                                              child:
-                                                                  EditPrimaryButtonWidget(
-                                                                key: Key(
-                                                                  'Keyiiu_${roleItem.id.toString()}',
+                                                          wrapWithModel(
+                                                            model: _model
+                                                                .editPrimaryButtonModels
+                                                                .getModel(
+                                                              roleItem.id
+                                                                  .toString(),
+                                                              roleIndex,
+                                                            ),
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    EditPrimaryButtonWidget(
+                                                                  key: Key(
+                                                                    'Keyiiu_${roleItem.id.toString()}',
+                                                                  ),
+                                                                  onTap:
+                                                                      () async {
+                                                                    await actions
+                                                                        .goToRoleEditPageAction(
+                                                                      context,
+                                                                      roleItem
+                                                                          .id,
+                                                                    );
+                                                                    await _model
+                                                                        .refreshRoles(
+                                                                            context);
+                                                                    safeSetState(
+                                                                        () {});
+                                                                  },
                                                                 ),
-                                                                onTap:
-                                                                    () async {
-                                                                  await actions
-                                                                      .goToRoleEditPageAction(
-                                                                    context,
-                                                                    roleItem.id,
-                                                                  );
-                                                                  await _model
-                                                                      .refreshRoles(
-                                                                          context);
-                                                                  safeSetState(
-                                                                      () {});
-                                                                },
-                                                              ),
-                                                            );
-                                                          }),
-                                                        ),
-                                                      ].divide(SizedBox(
-                                                          width: 10.0)),
-                                                    ),
-                                                  ]
-                                                      .map((c) => DataCell(c))
-                                                      .toList(),
-                                                ),
-                                                paginated: false,
-                                                selectable: false,
-                                                headingRowHeight: 56.0,
-                                                dataRowHeight: 48.0,
-                                                columnSpacing: 20.0,
-                                                headingRowColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                borderRadius:
-                                                    BorderRadius.circular(8.0),
-                                                addHorizontalDivider: true,
-                                                addTopAndBottomDivider: false,
-                                                hideDefaultHorizontalDivider:
-                                                    true,
-                                                horizontalDividerColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
-                                                horizontalDividerThickness: 1.0,
-                                                addVerticalDivider: false,
-                                              );
-                                            },
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ].divide(SizedBox(
+                                                            width: 10.0)),
+                                                      ),
+                                                    ]
+                                                        .map((c) => DataCell(c))
+                                                        .toList(),
+                                                  ),
+                                                  paginated: false,
+                                                  selectable: false,
+                                                  headingRowHeight: 56.0,
+                                                  dataRowHeight: 48.0,
+                                                  columnSpacing: 20.0,
+                                                  headingRowColor:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .primaryBackground,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.0),
+                                                  addHorizontalDivider: true,
+                                                  addTopAndBottomDivider: false,
+                                                  hideDefaultHorizontalDivider:
+                                                      true,
+                                                  horizontalDividerColor:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .secondaryBackground,
+                                                  horizontalDividerThickness:
+                                                      1.0,
+                                                  addVerticalDivider: false,
+                                                );
+                                              },
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
+                                    if (_model.loadingState == true)
+                                      Expanded(
+                                        child: Align(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          child: Container(
+                                            decoration: BoxDecoration(),
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Container(
+                                              width: 30.0,
+                                              height: 30.0,
+                                              child: custom_widgets
+                                                  .LoadingProgressWidget(
+                                                width: 30.0,
+                                                height: 30.0,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primary,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    if ((_model.loadingState == false) &&
+                                        ((_model.rolesState?.content != null &&
+                                                (_model.rolesState?.content)!
+                                                    .isNotEmpty) ==
+                                            false))
+                                      Container(
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(),
+                                        child: Text(
+                                          'Aucun résultat ne correspond à vos critères',
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.poppins(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),

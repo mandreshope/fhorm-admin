@@ -420,7 +420,7 @@ class _CategoriesPageWidgetState extends State<CategoriesPageWidget>
                                             onChanged: (_) =>
                                                 EasyDebounce.debounce(
                                               '_model.textController',
-                                              Duration(milliseconds: 2000),
+                                              Duration(milliseconds: 500),
                                               () async {
                                                 _model.loadingState = true;
                                                 safeSetState(() {});

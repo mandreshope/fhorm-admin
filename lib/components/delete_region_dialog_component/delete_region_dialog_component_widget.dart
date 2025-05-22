@@ -207,6 +207,7 @@ class _DeleteRegionDialogComponentWidgetState
                             );
                           },
                           (message) async {
+                            context.safePop();
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
