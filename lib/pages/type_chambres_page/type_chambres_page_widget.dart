@@ -13,6 +13,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -411,6 +412,12 @@ class _TypeChambresPageWidgetState extends State<TypeChambresPageWidget>
                                             controller: _model.textController,
                                             focusNode:
                                                 _model.textFieldFocusNode,
+                                            onChanged: (_) =>
+                                                EasyDebounce.debounce(
+                                              '_model.textController',
+                                              Duration(milliseconds: 500),
+                                              () => safeSetState(() {}),
+                                            ),
                                             autofocus: false,
                                             obscureText: false,
                                             decoration: InputDecoration(
