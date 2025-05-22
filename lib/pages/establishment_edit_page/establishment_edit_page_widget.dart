@@ -2713,28 +2713,22 @@ class _EstablishmentEditPageWidgetState
                                                                     selectedValue:
                                                                         _model
                                                                             .regionSelectedState,
-                                                                    options: _model
-                                                                        .regionsState!
-                                                                        .content
-                                                                        .map((e) => e
-                                                                            .id)
-                                                                        .toList()
-                                                                        .sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
-                                                                    optionLabels: _model
-                                                                        .regionsState
-                                                                        ?.content
-                                                                        ?.map((e) => e
-                                                                            .nomRegion)
-                                                                        .toList()
-                                                                        ?.sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                    options: functions
+                                                                        .sortRegionsByNameFunction(_model
+                                                                            .regionsState!
+                                                                            .content
+                                                                            .toList())
+                                                                        .map((e) =>
+                                                                            e.id)
+                                                                        .toList(),
+                                                                    optionLabels: functions
+                                                                        .sortRegionsByNameFunction(_model
+                                                                            .regionsState!
+                                                                            .content
+                                                                            .toList())
+                                                                        .map((e) =>
+                                                                            e.nomRegion)
+                                                                        .toList(),
                                                                     onChanged:
                                                                         (value) async {
                                                                       _model.regionSelectedState =
@@ -2838,28 +2832,22 @@ class _EstablishmentEditPageWidgetState
                                                                     selectedValue:
                                                                         _model
                                                                             .categorieSelectedState,
-                                                                    options: _model
-                                                                        .categoriesState!
-                                                                        .content
-                                                                        .map((e) => e
-                                                                            .id)
-                                                                        .toList()
-                                                                        .sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
-                                                                    optionLabels: _model
-                                                                        .categoriesState
-                                                                        ?.content
-                                                                        ?.map((e) => e
-                                                                            .nomCategorie)
-                                                                        .toList()
-                                                                        ?.sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                    options: functions
+                                                                        .sortCategoriesByNameFunction(_model
+                                                                            .categoriesState!
+                                                                            .content
+                                                                            .toList())
+                                                                        .map((e) =>
+                                                                            e.id)
+                                                                        .toList(),
+                                                                    optionLabels: functions
+                                                                        .sortCategoriesByNameFunction(_model
+                                                                            .categoriesState!
+                                                                            .content
+                                                                            .toList())
+                                                                        .map((e) =>
+                                                                            e.nomCategorie)
+                                                                        .toList(),
                                                                     onChanged:
                                                                         (value) async {
                                                                       _model.categorieSelectedState =
@@ -2963,25 +2951,15 @@ class _EstablishmentEditPageWidgetState
                                                                     options: _model
                                                                         .typeCuisinesState!
                                                                         .content
-                                                                        .map((e) => e
-                                                                            .id)
-                                                                        .toList()
-                                                                        .sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                        .map((e) =>
+                                                                            e.id)
+                                                                        .toList(),
                                                                     optionLabels: _model
                                                                         .typeCuisinesState
                                                                         ?.content
-                                                                        ?.map((e) => e
-                                                                            .nomTypeCuisine)
-                                                                        .toList()
-                                                                        ?.sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                        ?.map((e) =>
+                                                                            e.nomTypeCuisine)
+                                                                        .toList(),
                                                                     selectedValue:
                                                                         _model
                                                                             .typeCuisineSelectedState,
@@ -3090,25 +3068,15 @@ class _EstablishmentEditPageWidgetState
                                                                     options: _model
                                                                         .typeChambresState!
                                                                         .content
-                                                                        .map((e) => e
-                                                                            .id)
-                                                                        .toList()
-                                                                        .sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                        .map((e) =>
+                                                                            e.id)
+                                                                        .toList(),
                                                                     optionLabels: _model
                                                                         .typeChambresState
                                                                         ?.content
-                                                                        ?.map((e) => e
-                                                                            .nomTypeChambre)
-                                                                        .toList()
-                                                                        ?.sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                        ?.map((e) =>
+                                                                            e.nomTypeChambre)
+                                                                        .toList(),
                                                                     selectedValue:
                                                                         _model
                                                                             .typeChambreSelectedState,
@@ -3817,25 +3785,15 @@ class _EstablishmentEditPageWidgetState
                                                                     options: _model
                                                                         .promotionsState!
                                                                         .content
-                                                                        .map((e) => e
-                                                                            .id)
-                                                                        .toList()
-                                                                        .sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                        .map((e) =>
+                                                                            e.id)
+                                                                        .toList(),
                                                                     optionLabels: _model
                                                                         .promotionsState
                                                                         ?.content
-                                                                        ?.map((e) => e
-                                                                            .nomPromotion)
-                                                                        .toList()
-                                                                        ?.sortedList(
-                                                                            keyOf: (e) =>
-                                                                                e,
-                                                                            desc:
-                                                                                false),
+                                                                        ?.map((e) =>
+                                                                            e.nomPromotion)
+                                                                        .toList(),
                                                                     selectedValue:
                                                                         _model
                                                                             .promotionSelectedState,

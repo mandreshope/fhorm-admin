@@ -39,6 +39,12 @@ List<RegionStruct> sortRegionsByNameFunction(List<RegionStruct> data) {
   return data;
 }
 
+List<CategorieEtablissementStruct> sortCategoriesByNameFunction(
+    List<CategorieEtablissementStruct> data) {
+  data.sort((a, b) => a.nomCategorie.compareTo(b.nomCategorie));
+  return data;
+}
+
 RegionStruct? toRegionFunction(int? id) {
   if (id == null) return null;
   return RegionStruct(idRegion: id);
