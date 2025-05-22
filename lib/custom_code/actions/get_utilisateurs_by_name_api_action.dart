@@ -33,7 +33,8 @@ Future getUtilisateursByNameApiAction(
     params.removeWhere((key, value) => value == null);
 
     final res = await DioService.instance.get(
-      path: '/api/v2/${FFAppConstants.utilisateursEndpoint}',
+      path:
+          '/api/v2/${FFAppConstants.utilisateursEndpoint}/search/searchUtilisateur',
       queryParameters: params,
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {

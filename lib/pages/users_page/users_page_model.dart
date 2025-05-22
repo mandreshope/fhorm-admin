@@ -12,8 +12,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'users_page_widget.dart' show UsersPageWidget;
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -34,6 +36,14 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
     updateFn(utilisateursState ??= UtilisateurPageStruct());
     debugLogWidgetClass(this);
   }
+
+  bool _loadingState = false;
+  set loadingState(bool value) {
+    _loadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get loadingState => _loadingState;
 
   ///  State fields for stateful widgets in this page.
 
@@ -108,6 +118,16 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
                 'reference=QjwKGgoRdXRpbGlzYXRldXJzU3RhdGUSBXFpNmIxch4IFCoaEhgKD1V0aWxpc2F0ZXVyUGFnZRIFNW54ODhQAVoRdXRpbGlzYXRldXJzU3RhdGViCVVzZXJzUGFnZQ==',
             name: 'UtilisateurPage',
             nullable: true,
+          ),
+          'loadingState': debugSerializeParam(
+            loadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=UsersPage',
+            searchReference:
+                'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgU5aG41YSoHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViCVVzZXJzUGFnZQ==',
+            name: 'bool',
+            nullable: false,
           )
         },
         widgetStates: {
