@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +46,11 @@ class _TypeChambresPageWidgetState extends State<TypeChambresPageWidget>
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (FFAppState().token != null && FFAppState().token != '') {
+        _model.loadingState = true;
+        safeSetState(() {});
         await _model.refreshTypeChambres(context);
+        safeSetState(() {});
+        _model.loadingState = false;
         safeSetState(() {});
       } else {
         context.goNamed(
@@ -416,7 +421,23 @@ class _TypeChambresPageWidgetState extends State<TypeChambresPageWidget>
                                                 EasyDebounce.debounce(
                                               '_model.textController',
                                               Duration(milliseconds: 500),
-                                              () => safeSetState(() {}),
+                                              () async {
+                                                _model.loadingState = true;
+                                                safeSetState(() {});
+                                                await actions
+                                                    .getTypeChambresByNameApiAction(
+                                                  (data) async {
+                                                    _model.typeChambresState =
+                                                        data;
+                                                    safeSetState(() {});
+                                                  },
+                                                  (message) async {},
+                                                  0,
+                                                  _model.textController.text,
+                                                );
+                                                _model.loadingState = false;
+                                                safeSetState(() {});
+                                              },
                                             ),
                                             autofocus: false,
                                             obscureText: false,
@@ -592,222 +613,214 @@ class _TypeChambresPageWidgetState extends State<TypeChambresPageWidget>
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Expanded(
-                                      child: Container(
-                                        width: double.infinity,
-                                        height:
-                                            MediaQuery.sizeOf(context).height *
-                                                1.0,
-                                        decoration: BoxDecoration(
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryBackground,
-                                          borderRadius:
-                                              BorderRadius.circular(8.0),
-                                          border: Border.all(
+                                    if ((_model.loadingState == false) &&
+                                        ((_model.typeChambresState?.content !=
+                                                    null &&
+                                                (_model.typeChambresState
+                                                        ?.content)!
+                                                    .isNotEmpty) ==
+                                            true))
+                                      Expanded(
+                                        child: Container(
+                                          width: double.infinity,
+                                          height: MediaQuery.sizeOf(context)
+                                                  .height *
+                                              1.0,
+                                          decoration: BoxDecoration(
                                             color: FlutterFlowTheme.of(context)
-                                                .alternate,
-                                            width: 1.0,
+                                                .secondaryBackground,
+                                            borderRadius:
+                                                BorderRadius.circular(8.0),
+                                            border: Border.all(
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .alternate,
+                                              width: 1.0,
+                                            ),
                                           ),
-                                        ),
-                                        child: Visibility(
-                                          visible:
-                                              _model.typeChambresState != null,
-                                          child: Builder(
-                                            builder: (context) {
-                                              final typeChambre = _model
-                                                      .typeChambresState
-                                                      ?.content
-                                                      ?.map((e) => e)
-                                                      .toList()
-                                                      ?.toList() ??
-                                                  [];
-                                              _model.debugGeneratorVariables[
-                                                      'typeChambre${typeChambre.length > 100 ? ' (first 100)' : ''}'] =
-                                                  debugSerializeParam(
-                                                typeChambre.take(100),
-                                                ParamType.DataStruct,
-                                                isList: true,
-                                                link:
-                                                    'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresPage',
-                                                name: 'TypeChambre',
-                                                nullable: false,
-                                              );
-                                              debugLogWidgetClass(_model);
+                                          child: Visibility(
+                                            visible: (_model.loadingState ==
+                                                    false) &&
+                                                ((_model.typeChambresState
+                                                                ?.content !=
+                                                            null &&
+                                                        (_model.typeChambresState
+                                                                ?.content)!
+                                                            .isNotEmpty) ==
+                                                    true),
+                                            child: Builder(
+                                              builder: (context) {
+                                                final typeChambre = _model
+                                                        .typeChambresState
+                                                        ?.content
+                                                        ?.map((e) => e)
+                                                        .toList()
+                                                        ?.toList() ??
+                                                    [];
+                                                _model.debugGeneratorVariables[
+                                                        'typeChambre${typeChambre.length > 100 ? ' (first 100)' : ''}'] =
+                                                    debugSerializeParam(
+                                                  typeChambre.take(100),
+                                                  ParamType.DataStruct,
+                                                  isList: true,
+                                                  link:
+                                                      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeChambresPage',
+                                                  name: 'TypeChambre',
+                                                  nullable: false,
+                                                );
+                                                debugLogWidgetClass(_model);
 
-                                              return FlutterFlowDataTable<
-                                                  TypeChambreStruct>(
-                                                controller: _model
-                                                    .paginatedDataTableController,
-                                                data: typeChambre,
-                                                columnsBuilder:
-                                                    (onSortChanged) => [
-                                                  DataColumn2(
-                                                    label:
-                                                        DefaultTextStyle.merge(
-                                                      softWrap: true,
-                                                      child: Text(
-                                                        'Nom',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  DataColumn2(
-                                                    label:
-                                                        DefaultTextStyle.merge(
-                                                      softWrap: true,
-                                                      child: Text(
-                                                        'Description',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  DataColumn2(
-                                                    label:
-                                                        DefaultTextStyle.merge(
-                                                      softWrap: true,
-                                                      child: Text(
-                                                        'Actions',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelLarge
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                                dataRowBuilder:
-                                                    (typeChambreItem,
-                                                            typeChambreIndex,
-                                                            selected,
-                                                            onSelectChanged) =>
-                                                        DataRow(
-                                                  color:
-                                                      MaterialStateProperty.all(
-                                                    typeChambreIndex % 2 == 0
-                                                        ? FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondaryBackground
-                                                        : FlutterFlowTheme.of(
-                                                                context)
-                                                            .primaryBackground,
-                                                  ),
-                                                  cells: [
-                                                    Text(
-                                                      typeChambreItem
-                                                          .nomTypeChambre,
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
+                                                return FlutterFlowDataTable<
+                                                    TypeChambreStruct>(
+                                                  controller: _model
+                                                      .paginatedDataTableController,
+                                                  data: typeChambre,
+                                                  columnsBuilder:
+                                                      (onSortChanged) => [
+                                                    DataColumn2(
+                                                      label: DefaultTextStyle
+                                                          .merge(
+                                                        softWrap: true,
+                                                        child: Text(
+                                                          'Nom',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .labelLarge
                                                               .override(
                                                                 font: GoogleFonts
                                                                     .poppins(
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .bodyMedium
+                                                                      .labelLarge
                                                                       .fontWeight,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .bodyMedium
+                                                                      .labelLarge
                                                                       .fontStyle,
                                                                 ),
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
+                                                                    .labelLarge
                                                                     .fontWeight,
                                                                 fontStyle: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
+                                                                    .labelLarge
                                                                     .fontStyle,
                                                               ),
+                                                        ),
+                                                      ),
                                                     ),
-                                                    Text(
-                                                      typeChambreItem
-                                                          .descriptionTypeChambre,
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
+                                                    DataColumn2(
+                                                      label: DefaultTextStyle
+                                                          .merge(
+                                                        softWrap: true,
+                                                        child: Text(
+                                                          'Description',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .labelLarge
                                                               .override(
                                                                 font: GoogleFonts
                                                                     .poppins(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    DataColumn2(
+                                                      label: DefaultTextStyle
+                                                          .merge(
+                                                        softWrap: true,
+                                                        child: Text(
+                                                          'Actions',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .labelLarge
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelLarge
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                  dataRowBuilder:
+                                                      (typeChambreItem,
+                                                              typeChambreIndex,
+                                                              selected,
+                                                              onSelectChanged) =>
+                                                          DataRow(
+                                                    color: MaterialStateProperty
+                                                        .all(
+                                                      typeChambreIndex % 2 == 0
+                                                          ? FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondaryBackground
+                                                          : FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primaryBackground,
+                                                    ),
+                                                    cells: [
+                                                      Text(
+                                                        typeChambreItem
+                                                            .nomTypeChambre,
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  letterSpacing:
+                                                                      0.0,
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
@@ -817,168 +830,255 @@ class _TypeChambresPageWidgetState extends State<TypeChambresPageWidget>
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                                 ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                      ),
+                                                      Text(
+                                                        typeChambreItem
+                                                            .descriptionTypeChambre,
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .poppins(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                      ),
+                                                      Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Builder(
+                                                            builder: (context) =>
+                                                                FlutterFlowIconButton(
+                                                              borderRadius: 8.0,
+                                                              buttonSize: 40.0,
+                                                              fillColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .error,
+                                                              icon: Icon(
+                                                                Icons
+                                                                    .delete_rounded,
+                                                                color: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
+                                                                    .info,
+                                                                size: 24.0,
                                                               ),
-                                                    ),
-                                                    Row(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Builder(
-                                                          builder: (context) =>
-                                                              FlutterFlowIconButton(
-                                                            borderRadius: 8.0,
-                                                            buttonSize: 40.0,
-                                                            fillColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .error,
-                                                            icon: Icon(
-                                                              Icons
-                                                                  .delete_rounded,
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .info,
-                                                              size: 24.0,
-                                                            ),
-                                                            onPressed:
-                                                                () async {
-                                                              await showDialog(
-                                                                context:
-                                                                    context,
-                                                                builder:
-                                                                    (dialogContext) {
-                                                                  return Dialog(
-                                                                    elevation:
-                                                                        0,
-                                                                    insetPadding:
-                                                                        EdgeInsets
-                                                                            .zero,
-                                                                    backgroundColor:
-                                                                        Colors
-                                                                            .transparent,
-                                                                    alignment: AlignmentDirectional(
-                                                                            0.0,
-                                                                            0.0)
-                                                                        .resolve(
-                                                                            Directionality.of(context)),
-                                                                    child:
-                                                                        GestureDetector(
-                                                                      onTap:
-                                                                          () {
-                                                                        FocusScope.of(dialogContext)
-                                                                            .unfocus();
-                                                                        FocusManager
-                                                                            .instance
-                                                                            .primaryFocus
-                                                                            ?.unfocus();
-                                                                      },
+                                                              onPressed:
+                                                                  () async {
+                                                                await showDialog(
+                                                                  context:
+                                                                      context,
+                                                                  builder:
+                                                                      (dialogContext) {
+                                                                    return Dialog(
+                                                                      elevation:
+                                                                          0,
+                                                                      insetPadding:
+                                                                          EdgeInsets
+                                                                              .zero,
+                                                                      backgroundColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      alignment: AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0)
+                                                                          .resolve(
+                                                                              Directionality.of(context)),
                                                                       child:
-                                                                          Container(
-                                                                        width:
-                                                                            200.0,
+                                                                          GestureDetector(
+                                                                        onTap:
+                                                                            () {
+                                                                          FocusScope.of(dialogContext)
+                                                                              .unfocus();
+                                                                          FocusManager
+                                                                              .instance
+                                                                              .primaryFocus
+                                                                              ?.unfocus();
+                                                                        },
                                                                         child:
-                                                                            DeleteTypeChambreDialogComponentWidget(
-                                                                          id: typeChambreItem
-                                                                              .id,
+                                                                            Container(
+                                                                          width:
+                                                                              200.0,
+                                                                          child:
+                                                                              DeleteTypeChambreDialogComponentWidget(
+                                                                            id: typeChambreItem.id,
+                                                                          ),
                                                                         ),
                                                                       ),
-                                                                    ),
-                                                                  );
-                                                                },
-                                                              );
+                                                                    );
+                                                                  },
+                                                                );
 
-                                                              await _model
-                                                                  .refreshTypeChambres(
-                                                                      context);
-                                                              safeSetState(
-                                                                  () {});
-                                                            },
+                                                                await _model
+                                                                    .refreshTypeChambres(
+                                                                        context);
+                                                                safeSetState(
+                                                                    () {});
+                                                              },
+                                                            ),
                                                           ),
-                                                        ),
-                                                        wrapWithModel(
-                                                          model: _model
-                                                              .editPrimaryButtonModels
-                                                              .getModel(
-                                                            typeChambreItem.id
-                                                                .toString(),
-                                                            typeChambreIndex,
-                                                          ),
-                                                          updateCallback: () =>
-                                                              safeSetState(
-                                                                  () {}),
-                                                          child: Builder(
-                                                              builder: (_) {
-                                                            return DebugFlutterFlowModelContext(
-                                                              rootModel: _model
-                                                                  .rootModel,
-                                                              child:
-                                                                  EditPrimaryButtonWidget(
-                                                                key: Key(
-                                                                  'Key63j_${typeChambreItem.id.toString()}',
+                                                          wrapWithModel(
+                                                            model: _model
+                                                                .editPrimaryButtonModels
+                                                                .getModel(
+                                                              typeChambreItem.id
+                                                                  .toString(),
+                                                              typeChambreIndex,
+                                                            ),
+                                                            updateCallback: () =>
+                                                                safeSetState(
+                                                                    () {}),
+                                                            child: Builder(
+                                                                builder: (_) {
+                                                              return DebugFlutterFlowModelContext(
+                                                                rootModel: _model
+                                                                    .rootModel,
+                                                                child:
+                                                                    EditPrimaryButtonWidget(
+                                                                  key: Key(
+                                                                    'Key63j_${typeChambreItem.id.toString()}',
+                                                                  ),
+                                                                  onTap:
+                                                                      () async {
+                                                                    await actions
+                                                                        .goToTypeChambresEditPageAction(
+                                                                      context,
+                                                                      typeChambreItem
+                                                                          .id,
+                                                                    );
+                                                                    await _model
+                                                                        .refreshTypeChambres(
+                                                                            context);
+                                                                    safeSetState(
+                                                                        () {});
+                                                                  },
                                                                 ),
-                                                                onTap:
-                                                                    () async {
-                                                                  await actions
-                                                                      .goToTypeChambresEditPageAction(
-                                                                    context,
-                                                                    typeChambreItem
-                                                                        .id,
-                                                                  );
-                                                                  await _model
-                                                                      .refreshTypeChambres(
-                                                                          context);
-                                                                  safeSetState(
-                                                                      () {});
-                                                                },
-                                                              ),
-                                                            );
-                                                          }),
-                                                        ),
-                                                      ].divide(SizedBox(
-                                                          width: 10.0)),
-                                                    ),
-                                                  ]
-                                                      .map((c) => DataCell(c))
-                                                      .toList(),
-                                                ),
-                                                paginated: false,
-                                                selectable: false,
-                                                headingRowHeight: 56.0,
-                                                dataRowHeight: 48.0,
-                                                columnSpacing: 20.0,
-                                                headingRowColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                borderRadius:
-                                                    BorderRadius.circular(8.0),
-                                                addHorizontalDivider: true,
-                                                addTopAndBottomDivider: false,
-                                                hideDefaultHorizontalDivider:
-                                                    true,
-                                                horizontalDividerColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
-                                                horizontalDividerThickness: 1.0,
-                                                addVerticalDivider: false,
-                                              );
-                                            },
+                                                              );
+                                                            }),
+                                                          ),
+                                                        ].divide(SizedBox(
+                                                            width: 10.0)),
+                                                      ),
+                                                    ]
+                                                        .map((c) => DataCell(c))
+                                                        .toList(),
+                                                  ),
+                                                  paginated: false,
+                                                  selectable: false,
+                                                  headingRowHeight: 56.0,
+                                                  dataRowHeight: 48.0,
+                                                  columnSpacing: 20.0,
+                                                  headingRowColor:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .primaryBackground,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.0),
+                                                  addHorizontalDivider: true,
+                                                  addTopAndBottomDivider: false,
+                                                  hideDefaultHorizontalDivider:
+                                                      true,
+                                                  horizontalDividerColor:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .secondaryBackground,
+                                                  horizontalDividerThickness:
+                                                      1.0,
+                                                  addVerticalDivider: false,
+                                                );
+                                              },
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
+                                    if (_model.loadingState == true)
+                                      Expanded(
+                                        child: Align(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          child: Container(
+                                            decoration: BoxDecoration(),
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Container(
+                                              width: 30.0,
+                                              height: 30.0,
+                                              child: custom_widgets
+                                                  .LoadingProgressWidget(
+                                                width: 30.0,
+                                                height: 30.0,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primary,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    if ((_model.loadingState == false) &&
+                                        ((_model.typeChambresState?.content !=
+                                                    null &&
+                                                (_model.typeChambresState
+                                                        ?.content)!
+                                                    .isNotEmpty) ==
+                                            false))
+                                      Container(
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(),
+                                        child: Text(
+                                          'Aucun résultat ne correspond à vos critères',
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.poppins(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),
