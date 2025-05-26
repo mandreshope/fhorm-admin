@@ -150,27 +150,20 @@ class _AlertDialogComponentWidgetState extends State<AlertDialogComponentWidget>
                 mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
-                    child: InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        Navigator.pop(context);
-                      },
-                      child: wrapWithModel(
-                        model: _model.primaryButtonModel,
-                        updateCallback: () => safeSetState(() {}),
-                        child: Builder(builder: (_) {
-                          return DebugFlutterFlowModelContext(
-                            rootModel: _model.rootModel,
-                            child: PrimaryButtonWidget(
-                              text: 'OK',
-                              onTap: () async {},
-                            ),
-                          );
-                        }),
-                      ),
+                    child: wrapWithModel(
+                      model: _model.primaryButtonModel,
+                      updateCallback: () => safeSetState(() {}),
+                      child: Builder(builder: (_) {
+                        return DebugFlutterFlowModelContext(
+                          rootModel: _model.rootModel,
+                          child: PrimaryButtonWidget(
+                            text: 'OK',
+                            onTap: () async {
+                              Navigator.pop(context);
+                            },
+                          ),
+                        );
+                      }),
                     ),
                   ),
                 ].divide(SizedBox(width: 5.0)),
