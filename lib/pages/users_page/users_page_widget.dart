@@ -13,6 +13,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
@@ -1029,8 +1030,11 @@ class _UsersPageWidgetState extends State<UsersPageWidget> with RouteAware {
                                                                 ),
                                                       ),
                                                       Text(
-                                                        utilisateurItem
-                                                            .dateNaissance,
+                                                        dateTimeFormat(
+                                                            "d/M/y",
+                                                            functions.dateTimeParseFunction(
+                                                                utilisateurItem
+                                                                    .dateNaissance)),
                                                         style:
                                                             FlutterFlowTheme.of(
                                                                     context)

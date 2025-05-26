@@ -870,7 +870,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                       ),
                                                       Container(
                                                         width: double.infinity,
-                                                        height: 200.0,
+                                                        height: 300.0,
                                                         decoration:
                                                             BoxDecoration(
                                                           color: FlutterFlowTheme
@@ -964,8 +964,8 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                 },
                                                                 child:
                                                                     Container(
-                                                                  width: 100.0,
-                                                                  height: 100.0,
+                                                                  width: 200.0,
+                                                                  height: 200.0,
                                                                   decoration:
                                                                       BoxDecoration(
                                                                     color: FlutterFlowTheme.of(
@@ -986,6 +986,9 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                       mainAxisSize:
                                                                           MainAxisSize
                                                                               .max,
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .center,
                                                                       children: [
                                                                         Icon(
                                                                           Icons
@@ -1024,8 +1027,8 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                         ?.isNotEmpty ??
                                                                     false))
                                                               Container(
-                                                                width: 120.0,
-                                                                height: 120.0,
+                                                                width: 200.0,
+                                                                height: 200.0,
                                                                 decoration:
                                                                     BoxDecoration(
                                                                   borderRadius:
@@ -1056,9 +1059,9 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                           _model.photoLogoFile?.bytes ??
                                                                               Uint8List.fromList([]),
                                                                           width:
-                                                                              100.0,
+                                                                              180.0,
                                                                           height:
-                                                                              100.0,
+                                                                              180.0,
                                                                           fit: BoxFit
                                                                               .cover,
                                                                         ),

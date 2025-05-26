@@ -142,8 +142,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                           padding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 24.0, 0.0, 10.0),
                           child: Container(
-                            width: 60.0,
-                            height: 60.0,
+                            width: 90.0,
+                            height: 90.0,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14.0),
                             ),
@@ -155,8 +155,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                     borderRadius: BorderRadius.circular(8.0),
                                     child: Image.asset(
                                       'assets/images/FHORM_LOGO1_1.png',
-                                      width: 60.0,
-                                      height: 60.0,
+                                      width: 80.0,
+                                      height: 80.0,
                                       fit: BoxFit.cover,
                                     ),
                                   ),
@@ -166,8 +166,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                     borderRadius: BorderRadius.circular(8.0),
                                     child: Image.network(
                                       '${FFAppState().configuration.logo}',
-                                      width: 60.0,
-                                      height: 60.0,
+                                      width: 80.0,
+                                      height: 80.0,
                                       fit: BoxFit.cover,
                                     ),
                                   ),
