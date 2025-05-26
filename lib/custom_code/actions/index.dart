@@ -85,3 +85,4 @@ export 'update_region_api_action.dart' show updateRegionApiAction;
 export 'show_color_picker_dialog_action.dart' show showColorPickerDialogAction;
 export 'set_light_color_theme_action.dart' show setLightColorThemeAction;
 export 'get_theme_color_by_name_action.dart' show getThemeColorByNameAction;
+export 'pick_photos_action.dart' show pickPhotosAction;

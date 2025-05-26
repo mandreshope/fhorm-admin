@@ -55,6 +55,14 @@ class FFAppState extends ChangeNotifier {
       _navBarColor =
           _colorFromIntValue(prefs.getInt('ff_navBarColor')) ?? _navBarColor;
     });
+    _safeInit(() {
+      _sortEtablissementByName = prefs.getBool('ff_sortEtablissementByName') ??
+          _sortEtablissementByName;
+    });
+    _safeInit(() {
+      _sortUsersByName =
+          prefs.getBool('ff_sortUsersByName') ?? _sortUsersByName;
+    });
   }
 
   void update(VoidCallback callback) {
@@ -125,6 +133,22 @@ class FFAppState extends ChangeNotifier {
     debugLogAppState(this);
   }
 
+  bool _sortEtablissementByName = false;
+  bool get sortEtablissementByName => _sortEtablissementByName;
+  set sortEtablissementByName(bool value) {
+    _sortEtablissementByName = value;
+    prefs.setBool('ff_sortEtablissementByName', value);
+    debugLogAppState(this);
+  }
+
+  bool _sortUsersByName = false;
+  bool get sortUsersByName => _sortUsersByName;
+  set sortUsersByName(bool value) {
+    _sortUsersByName = value;
+    prefs.setBool('ff_sortUsersByName', value);
+    debugLogAppState(this);
+  }
+
   Map<String, DebugDataField> toDebugSerializableMap() => {
         'user': debugSerializeParam(
           user,
@@ -184,6 +208,26 @@ class FFAppState extends ChangeNotifier {
           searchReference:
               'reference=Ch8KFwoLbmF2QmFyQ29sb3ISCDZuNDJkbmozcgIIFnoAWgtuYXZCYXJDb2xvcg==',
           name: 'Color',
+          nullable: false,
+        ),
+        'sortEtablissementByName': debugSerializeParam(
+          sortEtablissementByName,
+          ParamType.bool,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CisKIwoXc29ydEV0YWJsaXNzZW1lbnRCeU5hbWUSCDFsaG9mcmI0cgIIBXoAWhdzb3J0RXRhYmxpc3NlbWVudEJ5TmFtZQ==',
+          name: 'bool',
+          nullable: false,
+        ),
+        'sortUsersByName': debugSerializeParam(
+          sortUsersByName,
+          ParamType.bool,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CiMKGwoPc29ydFVzZXJzQnlOYW1lEghvMXk0eDBzbnICCAV6AFoPc29ydFVzZXJzQnlOYW1l',
+          name: 'bool',
           nullable: false,
         )
       };

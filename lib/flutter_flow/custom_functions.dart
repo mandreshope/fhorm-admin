@@ -39,6 +39,23 @@ List<RegionStruct> sortRegionsByNameFunction(List<RegionStruct> data) {
   return data;
 }
 
+UtilisateurPageStruct sortUsersByNameFunction(
+  UtilisateurPageStruct data,
+  bool sortAsc,
+) {
+  final etabs = data.content;
+
+  if (sortAsc) {
+    etabs.sort((a, b) => a.nom.compareTo(b.nom));
+  } else {
+    etabs.sort((a, b) => b.nom.compareTo(a.nom));
+  }
+
+  data.content = etabs;
+
+  return data;
+}
+
 List<CategorieEtablissementStruct> sortCategoriesByNameFunction(
     List<CategorieEtablissementStruct> data) {
   data.sort((a, b) => a.nomCategorie.compareTo(b.nomCategorie));
@@ -96,8 +113,19 @@ Color makeColorTransparentFunction(Color color) {
   return color.withValues(alpha: 0.5);
 }
 
-List<EtablissementStruct> sortEtablissementsFunction(
-    List<EtablissementStruct> data) {
-  data.sort((a, b) => a.nomEtablissement.compareTo(b.nomEtablissement));
+EtablissementPageStruct sortEtablissementsByNameFunction(
+  EtablissementPageStruct data,
+  bool sortAsc,
+) {
+  final etabs = data.content;
+
+  if (sortAsc) {
+    etabs.sort((a, b) => a.nomEtablissement.compareTo(b.nomEtablissement));
+  } else {
+    etabs.sort((a, b) => b.nomEtablissement.compareTo(a.nomEtablissement));
+  }
+
+  data.content = etabs;
+
   return data;
 }

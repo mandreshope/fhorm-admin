@@ -8,7 +8,6 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
 import '/actions/actions.dart' as action_blocks;
 import '/custom_code/actions/index.dart' as actions;
@@ -907,60 +906,17 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                         .transparent,
                                                                 onTap:
                                                                     () async {
-                                                                  final selectedMedia =
-                                                                      await selectMedia(
-                                                                    mediaSource:
-                                                                        MediaSource
-                                                                            .photoGallery,
-                                                                    multiImage:
-                                                                        false,
-                                                                  );
-                                                                  if (selectedMedia !=
-                                                                          null &&
-                                                                      selectedMedia.every((m) => validateFileFormat(
-                                                                          m.storagePath,
-                                                                          context))) {
-                                                                    safeSetState(() =>
-                                                                        _model.isDataUploading1 =
-                                                                            true);
-                                                                    var selectedUploadedFiles =
-                                                                        <FFUploadedFile>[];
-
-                                                                    try {
-                                                                      selectedUploadedFiles = selectedMedia
-                                                                          .map((m) => FFUploadedFile(
-                                                                                name: m.storagePath.split('/').last,
-                                                                                bytes: m.bytes,
-                                                                                height: m.dimensions?.height,
-                                                                                width: m.dimensions?.width,
-                                                                                blurHash: m.blurHash,
-                                                                              ))
-                                                                          .toList();
-                                                                    } finally {
-                                                                      _model.isDataUploading1 =
-                                                                          false;
-                                                                    }
-                                                                    if (selectedUploadedFiles
-                                                                            .length ==
-                                                                        selectedMedia
-                                                                            .length) {
-                                                                      safeSetState(
-                                                                          () {
-                                                                        _model.uploadedLocalFile1 =
-                                                                            selectedUploadedFiles.first;
-                                                                      });
-                                                                    } else {
+                                                                  await actions
+                                                                      .pickPhotosAction(
+                                                                    context,
+                                                                    (file) async {
+                                                                      _model.photoLogoFile =
+                                                                          file;
                                                                       safeSetState(
                                                                           () {});
-                                                                      return;
-                                                                    }
-                                                                  }
-
-                                                                  _model.photoLogoFile =
-                                                                      _model
-                                                                          .uploadedLocalFile1;
-                                                                  safeSetState(
-                                                                      () {});
+                                                                    },
+                                                                    (message) async {},
+                                                                  );
                                                                 },
                                                                 child:
                                                                     Container(
@@ -1096,48 +1052,15 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                         ),
                                                                         onPressed:
                                                                             () async {
-                                                                          final selectedMedia =
-                                                                              await selectMedia(
-                                                                            mediaSource:
-                                                                                MediaSource.photoGallery,
-                                                                            multiImage:
-                                                                                false,
-                                                                          );
-                                                                          if (selectedMedia != null &&
-                                                                              selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
-                                                                            safeSetState(() =>
-                                                                                _model.isDataUploading2 = true);
-                                                                            var selectedUploadedFiles =
-                                                                                <FFUploadedFile>[];
-
-                                                                            try {
-                                                                              selectedUploadedFiles = selectedMedia
-                                                                                  .map((m) => FFUploadedFile(
-                                                                                        name: m.storagePath.split('/').last,
-                                                                                        bytes: m.bytes,
-                                                                                        height: m.dimensions?.height,
-                                                                                        width: m.dimensions?.width,
-                                                                                        blurHash: m.blurHash,
-                                                                                      ))
-                                                                                  .toList();
-                                                                            } finally {
-                                                                              _model.isDataUploading2 = false;
-                                                                            }
-                                                                            if (selectedUploadedFiles.length ==
-                                                                                selectedMedia.length) {
-                                                                              safeSetState(() {
-                                                                                _model.uploadedLocalFile2 = selectedUploadedFiles.first;
-                                                                              });
-                                                                            } else {
+                                                                          await actions
+                                                                              .pickPhotosAction(
+                                                                            context,
+                                                                            (file) async {
+                                                                              _model.photoLogoFile = file;
                                                                               safeSetState(() {});
-                                                                              return;
-                                                                            }
-                                                                          }
-
-                                                                          _model.photoLogoFile =
-                                                                              _model.uploadedLocalFile2;
-                                                                          safeSetState(
-                                                                              () {});
+                                                                            },
+                                                                            (message) async {},
+                                                                          );
                                                                         },
                                                                       ),
                                                                     ),
