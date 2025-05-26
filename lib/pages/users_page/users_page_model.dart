@@ -100,7 +100,8 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
   Future refreshUtilisateurs(BuildContext context) async {
     await actions.getUtilisateursApiAction(
       (data) async {
-        utilisateursState = data;
+        utilisateursState = functions.sortUsersByNameFunction(
+            data, FFAppState().sortUsersByName);
       },
       (message) async {},
       0,

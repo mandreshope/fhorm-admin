@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
@@ -667,34 +668,87 @@ class _EstablishmentsPageWidgetState extends State<EstablishmentsPageWidget>
                                                       label: DefaultTextStyle
                                                           .merge(
                                                         softWrap: true,
-                                                        child: Text(
-                                                          'Nom',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .labelLarge
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                        child: InkWell(
+                                                          splashColor: Colors
+                                                              .transparent,
+                                                          focusColor: Colors
+                                                              .transparent,
+                                                          hoverColor: Colors
+                                                              .transparent,
+                                                          highlightColor: Colors
+                                                              .transparent,
+                                                          onTap: () async {
+                                                            FFAppState()
+                                                                    .sortEtablissementByName =
+                                                                !(FFAppState()
+                                                                        .sortEtablissementByName ??
+                                                                    true);
+                                                            safeSetState(() {});
+                                                            _model.establishmentsState =
+                                                                functions.sortEtablissementsByNameFunction(
+                                                                    _model
+                                                                        .establishmentsState!,
+                                                                    FFAppState()
+                                                                        .sortEtablissementByName);
+                                                            safeSetState(() {});
+                                                          },
+                                                          child: Row(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Text(
+                                                                'Nom',
+                                                                style: FlutterFlowTheme.of(
                                                                         context)
                                                                     .labelLarge
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelLarge
-                                                                    .fontStyle,
+                                                                    .override(
+                                                                      font: GoogleFonts
+                                                                          .poppins(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .labelLarge
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .labelLarge
+                                                                            .fontStyle,
+                                                                      ),
+                                                                      letterSpacing:
+                                                                          0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelLarge
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelLarge
+                                                                          .fontStyle,
+                                                                    ),
                                                               ),
+                                                              if (FFAppState()
+                                                                      .sortEtablissementByName ==
+                                                                  true)
+                                                                Icon(
+                                                                  Icons
+                                                                      .arrow_downward,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryText,
+                                                                  size: 20.0,
+                                                                ),
+                                                              if (FFAppState()
+                                                                      .sortEtablissementByName ==
+                                                                  false)
+                                                                Icon(
+                                                                  Icons
+                                                                      .arrow_upward,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryText,
+                                                                  size: 20.0,
+                                                                ),
+                                                            ].divide(SizedBox(
+                                                                width: 10.0)),
+                                                          ),
                                                         ),
                                                       ),
                                                     ),

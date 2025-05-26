@@ -719,34 +719,87 @@ class _UsersPageWidgetState extends State<UsersPageWidget> with RouteAware {
                                                       label: DefaultTextStyle
                                                           .merge(
                                                         softWrap: true,
-                                                        child: Text(
-                                                          'Nom',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .labelLarge
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                        child: InkWell(
+                                                          splashColor: Colors
+                                                              .transparent,
+                                                          focusColor: Colors
+                                                              .transparent,
+                                                          hoverColor: Colors
+                                                              .transparent,
+                                                          highlightColor: Colors
+                                                              .transparent,
+                                                          onTap: () async {
+                                                            FFAppState()
+                                                                    .sortUsersByName =
+                                                                !(FFAppState()
+                                                                        .sortUsersByName ??
+                                                                    true);
+                                                            safeSetState(() {});
+                                                            _model.utilisateursState =
+                                                                functions.sortUsersByNameFunction(
+                                                                    _model
+                                                                        .utilisateursState!,
+                                                                    FFAppState()
+                                                                        .sortUsersByName);
+                                                            safeSetState(() {});
+                                                          },
+                                                          child: Row(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Text(
+                                                                'Nom',
+                                                                style: FlutterFlowTheme.of(
                                                                         context)
                                                                     .labelLarge
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelLarge
-                                                                    .fontStyle,
+                                                                    .override(
+                                                                      font: GoogleFonts
+                                                                          .poppins(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .labelLarge
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .labelLarge
+                                                                            .fontStyle,
+                                                                      ),
+                                                                      letterSpacing:
+                                                                          0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelLarge
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelLarge
+                                                                          .fontStyle,
+                                                                    ),
                                                               ),
+                                                              if (FFAppState()
+                                                                      .sortUsersByName ==
+                                                                  true)
+                                                                Icon(
+                                                                  Icons
+                                                                      .arrow_downward,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryText,
+                                                                  size: 20.0,
+                                                                ),
+                                                              if (FFAppState()
+                                                                      .sortUsersByName ==
+                                                                  false)
+                                                                Icon(
+                                                                  Icons
+                                                                      .arrow_upward,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryText,
+                                                                  size: 20.0,
+                                                                ),
+                                                            ].divide(SizedBox(
+                                                                width: 10.0)),
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
