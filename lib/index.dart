@@ -41,3 +41,4 @@ export '/pages/type_chambres_edit_page/type_chambres_edit_page_widget.dart'
     show TypeChambresEditPageWidget;
 export '/pages/type_chambres_add_page/type_chambres_add_page_widget.dart'
     show TypeChambresAddPageWidget;
+export '/pages/profile_page/profile_page_widget.dart' show ProfilePageWidget;
