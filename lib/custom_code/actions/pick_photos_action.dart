@@ -39,7 +39,8 @@ Future pickPhotosAction(
             child: Container(
               width: 200.0,
               child: AlertDialogComponentWidget(
-                message: "Format de fichier non valide : ${mime(filePath)}",
+                message:
+                    "Le format de l’image que vous essayez d’ajouter n’est pas compatible. Formats acceptés : PNG, JPEG, JPG",
               ),
             ),
           ),
