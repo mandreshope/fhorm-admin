@@ -451,6 +451,87 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                       ),
                     ),
                   ),
+                  if (FFAppState().user.role == 'SuperAdmin')
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 5.0, 12.0),
+                      child: InkWell(
+                        splashColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
+                        onTap: () async {
+                          context.pushNamed(
+                            ThemesPageWidget.routeName,
+                            extra: <String, dynamic>{
+                              kTransitionInfoKey: TransitionInfo(
+                                hasTransition: true,
+                                transitionType: PageTransitionType.fade,
+                                duration: Duration(milliseconds: 0),
+                              ),
+                            },
+                          );
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          height: 70.45,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.0),
+                            shape: BoxShape.rectangle,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Container(
+                                width: 40.0,
+                                height: 40.0,
+                                decoration: BoxDecoration(),
+                                child: Icon(
+                                  Icons.settings_sharp,
+                                  color: widget!.selectedPageIndex == 2
+                                      ? FFAppState().primaryColor
+                                      : FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                  size: 24.0,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  'Configurations',
+                                  textAlign: TextAlign.center,
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        font: GoogleFonts.poppins(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontStyle,
+                                        ),
+                                        color: widget!.selectedPageIndex == 2
+                                            ? FFAppState().primaryColor
+                                            : FlutterFlowTheme.of(context)
+                                                .primaryText,
+                                        fontSize: 12.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   Padding(
                     padding:
                         EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 5.0, 12.0),
@@ -461,7 +542,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         context.pushNamed(
-                          ThemesPageWidget.routeName,
+                          ProfilePageWidget.routeName,
                           extra: <String, dynamic>{
                             kTransitionInfoKey: TransitionInfo(
                               hasTransition: true,
@@ -473,7 +554,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                       },
                       child: Container(
                         width: double.infinity,
-                        height: 70.45,
+                        height: 70.5,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
@@ -486,8 +567,8 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                               height: 40.0,
                               decoration: BoxDecoration(),
                               child: Icon(
-                                Icons.settings_sharp,
-                                color: widget!.selectedPageIndex == 2
+                                Icons.person,
+                                color: widget!.selectedPageIndex == 3
                                     ? FFAppState().primaryColor
                                     : FlutterFlowTheme.of(context).primaryText,
                                 size: 24.0,
@@ -495,7 +576,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                             ),
                             Expanded(
                               child: Text(
-                                'Configurations',
+                                'Profil',
                                 textAlign: TextAlign.center,
                                 style: FlutterFlowTheme.of(context)
                                     .bodySmall
@@ -508,7 +589,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
                                             .bodySmall
                                             .fontStyle,
                                       ),
-                                      color: widget!.selectedPageIndex == 2
+                                      color: widget!.selectedPageIndex == 3
                                           ? FFAppState().primaryColor
                                           : FlutterFlowTheme.of(context)
                                               .primaryText,

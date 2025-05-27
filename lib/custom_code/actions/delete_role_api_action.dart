@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'dio_service.dart';
+import 'package:dio/dio.dart';
 
 Future deleteRoleApiAction(
   int id,
@@ -28,6 +29,11 @@ Future deleteRoleApiAction(
       onError?.call(res.statusMessage);
     }
   } catch (e) {
+    if (e is DioException) {
+      debugPrint('error: ${e.response?.data["message"]}');
+      onError?.call(e.response?.data["message"]);
+      return;
+    }
     debugPrint('error: $e');
     onError?.call(e.toString());
   }
