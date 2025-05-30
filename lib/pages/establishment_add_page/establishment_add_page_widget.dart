@@ -1410,7 +1410,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                           m.storagePath,
                                                                           context))) {
                                                                     safeSetState(() =>
-                                                                        _model.isDataUploading1 =
+                                                                        _model.isDataUploading_uploadDataProfileAdd =
                                                                             true);
                                                                     var selectedUploadedFiles =
                                                                         <FFUploadedFile>[];
@@ -1426,7 +1426,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                               ))
                                                                           .toList();
                                                                     } finally {
-                                                                      _model.isDataUploading1 =
+                                                                      _model.isDataUploading_uploadDataProfileAdd =
                                                                           false;
                                                                     }
                                                                     if (selectedUploadedFiles
@@ -1435,7 +1435,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                             .length) {
                                                                       safeSetState(
                                                                           () {
-                                                                        _model.uploadedLocalFile1 =
+                                                                        _model.uploadedLocalFile_uploadDataProfileAdd =
                                                                             selectedUploadedFiles.first;
                                                                       });
                                                                     } else {
@@ -1447,7 +1447,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
 
                                                                   _model.photoProfileFile =
                                                                       _model
-                                                                          .uploadedLocalFile1;
+                                                                          .uploadedLocalFile_uploadDataProfileAdd;
                                                                   safeSetState(
                                                                       () {});
                                                                 },
@@ -1592,7 +1592,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                           if (selectedMedia != null &&
                                                                               selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
                                                                             safeSetState(() =>
-                                                                                _model.isDataUploading2 = true);
+                                                                                _model.isDataUploading_uploadDataProfileAddEditBtn = true);
                                                                             var selectedUploadedFiles =
                                                                                 <FFUploadedFile>[];
 
@@ -1607,12 +1607,12 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                                       ))
                                                                                   .toList();
                                                                             } finally {
-                                                                              _model.isDataUploading2 = false;
+                                                                              _model.isDataUploading_uploadDataProfileAddEditBtn = false;
                                                                             }
                                                                             if (selectedUploadedFiles.length ==
                                                                                 selectedMedia.length) {
                                                                               safeSetState(() {
-                                                                                _model.uploadedLocalFile2 = selectedUploadedFiles.first;
+                                                                                _model.uploadedLocalFile_uploadDataProfileAddEditBtn = selectedUploadedFiles.first;
                                                                               });
                                                                             } else {
                                                                               safeSetState(() {});
@@ -1621,7 +1621,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                           }
 
                                                                           _model.photoProfileFile =
-                                                                              _model.uploadedLocalFile2;
+                                                                              _model.uploadedLocalFile_uploadDataProfileAddEditBtn;
                                                                           safeSetState(
                                                                               () {});
                                                                         },
@@ -1817,7 +1817,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                           m.storagePath,
                                                                           context))) {
                                                                     safeSetState(() =>
-                                                                        _model.isDataUploading3 =
+                                                                        _model.isDataUploading_uploadGalleryPhotoAdd =
                                                                             true);
                                                                     var selectedUploadedFiles =
                                                                         <FFUploadedFile>[];
@@ -1833,7 +1833,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                               ))
                                                                           .toList();
                                                                     } finally {
-                                                                      _model.isDataUploading3 =
+                                                                      _model.isDataUploading_uploadGalleryPhotoAdd =
                                                                           false;
                                                                     }
                                                                     if (selectedUploadedFiles
@@ -1842,7 +1842,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
                                                                             .length) {
                                                                       safeSetState(
                                                                           () {
-                                                                        _model.uploadedLocalFile3 =
+                                                                        _model.uploadedLocalFile_uploadGalleryPhotoAdd =
                                                                             selectedUploadedFiles.first;
                                                                       });
                                                                     } else {
@@ -1854,7 +1854,7 @@ class _EstablishmentAddPageWidgetState extends State<EstablishmentAddPageWidget>
 
                                                                   _model.addToGalleryPhotos(
                                                                       _model
-                                                                          .uploadedLocalFile3);
+                                                                          .uploadedLocalFile_uploadGalleryPhotoAdd);
                                                                   safeSetState(
                                                                       () {});
                                                                 },

@@ -13,12 +13,16 @@ class ConfigurationStruct extends BaseStruct {
     String? logo,
     List<ThemeStruct>? themes,
     List<LinkStruct>? links,
+    String? texteBienvenue,
+    String? imagesBienvenue,
   })  : _id = id,
         _nom = nom,
         _description = description,
         _logo = logo,
         _themes = themes != null ? LoggableList(themes) : null,
-        _links = links != null ? LoggableList(links) : null;
+        _links = links != null ? LoggableList(links) : null,
+        _texteBienvenue = texteBienvenue,
+        _imagesBienvenue = imagesBienvenue;
 
   // "id" field.
   int? _id;
@@ -102,6 +106,26 @@ class ConfigurationStruct extends BaseStruct {
 
   bool hasLinks() => _links != null;
 
+  // "texteBienvenue" field.
+  String? _texteBienvenue;
+  String get texteBienvenue => _texteBienvenue ?? '';
+  set texteBienvenue(String? val) {
+    _texteBienvenue = val;
+    debugLog();
+  }
+
+  bool hasTexteBienvenue() => _texteBienvenue != null;
+
+  // "imagesBienvenue" field.
+  String? _imagesBienvenue;
+  String get imagesBienvenue => _imagesBienvenue ?? '';
+  set imagesBienvenue(String? val) {
+    _imagesBienvenue = val;
+    debugLog();
+  }
+
+  bool hasImagesBienvenue() => _imagesBienvenue != null;
+
   static ConfigurationStruct fromMap(Map<String, dynamic> data) =>
       ConfigurationStruct(
         id: castToType<int>(data['id']),
@@ -116,6 +140,8 @@ class ConfigurationStruct extends BaseStruct {
           data['links'],
           LinkStruct.fromMap,
         ),
+        texteBienvenue: data['texteBienvenue'] as String?,
+        imagesBienvenue: data['imagesBienvenue'] as String?,
       );
 
   static ConfigurationStruct? maybeFromMap(dynamic data) => data is Map
@@ -129,6 +155,8 @@ class ConfigurationStruct extends BaseStruct {
         'logo': _logo,
         'themes': _themes?.map((e) => e.toMap()).toList(),
         'links': _links?.map((e) => e.toMap()).toList(),
+        'texteBienvenue': _texteBienvenue,
+        'imagesBienvenue': _imagesBienvenue,
       }.withoutNulls;
 
   @override
@@ -158,6 +186,14 @@ class ConfigurationStruct extends BaseStruct {
           _links,
           ParamType.DataStruct,
           isList: true,
+        ),
+        'texteBienvenue': serializeParam(
+          _texteBienvenue,
+          ParamType.String,
+        ),
+        'imagesBienvenue': serializeParam(
+          _imagesBienvenue,
+          ParamType.String,
         ),
       }.withoutNulls;
 
@@ -194,6 +230,16 @@ class ConfigurationStruct extends BaseStruct {
           ParamType.DataStruct,
           true,
           structBuilder: LinkStruct.fromSerializableMap,
+        ),
+        texteBienvenue: deserializeParam(
+          data['texteBienvenue'],
+          ParamType.String,
+          false,
+        ),
+        imagesBienvenue: deserializeParam(
+          data['imagesBienvenue'],
+          ParamType.String,
+          false,
         ),
       );
   @override
@@ -236,6 +282,18 @@ class ConfigurationStruct extends BaseStruct {
           name: 'Link',
           nullable: false,
         ),
+        'texteBienvenue': debugSerializeParam(
+          texteBienvenue,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'imagesBienvenue': debugSerializeParam(
+          imagesBienvenue,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
       };
 
   @override
@@ -250,12 +308,22 @@ class ConfigurationStruct extends BaseStruct {
         description == other.description &&
         logo == other.logo &&
         listEquality.equals(themes, other.themes) &&
-        listEquality.equals(links, other.links);
+        listEquality.equals(links, other.links) &&
+        texteBienvenue == other.texteBienvenue &&
+        imagesBienvenue == other.imagesBienvenue;
   }
 
   @override
-  int get hashCode =>
-      const ListEquality().hash([id, nom, description, logo, themes, links]);
+  int get hashCode => const ListEquality().hash([
+        id,
+        nom,
+        description,
+        logo,
+        themes,
+        links,
+        texteBienvenue,
+        imagesBienvenue
+      ]);
 }
 
 ConfigurationStruct createConfigurationStruct({
@@ -263,10 +331,14 @@ ConfigurationStruct createConfigurationStruct({
   String? nom,
   String? description,
   String? logo,
+  String? texteBienvenue,
+  String? imagesBienvenue,
 }) =>
     ConfigurationStruct(
       id: id,
       nom: nom,
       description: description,
       logo: logo,
+      texteBienvenue: texteBienvenue,
+      imagesBienvenue: imagesBienvenue,
     );

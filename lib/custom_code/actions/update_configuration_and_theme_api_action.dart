@@ -13,15 +13,16 @@ import 'package:dio/dio.dart';
 import 'dio_service.dart';
 
 Future updateConfigurationAndThemeApiAction(
-  ConfigurationStruct? config,
-  FFUploadedFile? imageProfil,
-  Future Function()? onSuccess,
-  Future Function(String? message)? onError,
-) async {
+    ConfigurationStruct? config,
+    FFUploadedFile? imageProfil,
+    Future Function()? onSuccess,
+    Future Function(String? message)? onError,
+    List<FFUploadedFile>? imagesBienvenue) async {
   try {
     debugPrint(
         "===========> imageProfil ${imageProfil?.name} ${imageProfil?.bytes?.length}");
     debugPrint("===========> config theme ${config?.themes}");
+    debugPrint("===========> imagesBienvenue ${imagesBienvenue}");
     var data = FormData.fromMap({
       if (imageProfil != null)
         if (imageProfil.name != null)
@@ -30,6 +31,13 @@ Future updateConfigurationAndThemeApiAction(
             filename: imageProfil.name,
             contentType: DioMediaType('image', 'jpeg'),
           ),
+      if (imagesBienvenue != null && imagesBienvenue.isNotEmpty)
+        'imagesBienvenue':
+            imagesBienvenue.map((image) => MultipartFile.fromBytes(
+                  image.bytes!,
+                  filename: image.name ?? 'fileName',
+                  contentType: DioMediaType('image', 'jpeg'),
+                )),
       'configuration': MultipartFile.fromString(
         jsonEncode(config?.toMap()),
         contentType: DioMediaType("application", "json"),

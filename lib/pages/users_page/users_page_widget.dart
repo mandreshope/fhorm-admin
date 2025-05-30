@@ -1084,10 +1084,15 @@ class _UsersPageWidgetState extends State<UsersPageWidget> with RouteAware {
                                                       ),
                                                       Text(
                                                         dateTimeFormat(
-                                                            "d/M/y",
-                                                            functions.dateTimeParseFunction(
-                                                                utilisateurItem
-                                                                    .dateNaissance)),
+                                                          "d/M/y",
+                                                          functions.dateTimeParseFunction(
+                                                              utilisateurItem
+                                                                  .dateNaissance),
+                                                          locale:
+                                                              FFLocalizations.of(
+                                                                      context)
+                                                                  .languageCode,
+                                                        ),
                                                         style:
                                                             FlutterFlowTheme.of(
                                                                     context)

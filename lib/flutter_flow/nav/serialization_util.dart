@@ -174,6 +174,7 @@ DebugDataField debugSerializeParam(
             name: name,
             nullable: nullable,
           );
+
         default:
           data = null;
       }

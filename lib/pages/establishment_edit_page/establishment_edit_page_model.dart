@@ -297,16 +297,16 @@ class EstablishmentEditPageModel
   late NumericFieldComponentModel nbrEtoileNumericFieldComponentModel;
   // Model for ParkingPriveBooleanFieldComponent.
   late BooleanFieldComponentModel parkingPriveBooleanFieldComponentModel;
-  bool isDataUploading1 = false;
-  FFUploadedFile uploadedLocalFile1 =
+  bool isDataUploading_uploadDataProfile = false;
+  FFUploadedFile uploadedLocalFile_uploadDataProfile =
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
-  bool isDataUploading2 = false;
-  FFUploadedFile uploadedLocalFile2 =
+  bool isDataUploading_uploadDataProfileEditBtn = false;
+  FFUploadedFile uploadedLocalFile_uploadDataProfileEditBtn =
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
-  bool isDataUploading3 = false;
-  FFUploadedFile uploadedLocalFile3 =
+  bool isDataUploading_uploadGalleryPhoto = false;
+  FFUploadedFile uploadedLocalFile_uploadGalleryPhoto =
       FFUploadedFile(bytes: Uint8List.fromList([]));
 
   // Model for LabelForm component.

@@ -2145,7 +2145,7 @@ class _EstablishmentEditPageWidgetState
                                                                           if (selectedMedia != null &&
                                                                               selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
                                                                             safeSetState(() =>
-                                                                                _model.isDataUploading1 = true);
+                                                                                _model.isDataUploading_uploadDataProfile = true);
                                                                             var selectedUploadedFiles =
                                                                                 <FFUploadedFile>[];
 
@@ -2160,12 +2160,12 @@ class _EstablishmentEditPageWidgetState
                                                                                       ))
                                                                                   .toList();
                                                                             } finally {
-                                                                              _model.isDataUploading1 = false;
+                                                                              _model.isDataUploading_uploadDataProfile = false;
                                                                             }
                                                                             if (selectedUploadedFiles.length ==
                                                                                 selectedMedia.length) {
                                                                               safeSetState(() {
-                                                                                _model.uploadedLocalFile1 = selectedUploadedFiles.first;
+                                                                                _model.uploadedLocalFile_uploadDataProfile = selectedUploadedFiles.first;
                                                                               });
                                                                             } else {
                                                                               safeSetState(() {});
@@ -2174,7 +2174,7 @@ class _EstablishmentEditPageWidgetState
                                                                           }
 
                                                                           _model.photoProfileFile =
-                                                                              _model.uploadedLocalFile1;
+                                                                              _model.uploadedLocalFile_uploadDataProfile;
                                                                           safeSetState(
                                                                               () {});
                                                                         },
@@ -2277,7 +2277,7 @@ class _EstablishmentEditPageWidgetState
                                                                                     multiImage: false,
                                                                                   );
                                                                                   if (selectedMedia != null && selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
-                                                                                    safeSetState(() => _model.isDataUploading2 = true);
+                                                                                    safeSetState(() => _model.isDataUploading_uploadDataProfileEditBtn = true);
                                                                                     var selectedUploadedFiles = <FFUploadedFile>[];
 
                                                                                     try {
@@ -2291,11 +2291,11 @@ class _EstablishmentEditPageWidgetState
                                                                                               ))
                                                                                           .toList();
                                                                                     } finally {
-                                                                                      _model.isDataUploading2 = false;
+                                                                                      _model.isDataUploading_uploadDataProfileEditBtn = false;
                                                                                     }
                                                                                     if (selectedUploadedFiles.length == selectedMedia.length) {
                                                                                       safeSetState(() {
-                                                                                        _model.uploadedLocalFile2 = selectedUploadedFiles.first;
+                                                                                        _model.uploadedLocalFile_uploadDataProfileEditBtn = selectedUploadedFiles.first;
                                                                                       });
                                                                                     } else {
                                                                                       safeSetState(() {});
@@ -2303,7 +2303,7 @@ class _EstablishmentEditPageWidgetState
                                                                                     }
                                                                                   }
 
-                                                                                  _model.photoProfileFile = _model.uploadedLocalFile2;
+                                                                                  _model.photoProfileFile = _model.uploadedLocalFile_uploadDataProfileEditBtn;
                                                                                   safeSetState(() {});
                                                                                 },
                                                                               ),
@@ -2480,7 +2480,7 @@ class _EstablishmentEditPageWidgetState
                                                                           if (selectedMedia != null &&
                                                                               selectedMedia.every((m) => validateFileFormat(m.storagePath, context))) {
                                                                             safeSetState(() =>
-                                                                                _model.isDataUploading3 = true);
+                                                                                _model.isDataUploading_uploadGalleryPhoto = true);
                                                                             var selectedUploadedFiles =
                                                                                 <FFUploadedFile>[];
 
@@ -2495,12 +2495,12 @@ class _EstablishmentEditPageWidgetState
                                                                                       ))
                                                                                   .toList();
                                                                             } finally {
-                                                                              _model.isDataUploading3 = false;
+                                                                              _model.isDataUploading_uploadGalleryPhoto = false;
                                                                             }
                                                                             if (selectedUploadedFiles.length ==
                                                                                 selectedMedia.length) {
                                                                               safeSetState(() {
-                                                                                _model.uploadedLocalFile3 = selectedUploadedFiles.first;
+                                                                                _model.uploadedLocalFile_uploadGalleryPhoto = selectedUploadedFiles.first;
                                                                               });
                                                                             } else {
                                                                               safeSetState(() {});
@@ -2509,7 +2509,7 @@ class _EstablishmentEditPageWidgetState
                                                                           }
 
                                                                           _model
-                                                                              .addToGalleryPhotos(_model.uploadedLocalFile3);
+                                                                              .addToGalleryPhotos(_model.uploadedLocalFile_uploadGalleryPhoto);
                                                                           safeSetState(
                                                                               () {});
                                                                         },
