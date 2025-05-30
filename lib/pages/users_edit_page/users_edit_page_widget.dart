@@ -1260,7 +1260,11 @@ class _UsersEditPageWidgetState extends State<UsersEditPageWidget>
                                                                           child:
                                                                               Text(
                                                                             valueOrDefault<String>(
-                                                                              dateTimeFormat("d/M/y", _model.birthdateSelectedState),
+                                                                              dateTimeFormat(
+                                                                                "d/M/y",
+                                                                                _model.birthdateSelectedState,
+                                                                                locale: FFLocalizations.of(context).languageCode,
+                                                                              ),
                                                                               'Date',
                                                                             ),
                                                                             style: FlutterFlowTheme.of(context).labelMedium.override(

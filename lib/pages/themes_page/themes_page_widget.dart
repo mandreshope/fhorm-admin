@@ -576,6 +576,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                       ),
                                                     );
                                                   },
+                                                  _model.photosEmpty.toList(),
                                                 );
                                                 await actions
                                                     .getConfigurationByIdApiAction(

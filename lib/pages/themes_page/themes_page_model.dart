@@ -51,6 +51,25 @@ class ThemesPageModel extends FlutterFlowModel<ThemesPageWidget> {
 
   bool get loadingState => _loadingState;
 
+  late LoggableList<FFUploadedFile> _photosEmpty = LoggableList([]);
+  set photosEmpty(List<FFUploadedFile> value) {
+    if (value != null) {
+      _photosEmpty = LoggableList(value);
+    }
+
+    debugLogWidgetClass(this);
+  }
+
+  List<FFUploadedFile> get photosEmpty =>
+      _photosEmpty?..logger = () => debugLogWidgetClass(this);
+  void addToPhotosEmpty(FFUploadedFile item) => photosEmpty.add(item);
+  void removeFromPhotosEmpty(FFUploadedFile item) => photosEmpty.remove(item);
+  void removeAtIndexFromPhotosEmpty(int index) => photosEmpty.removeAt(index);
+  void insertAtIndexInPhotosEmpty(int index, FFUploadedFile item) =>
+      photosEmpty.insert(index, item);
+  void updatePhotosEmptyAtIndex(int index, Function(FFUploadedFile) updateFn) =>
+      photosEmpty[index] = updateFn(photosEmpty[index]);
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
@@ -150,6 +169,17 @@ class ThemesPageModel extends FlutterFlowModel<ThemesPageWidget> {
             searchReference:
                 'reference=QiYKFQoMbG9hZGluZ1N0YXRlEgU3NnBqaioHEgVmYWxzZXIECAUgAVABWgxsb2FkaW5nU3RhdGViClRoZW1lc1BhZ2U=',
             name: 'bool',
+            nullable: false,
+          ),
+          'photosEmpty': debugSerializeParam(
+            photosEmpty,
+            ParamType.FFUploadedFile,
+            isList: true,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ThemesPage',
+            searchReference:
+                'reference=QhwKFAoLcGhvdG9zRW1wdHkSBTVpOHF4cgQSAggYUAFaC3Bob3Rvc0VtcHR5YgpUaGVtZXNQYWdl',
+            name: 'FFUploadedFile',
             nullable: false,
           )
         },

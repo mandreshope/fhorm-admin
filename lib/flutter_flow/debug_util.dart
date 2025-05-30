@@ -131,6 +131,11 @@ void debugLogGlobalProperty(
                               ParamType.DateTime,
                               nullable: false,
                             ),
+                            'locale': debugSerializeParam(
+                              locale ?? MyApp.of(context).locale?.toString(),
+                              ParamType.String,
+                              nullable: true,
+                            ),
                             'route': debugSerializeParam(
                               (routePath ?? MyApp.of(context).getRoute())
                                   .toString(),
