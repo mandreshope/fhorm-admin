@@ -733,7 +733,7 @@ class _WelcomeConfigPageWidgetState extends State<WelcomeConfigPageWidget>
                                                             AlignmentDirectional(
                                                                 -1.0, 0.0),
                                                         child: Text(
-                                                          'Images de bienvenue (2 photos max)',
+                                                          'Images de bienvenue dans l\'app mobile (2 photos max)',
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .bodyMedium

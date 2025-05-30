@@ -32,12 +32,13 @@ Future updateConfigurationAndThemeApiAction(
             contentType: DioMediaType('image', 'jpeg'),
           ),
       if (imagesBienvenue != null && imagesBienvenue.isNotEmpty)
-        'imagesBienvenue':
-            imagesBienvenue.map((image) => MultipartFile.fromBytes(
+        'imagesBienvenue': imagesBienvenue
+            .map((image) => MultipartFile.fromBytes(
                   image.bytes!,
                   filename: image.name ?? 'fileName',
                   contentType: DioMediaType('image', 'jpeg'),
-                )),
+                ))
+            .toList(),
       'configuration': MultipartFile.fromString(
         jsonEncode(config?.toMap()),
         contentType: DioMediaType("application", "json"),
