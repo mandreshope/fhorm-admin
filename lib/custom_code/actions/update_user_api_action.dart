@@ -19,15 +19,36 @@ Future updateUserApiAction(
   Future Function(String? message)? onError,
   RolePageStruct? rolesState,
   int idUser,
+  FFUploadedFile? imageProfil,
 ) async {
   try {
     final role =
         rolesState?.content.firstWhereOrNull((s) => s.id == user?.role.id);
     user?.role = RoleStruct(id: role?.id, nom: role?.nom);
+    if (user?.motDePasse.isEmpty == true) {
+      user?.motDePasse = null;
+    }
+    var data = FormData.fromMap({
+      if (imageProfil != null)
+        if (imageProfil.name != null)
+          'imageProfil': MultipartFile.fromBytes(
+            imageProfil.bytes!,
+            filename: imageProfil.name,
+            contentType: DioMediaType('image', 'jpeg'),
+          ),
+      'utilisateur': MultipartFile.fromString(
+        jsonEncode(user?.toMap()),
+        contentType: DioMediaType("application", "json"),
+      ),
+    });
     debugPrint('data: ${jsonEncode(user?.toMap())}');
-    final res = await DioService.instance.patch(
-      path: '/api/v1/${FFAppConstants.utilisateursEndpoint}/$idUser',
-      data: user?.toMap(),
+    final res = await DioService.instance.uploadPatch(
+      '/api/v1/${FFAppConstants.utilisateursEndpoint}/$idUser',
+      data: data,
+      onSendProgress: (sent, total) {
+        final progress = sent.toDouble() / total.toDouble();
+        debugPrint('upload progress: $progress ($sent/$total)');
+      },
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {
       debugPrint('success');
