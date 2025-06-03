@@ -5,6 +5,7 @@ import '/components/nav_bar/nav_bar_widget.dart';
 import '/components/night_mode_button/night_mode_button_widget.dart';
 import '/components/primary_icon_button/primary_icon_button_widget.dart';
 import '/components/sub_nav_bar_component/sub_nav_bar_component_widget.dart';
+import '/components/user_profile_component/user_profile_component_widget.dart';
 import '/flutter_flow/flutter_flow_data_table.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -54,6 +55,8 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
   late SubNavBarComponentModel subNavBarComponentModel;
   // Model for NightModeButton component.
   late NightModeButtonModel nightModeButtonModel;
+  // Model for UserProfileComponent component.
+  late UserProfileComponentModel userProfileComponentModel;
   // State field(s) for TextField widget.
   FocusNode? textFieldFocusNode;
   TextEditingController? textController;
@@ -75,6 +78,8 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
     subNavBarComponentModel =
         createModel(context, () => SubNavBarComponentModel());
     nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    userProfileComponentModel =
+        createModel(context, () => UserProfileComponentModel());
     primaryIconButtonModel =
         createModel(context, () => PrimaryIconButtonModel());
     editPrimaryButtonModels =
@@ -88,6 +93,7 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
     navBarModel.dispose();
     subNavBarComponentModel.dispose();
     nightModeButtonModel.dispose();
+    userProfileComponentModel.dispose();
     textFieldFocusNode?.dispose();
     textController?.dispose();
 
@@ -150,6 +156,8 @@ class UsersPageModel extends FlutterFlowModel<UsersPageWidget> {
               subNavBarComponentModel?.toWidgetClassDebugData(),
           'nightModeButtonModel (NightModeButton)':
               nightModeButtonModel?.toWidgetClassDebugData(),
+          'userProfileComponentModel (UserProfileComponent)':
+              userProfileComponentModel?.toWidgetClassDebugData(),
           'primaryIconButtonModel (PrimaryIconButton)':
               primaryIconButtonModel?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(

@@ -12,11 +12,13 @@ class AuthStruct extends BaseStruct {
     String? nomUtilisateur,
     String? email,
     String? role,
+    String? imageProfil,
   })  : _token = token,
         _id = id,
         _nomUtilisateur = nomUtilisateur,
         _email = email,
-        _role = role;
+        _role = role,
+        _imageProfil = imageProfil;
 
   // "token" field.
   String? _token;
@@ -70,12 +72,23 @@ class AuthStruct extends BaseStruct {
 
   bool hasRole() => _role != null;
 
+  // "imageProfil" field.
+  String? _imageProfil;
+  String get imageProfil => _imageProfil ?? '';
+  set imageProfil(String? val) {
+    _imageProfil = val;
+    debugLog();
+  }
+
+  bool hasImageProfil() => _imageProfil != null;
+
   static AuthStruct fromMap(Map<String, dynamic> data) => AuthStruct(
         token: data['token'] as String?,
         id: castToType<int>(data['id']),
         nomUtilisateur: data['nomUtilisateur'] as String?,
         email: data['email'] as String?,
         role: data['role'] as String?,
+        imageProfil: data['imageProfil'] as String?,
       );
 
   static AuthStruct? maybeFromMap(dynamic data) =>
@@ -87,6 +100,7 @@ class AuthStruct extends BaseStruct {
         'nomUtilisateur': _nomUtilisateur,
         'email': _email,
         'role': _role,
+        'imageProfil': _imageProfil,
       }.withoutNulls;
 
   @override
@@ -109,6 +123,10 @@ class AuthStruct extends BaseStruct {
         ),
         'role': serializeParam(
           _role,
+          ParamType.String,
+        ),
+        'imageProfil': serializeParam(
+          _imageProfil,
           ParamType.String,
         ),
       }.withoutNulls;
@@ -137,6 +155,11 @@ class AuthStruct extends BaseStruct {
         ),
         role: deserializeParam(
           data['role'],
+          ParamType.String,
+          false,
+        ),
+        imageProfil: deserializeParam(
+          data['imageProfil'],
           ParamType.String,
           false,
         ),
@@ -173,6 +196,12 @@ class AuthStruct extends BaseStruct {
           name: 'String',
           nullable: false,
         ),
+        'imageProfil': debugSerializeParam(
+          imageProfil,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
       };
 
   @override
@@ -185,12 +214,13 @@ class AuthStruct extends BaseStruct {
         id == other.id &&
         nomUtilisateur == other.nomUtilisateur &&
         email == other.email &&
-        role == other.role;
+        role == other.role &&
+        imageProfil == other.imageProfil;
   }
 
   @override
-  int get hashCode =>
-      const ListEquality().hash([token, id, nomUtilisateur, email, role]);
+  int get hashCode => const ListEquality()
+      .hash([token, id, nomUtilisateur, email, role, imageProfil]);
 }
 
 AuthStruct createAuthStruct({
@@ -199,6 +229,7 @@ AuthStruct createAuthStruct({
   String? nomUtilisateur,
   String? email,
   String? role,
+  String? imageProfil,
 }) =>
     AuthStruct(
       token: token,
@@ -206,4 +237,5 @@ AuthStruct createAuthStruct({
       nomUtilisateur: nomUtilisateur,
       email: email,
       role: role,
+      imageProfil: imageProfil,
     );

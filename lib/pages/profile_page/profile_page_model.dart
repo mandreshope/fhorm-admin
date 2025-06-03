@@ -7,6 +7,7 @@ import '/components/password_text_field_component/password_text_field_component_
 import '/components/primary_button/primary_button_widget.dart';
 import '/components/secondary_button/secondary_button_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
+import '/components/user_profile_component/user_profile_component_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -84,6 +85,14 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
 
   FFUploadedFile? get photoLogoFile => _photoLogoFile;
 
+  bool _photoProfilLoadingState = false;
+  set photoProfilLoadingState(bool value) {
+    _photoProfilLoadingState = value;
+    debugLogWidgetClass(this);
+  }
+
+  bool get photoProfilLoadingState => _photoProfilLoadingState;
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
@@ -91,6 +100,8 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
   late NavBarModel navBarModel;
   // Model for NightModeButton component.
   late NightModeButtonModel nightModeButtonModel;
+  // Model for UserProfileComponent component.
+  late UserProfileComponentModel userProfileComponentModel;
   // Model for CancelSecondaryButton.
   late SecondaryButtonModel cancelSecondaryButtonModel;
   // Model for PrimaryButton component.
@@ -124,6 +135,8 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
   void initState(BuildContext context) {
     navBarModel = createModel(context, () => NavBarModel());
     nightModeButtonModel = createModel(context, () => NightModeButtonModel());
+    userProfileComponentModel =
+        createModel(context, () => UserProfileComponentModel());
     cancelSecondaryButtonModel =
         createModel(context, () => SecondaryButtonModel());
     primaryButtonModel = createModel(context, () => PrimaryButtonModel());
@@ -159,6 +172,7 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
   void dispose() {
     navBarModel.dispose();
     nightModeButtonModel.dispose();
+    userProfileComponentModel.dispose();
     cancelSecondaryButtonModel.dispose();
     primaryButtonModel.dispose();
     usernameTextFieldComponentModel.dispose();
@@ -274,6 +288,16 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
                 'reference=QhwKFgoNcGhvdG9Mb2dvRmlsZRIFaXVmajZyAggYUAFaDXBob3RvTG9nb0ZpbGViC1Byb2ZpbGVQYWdl',
             name: 'FFUploadedFile',
             nullable: true,
+          ),
+          'photoProfilLoadingState': debugSerializeParam(
+            photoProfilLoadingState,
+            ParamType.bool,
+            link:
+                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ProfilePage',
+            searchReference:
+                'reference=QjEKIAoXcGhvdG9Qcm9maWxMb2FkaW5nU3RhdGUSBWNmcnVuKgcSBWZhbHNlcgQIBSABUAFaF3Bob3RvUHJvZmlsTG9hZGluZ1N0YXRlYgtQcm9maWxlUGFnZQ==',
+            name: 'bool',
+            nullable: false,
           )
         },
         actionOutputs: {
@@ -292,6 +316,8 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
           'navBarModel (NavBar)': navBarModel?.toWidgetClassDebugData(),
           'nightModeButtonModel (NightModeButton)':
               nightModeButtonModel?.toWidgetClassDebugData(),
+          'userProfileComponentModel (UserProfileComponent)':
+              userProfileComponentModel?.toWidgetClassDebugData(),
           'cancelSecondaryButtonModel (CancelSecondaryButton)':
               cancelSecondaryButtonModel?.toWidgetClassDebugData(),
           'primaryButtonModel (PrimaryButton)':

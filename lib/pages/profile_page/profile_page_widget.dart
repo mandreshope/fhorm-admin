@@ -7,6 +7,7 @@ import '/components/password_text_field_component/password_text_field_component_
 import '/components/primary_button/primary_button_widget.dart';
 import '/components/secondary_button/secondary_button_widget.dart';
 import '/components/text_field_component/text_field_component_widget.dart';
+import '/components/user_profile_component/user_profile_component_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -248,6 +249,271 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
+                                          Container(
+                                            width: 88.7,
+                                            height: 88.2,
+                                            decoration: BoxDecoration(),
+                                            child: Align(
+                                              alignment: AlignmentDirectional(
+                                                  0.0, 0.0),
+                                              child: Stack(
+                                                alignment: AlignmentDirectional(
+                                                    0.0, 0.0),
+                                                children: [
+                                                  Container(
+                                                    width: 64.77,
+                                                    height: 90.0,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              14.0),
+                                                    ),
+                                                    child: Stack(
+                                                      children: [
+                                                        Container(
+                                                          width: 80.0,
+                                                          height: 65.0,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .primaryBackground,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        80.0),
+                                                          ),
+                                                          child: Icon(
+                                                            Icons.person,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .primaryText,
+                                                            size: 24.0,
+                                                          ),
+                                                        ),
+                                                        if (_model.userState
+                                                                    ?.imageProfil !=
+                                                                null &&
+                                                            _model.userState
+                                                                    ?.imageProfil !=
+                                                                '')
+                                                          Container(
+                                                            width: 80.0,
+                                                            height: 65.0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          60.0),
+                                                            ),
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          60.0),
+                                                              child:
+                                                                  Image.network(
+                                                                '${_model.userState?.imageProfil}',
+                                                                fit: BoxFit
+                                                                    .cover,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  if (_model
+                                                          .photoProfilLoadingState ==
+                                                      false)
+                                                    Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              0.61, 0.6),
+                                                      child:
+                                                          FlutterFlowIconButton(
+                                                        borderRadius: 60.0,
+                                                        buttonSize: 30.0,
+                                                        fillColor: FFAppState()
+                                                            .primaryColor,
+                                                        icon: Icon(
+                                                          Icons.edit,
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .info,
+                                                          size: 15.0,
+                                                        ),
+                                                        onPressed: () async {
+                                                          await actions
+                                                              .pickPhotosAction(
+                                                            context,
+                                                            (file) async {
+                                                              _model.photoProfilLoadingState =
+                                                                  true;
+                                                              safeSetState(
+                                                                  () {});
+                                                              await actions
+                                                                  .updateUserPhotoProfilApiAction(
+                                                                () async {},
+                                                                (message) async {},
+                                                                FFAppState()
+                                                                    .user
+                                                                    .id,
+                                                                file,
+                                                              );
+                                                              _model.photoProfilLoadingState =
+                                                                  false;
+                                                              safeSetState(
+                                                                  () {});
+                                                              await actions
+                                                                  .getUserByIdApiAction(
+                                                                (data) async {
+                                                                  _model.userState =
+                                                                      data;
+                                                                  safeSetState(
+                                                                      () {});
+                                                                  await Future
+                                                                      .wait([
+                                                                    Future(
+                                                                        () async {
+                                                                      safeSetState(
+                                                                          () {
+                                                                        _model
+                                                                            .usernameTextFieldComponentModel
+                                                                            .textController
+                                                                            ?.text = _model.userState!.nomUtilisateur;
+                                                                      });
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      safeSetState(
+                                                                          () {
+                                                                        _model
+                                                                            .nomTextFieldComponentModel
+                                                                            .textController
+                                                                            ?.text = _model.userState!.nom;
+                                                                      });
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      safeSetState(
+                                                                          () {
+                                                                        _model
+                                                                            .prenomTextFieldComponentModel
+                                                                            .textController
+                                                                            ?.text = _model.userState!.prenom;
+                                                                      });
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      safeSetState(
+                                                                          () {
+                                                                        _model
+                                                                            .emailTextFieldComponentModel
+                                                                            .textController
+                                                                            ?.text = _model.userState!.email;
+                                                                      });
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      _model.birthdateSelectedState = functions.dateTimeParseFunction(_model
+                                                                          .userState
+                                                                          ?.dateNaissance);
+                                                                      safeSetState(
+                                                                          () {});
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      safeSetState(
+                                                                          () {
+                                                                        _model.actifBooleanFieldComponentModel.switchValue = _model
+                                                                            .userState!
+                                                                            .actif;
+                                                                      });
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      _model.roleSelectedState = _model
+                                                                          .userState
+                                                                          ?.role
+                                                                          ?.id;
+                                                                      safeSetState(
+                                                                          () {});
+                                                                    }),
+                                                                    Future(
+                                                                        () async {
+                                                                      await actions
+                                                                          .imageUrlToFFUploadedFileAction(
+                                                                        data.imageProfil,
+                                                                        (file) async {
+                                                                          _model.photoLogoFile =
+                                                                              file;
+                                                                          safeSetState(
+                                                                              () {});
+                                                                        },
+                                                                      );
+                                                                    }),
+                                                                  ]);
+                                                                },
+                                                                (message) async {},
+                                                                FFAppState()
+                                                                    .user
+                                                                    .id,
+                                                              );
+                                                            },
+                                                            (message) async {},
+                                                          );
+                                                        },
+                                                      ),
+                                                    ),
+                                                  if (_model
+                                                          .photoProfilLoadingState ==
+                                                      true)
+                                                    Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              0.61, 0.6),
+                                                      child: Container(
+                                                        width: 35.0,
+                                                        height: 35.0,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryBackground,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                                      60.0),
+                                                        ),
+                                                        alignment:
+                                                            AlignmentDirectional(
+                                                                0.0, 0.0),
+                                                        child: Align(
+                                                          alignment:
+                                                              AlignmentDirectional(
+                                                                  0.0, 0.0),
+                                                          child: Padding(
+                                                            padding:
+                                                                EdgeInsets.all(
+                                                                    6.0),
+                                                            child: Container(
+                                                              width: 25.0,
+                                                              height: 25.0,
+                                                              child: custom_widgets
+                                                                  .LoadingProgressWidget(
+                                                                width: 25.0,
+                                                                height: 25.0,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
                                           Expanded(
                                             child: Column(
                                               mainAxisSize: MainAxisSize.max,
@@ -329,143 +595,44 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                                         ].divide(SizedBox(width: 10.0)),
                                       ),
                                     ),
-                                    Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      children: [
-                                        wrapWithModel(
-                                          model: _model.nightModeButtonModel,
-                                          updateCallback: () =>
-                                              safeSetState(() {}),
-                                          child: Builder(builder: (_) {
-                                            return DebugFlutterFlowModelContext(
-                                              rootModel: _model.rootModel,
-                                              child: NightModeButtonWidget(),
-                                            );
-                                          }),
-                                        ),
-                                        if (true == false)
-                                          Padding(
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    16.0, 12.0, 16.0, 12.0),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              children: [
-                                                Container(
-                                                  width: 50.0,
-                                                  height: 50.0,
-                                                  decoration: BoxDecoration(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .accent1,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12.0),
-                                                    border: Border.all(
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .primary,
-                                                      width: 2.0,
-                                                    ),
-                                                  ),
-                                                  child: Padding(
-                                                    padding:
-                                                        EdgeInsets.all(2.0),
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8.0),
-                                                      child: Image.asset(
-                                                        'assets/images/FHORM_LOGO1_1.png',
-                                                        width: 44.0,
-                                                        height: 44.0,
-                                                        fit: BoxFit.cover,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                                if (responsiveVisibility(
-                                                  context: context,
-                                                  phone: false,
-                                                ))
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(12.0, 0.0,
-                                                                0.0, 0.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          'Fhorm Admin',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyLarge
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyLarge
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyLarge
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                        Text(
-                                                          'fhorm@gmail.com',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .labelMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .poppins(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                              ],
+                                    Expanded(
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          Flexible(
+                                            child: wrapWithModel(
+                                              model:
+                                                  _model.nightModeButtonModel,
+                                              updateCallback: () =>
+                                                  safeSetState(() {}),
+                                              child: Builder(builder: (_) {
+                                                return DebugFlutterFlowModelContext(
+                                                  rootModel: _model.rootModel,
+                                                  child:
+                                                      NightModeButtonWidget(),
+                                                );
+                                              }),
                                             ),
                                           ),
-                                      ],
+                                          Flexible(
+                                            child: wrapWithModel(
+                                              model: _model
+                                                  .userProfileComponentModel,
+                                              updateCallback: () =>
+                                                  safeSetState(() {}),
+                                              child: Builder(builder: (_) {
+                                                return DebugFlutterFlowModelContext(
+                                                  rootModel: _model.rootModel,
+                                                  child:
+                                                      UserProfileComponentWidget(),
+                                                );
+                                              }),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -1436,271 +1603,255 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                                                           ].divide(SizedBox(
                                                               width: 20.0)),
                                                         ),
-                                                      Column(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          Row(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
-                                                            children: [
-                                                              Align(
-                                                                alignment:
-                                                                    AlignmentDirectional(
-                                                                        -1.0,
-                                                                        0.0),
-                                                                child: Text(
-                                                                  'Photo de profil',
-                                                                  style: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .override(
-                                                                        font: GoogleFonts
-                                                                            .poppins(
+                                                      if (true == false)
+                                                        Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
+                                                          children: [
+                                                            Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              children: [
+                                                                Align(
+                                                                  alignment:
+                                                                      AlignmentDirectional(
+                                                                          -1.0,
+                                                                          0.0),
+                                                                  child: Text(
+                                                                    'Photo de profil',
+                                                                    style: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .override(
+                                                                          font:
+                                                                              GoogleFonts.poppins(
+                                                                            fontWeight:
+                                                                                FontWeight.w500,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                          letterSpacing:
+                                                                              0.0,
                                                                           fontWeight:
                                                                               FontWeight.w500,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
-                                                                        letterSpacing:
-                                                                            0.0,
-                                                                        fontWeight:
-                                                                            FontWeight.w500,
-                                                                        fontStyle: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .fontStyle,
-                                                                      ),
+                                                                  ),
                                                                 ),
-                                                              ),
-                                                              Align(
-                                                                alignment:
-                                                                    AlignmentDirectional(
-                                                                        -1.0,
-                                                                        0.0),
-                                                                child: Text(
-                                                                  '*',
-                                                                  style: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .override(
-                                                                        font: GoogleFonts
-                                                                            .poppins(
+                                                                Align(
+                                                                  alignment:
+                                                                      AlignmentDirectional(
+                                                                          -1.0,
+                                                                          0.0),
+                                                                  child: Text(
+                                                                    '*',
+                                                                    style: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .override(
+                                                                          font:
+                                                                              GoogleFonts.poppins(
+                                                                            fontWeight:
+                                                                                FontWeight.bold,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).error,
+                                                                          letterSpacing:
+                                                                              0.0,
                                                                           fontWeight:
                                                                               FontWeight.bold,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .error,
-                                                                        letterSpacing:
-                                                                            0.0,
-                                                                        fontWeight:
-                                                                            FontWeight.bold,
-                                                                        fontStyle: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .fontStyle,
-                                                                      ),
+                                                                  ),
                                                                 ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                          Container(
-                                                            width:
-                                                                double.infinity,
-                                                            height: 300.0,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .secondaryBackground,
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          8.0),
+                                                              ],
                                                             ),
-                                                            alignment:
-                                                                AlignmentDirectional(
-                                                                    0.0, 0.0),
-                                                            child: Column(
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .min,
-                                                              children: [
-                                                                if (_model.photoLogoFile ==
-                                                                        null ||
-                                                                    (_model
-                                                                            .photoLogoFile
-                                                                            ?.bytes
-                                                                            ?.isEmpty ??
-                                                                        true))
-                                                                  InkWell(
-                                                                    splashColor:
-                                                                        Colors
-                                                                            .transparent,
-                                                                    focusColor:
-                                                                        Colors
-                                                                            .transparent,
-                                                                    hoverColor:
-                                                                        Colors
-                                                                            .transparent,
-                                                                    highlightColor:
-                                                                        Colors
-                                                                            .transparent,
-                                                                    onTap:
-                                                                        () async {
-                                                                      await actions
-                                                                          .pickPhotosAction(
-                                                                        context,
-                                                                        (file) async {
-                                                                          _model.photoLogoFile =
-                                                                              file;
-                                                                          safeSetState(
-                                                                              () {});
-                                                                        },
-                                                                        (message) async {},
-                                                                      );
-                                                                    },
-                                                                    child:
-                                                                        Container(
+                                                            Container(
+                                                              width: double
+                                                                  .infinity,
+                                                              height: 300.0,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .secondaryBackground,
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            8.0),
+                                                              ),
+                                                              alignment:
+                                                                  AlignmentDirectional(
+                                                                      0.0, 0.0),
+                                                              child: Column(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .min,
+                                                                children: [
+                                                                  if (_model.photoLogoFile ==
+                                                                          null ||
+                                                                      (_model
+                                                                              .photoLogoFile
+                                                                              ?.bytes
+                                                                              ?.isEmpty ??
+                                                                          true))
+                                                                    InkWell(
+                                                                      splashColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      focusColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      hoverColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      highlightColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      onTap:
+                                                                          () async {
+                                                                        await actions
+                                                                            .pickPhotosAction(
+                                                                          context,
+                                                                          (file) async {
+                                                                            _model.photoLogoFile =
+                                                                                file;
+                                                                            safeSetState(() {});
+                                                                          },
+                                                                          (message) async {},
+                                                                        );
+                                                                      },
+                                                                      child:
+                                                                          Container(
+                                                                        width:
+                                                                            200.0,
+                                                                        height:
+                                                                            200.0,
+                                                                        decoration:
+                                                                            BoxDecoration(
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).primaryBackground,
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(8.0),
+                                                                        ),
+                                                                        child:
+                                                                            Visibility(
+                                                                          visible:
+                                                                              _model.photoLogoFile == null || (_model.photoLogoFile?.bytes?.isEmpty ?? true),
+                                                                          child:
+                                                                              Column(
+                                                                            mainAxisSize:
+                                                                                MainAxisSize.max,
+                                                                            mainAxisAlignment:
+                                                                                MainAxisAlignment.center,
+                                                                            children: [
+                                                                              Icon(
+                                                                                Icons.add_photo_alternate_outlined,
+                                                                                color: FlutterFlowTheme.of(context).primaryText,
+                                                                                size: 24.0,
+                                                                              ),
+                                                                              Text(
+                                                                                'Cliquez pour ajouter une image',
+                                                                                textAlign: TextAlign.center,
+                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                      font: GoogleFonts.poppins(
+                                                                                        fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                      ),
+                                                                                      letterSpacing: 0.0,
+                                                                                      fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                    ),
+                                                                              ),
+                                                                            ],
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  if (_model.photoLogoFile !=
+                                                                          null &&
+                                                                      (_model
+                                                                              .photoLogoFile
+                                                                              ?.bytes
+                                                                              ?.isNotEmpty ??
+                                                                          false))
+                                                                    Container(
                                                                       width:
                                                                           200.0,
                                                                       height:
                                                                           200.0,
                                                                       decoration:
                                                                           BoxDecoration(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primaryBackground,
                                                                         borderRadius:
                                                                             BorderRadius.circular(8.0),
                                                                       ),
                                                                       child:
-                                                                          Visibility(
-                                                                        visible: _model.photoLogoFile ==
-                                                                                null ||
-                                                                            (_model.photoLogoFile?.bytes?.isEmpty ??
-                                                                                true),
-                                                                        child:
-                                                                            Column(
-                                                                          mainAxisSize:
-                                                                              MainAxisSize.max,
-                                                                          mainAxisAlignment:
-                                                                              MainAxisAlignment.center,
-                                                                          children: [
-                                                                            Icon(
-                                                                              Icons.add_photo_alternate_outlined,
-                                                                              color: FlutterFlowTheme.of(context).primaryText,
-                                                                              size: 24.0,
+                                                                          Stack(
+                                                                        alignment: AlignmentDirectional(
+                                                                            0.0,
+                                                                            0.0),
+                                                                        children: [
+                                                                          Container(
+                                                                            decoration:
+                                                                                BoxDecoration(
+                                                                              color: FlutterFlowTheme.of(context).primaryBackground,
+                                                                              borderRadius: BorderRadius.circular(8.0),
                                                                             ),
-                                                                            Text(
-                                                                              'Cliquez pour ajouter une image',
-                                                                              textAlign: TextAlign.center,
-                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                    font: GoogleFonts.poppins(
-                                                                                      fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                    ),
-                                                                                    letterSpacing: 0.0,
-                                                                                    fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                  ),
+                                                                            child:
+                                                                                ClipRRect(
+                                                                              borderRadius: BorderRadius.circular(8.0),
+                                                                              child: Image.memory(
+                                                                                _model.photoLogoFile?.bytes ?? Uint8List.fromList([]),
+                                                                                width: 180.0,
+                                                                                height: 180.0,
+                                                                                fit: BoxFit.cover,
+                                                                              ),
                                                                             ),
-                                                                          ],
-                                                                        ),
+                                                                          ),
+                                                                          Align(
+                                                                            alignment:
+                                                                                AlignmentDirectional(1.0, -1.0),
+                                                                            child:
+                                                                                FlutterFlowIconButton(
+                                                                              borderRadius: 60.0,
+                                                                              buttonSize: 35.0,
+                                                                              fillColor: valueOrDefault<Color>(
+                                                                                FFAppState().primaryColor,
+                                                                                FlutterFlowTheme.of(context).primary,
+                                                                              ),
+                                                                              icon: Icon(
+                                                                                Icons.edit_sharp,
+                                                                                color: FlutterFlowTheme.of(context).info,
+                                                                                size: 20.0,
+                                                                              ),
+                                                                              onPressed: () async {
+                                                                                await actions.pickPhotosAction(
+                                                                                  context,
+                                                                                  (file) async {
+                                                                                    _model.photoLogoFile = file;
+                                                                                    safeSetState(() {});
+                                                                                  },
+                                                                                  (message) async {},
+                                                                                );
+                                                                              },
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
                                                                     ),
-                                                                  ),
-                                                                if (_model.photoLogoFile !=
-                                                                        null &&
-                                                                    (_model
-                                                                            .photoLogoFile
-                                                                            ?.bytes
-                                                                            ?.isNotEmpty ??
-                                                                        false))
-                                                                  Container(
-                                                                    width:
-                                                                        200.0,
-                                                                    height:
-                                                                        200.0,
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              8.0),
-                                                                    ),
-                                                                    child:
-                                                                        Stack(
-                                                                      alignment:
-                                                                          AlignmentDirectional(
-                                                                              0.0,
-                                                                              0.0),
-                                                                      children: [
-                                                                        Container(
-                                                                          decoration:
-                                                                              BoxDecoration(
-                                                                            color:
-                                                                                FlutterFlowTheme.of(context).primaryBackground,
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          child:
-                                                                              ClipRRect(
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                            child:
-                                                                                Image.memory(
-                                                                              _model.photoLogoFile?.bytes ?? Uint8List.fromList([]),
-                                                                              width: 180.0,
-                                                                              height: 180.0,
-                                                                              fit: BoxFit.cover,
-                                                                            ),
-                                                                          ),
-                                                                        ),
-                                                                        Align(
-                                                                          alignment: AlignmentDirectional(
-                                                                              1.0,
-                                                                              -1.0),
-                                                                          child:
-                                                                              FlutterFlowIconButton(
-                                                                            borderRadius:
-                                                                                60.0,
-                                                                            buttonSize:
-                                                                                35.0,
-                                                                            fillColor:
-                                                                                valueOrDefault<Color>(
-                                                                              FFAppState().primaryColor,
-                                                                              FlutterFlowTheme.of(context).primary,
-                                                                            ),
-                                                                            icon:
-                                                                                Icon(
-                                                                              Icons.edit_sharp,
-                                                                              color: FlutterFlowTheme.of(context).info,
-                                                                              size: 20.0,
-                                                                            ),
-                                                                            onPressed:
-                                                                                () async {
-                                                                              await actions.pickPhotosAction(
-                                                                                context,
-                                                                                (file) async {
-                                                                                  _model.photoLogoFile = file;
-                                                                                  safeSetState(() {});
-                                                                                },
-                                                                                (message) async {},
-                                                                              );
-                                                                            },
-                                                                          ),
-                                                                        ),
-                                                                      ],
-                                                                    ),
-                                                                  ),
-                                                              ],
+                                                                ],
+                                                              ),
                                                             ),
-                                                          ),
-                                                        ].divide(SizedBox(
-                                                            height: 5.0)),
-                                                      ),
+                                                          ].divide(SizedBox(
+                                                              height: 5.0)),
+                                                        ),
                                                     ].divide(
                                                         SizedBox(height: 20.0)),
                                                   ),
