@@ -10,6 +10,7 @@ class UtilisateurStruct extends BaseStruct {
     int? id,
     String? nomUtilisateur,
     String? motDePasse,
+    String? imageProfil,
     String? email,
     String? prenom,
     String? nom,
@@ -20,6 +21,7 @@ class UtilisateurStruct extends BaseStruct {
   })  : _id = id,
         _nomUtilisateur = nomUtilisateur,
         _motDePasse = motDePasse,
+        _imageProfil = imageProfil,
         _email = email,
         _prenom = prenom,
         _nom = nom,
@@ -59,6 +61,16 @@ class UtilisateurStruct extends BaseStruct {
   }
 
   bool hasMotDePasse() => _motDePasse != null;
+
+  // "imageProfil" field.
+  String? _imageProfil;
+  String get imageProfil => _imageProfil ?? '';
+  set imageProfil(String? val) {
+    _imageProfil = val;
+    debugLog();
+  }
+
+  bool hasImageProfil() => _imageProfil != null;
 
   // "email" field.
   String? _email;
@@ -150,6 +162,7 @@ class UtilisateurStruct extends BaseStruct {
         id: castToType<int>(data['id']),
         nomUtilisateur: data['nomUtilisateur'] as String?,
         motDePasse: data['motDePasse'] as String?,
+        imageProfil: data['imageProfil'] as String?,
         email: data['email'] as String?,
         prenom: data['prenom'] as String?,
         nom: data['nom'] as String?,
@@ -172,6 +185,7 @@ class UtilisateurStruct extends BaseStruct {
         'id': _id,
         'nomUtilisateur': _nomUtilisateur,
         'motDePasse': _motDePasse,
+        'imageProfil': _imageProfil,
         'email': _email,
         'prenom': _prenom,
         'nom': _nom,
@@ -193,6 +207,10 @@ class UtilisateurStruct extends BaseStruct {
         ),
         'motDePasse': serializeParam(
           _motDePasse,
+          ParamType.String,
+        ),
+        'imageProfil': serializeParam(
+          _imageProfil,
           ParamType.String,
         ),
         'email': serializeParam(
@@ -240,6 +258,11 @@ class UtilisateurStruct extends BaseStruct {
         ),
         motDePasse: deserializeParam(
           data['motDePasse'],
+          ParamType.String,
+          false,
+        ),
+        imageProfil: deserializeParam(
+          data['imageProfil'],
           ParamType.String,
           false,
         ),
@@ -301,6 +324,12 @@ class UtilisateurStruct extends BaseStruct {
           name: 'String',
           nullable: false,
         ),
+        'imageProfil': debugSerializeParam(
+          imageProfil,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
         'email': debugSerializeParam(
           email,
           ParamType.String,
@@ -356,6 +385,7 @@ class UtilisateurStruct extends BaseStruct {
         id == other.id &&
         nomUtilisateur == other.nomUtilisateur &&
         motDePasse == other.motDePasse &&
+        imageProfil == other.imageProfil &&
         email == other.email &&
         prenom == other.prenom &&
         nom == other.nom &&
@@ -370,6 +400,7 @@ class UtilisateurStruct extends BaseStruct {
         id,
         nomUtilisateur,
         motDePasse,
+        imageProfil,
         email,
         prenom,
         nom,
@@ -384,6 +415,7 @@ UtilisateurStruct createUtilisateurStruct({
   int? id,
   String? nomUtilisateur,
   String? motDePasse,
+  String? imageProfil,
   String? email,
   String? prenom,
   String? nom,
@@ -395,6 +427,7 @@ UtilisateurStruct createUtilisateurStruct({
       id: id,
       nomUtilisateur: nomUtilisateur,
       motDePasse: motDePasse,
+      imageProfil: imageProfil,
       email: email,
       prenom: prenom,
       nom: nom,

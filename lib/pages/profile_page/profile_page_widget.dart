@@ -105,6 +105,15 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                     _model.roleSelectedState = _model.userState?.role?.id;
                     safeSetState(() {});
                   }),
+                  Future(() async {
+                    await actions.imageUrlToFFUploadedFileAction(
+                      data.imageProfil,
+                      (file) async {
+                        _model.photoLogoFile = file;
+                        safeSetState(() {});
+                      },
+                    );
+                  }),
                 ]);
               },
               (message) async {},
@@ -643,7 +652,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                                                                 .showSnackBar(
                                                               SnackBar(
                                                                 content: Text(
-                                                                  'Un utilisateur a été modifié avec succès',
+                                                                  'Profil a été modifié avec succès',
                                                                   style: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodySmall
@@ -723,6 +732,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                                                           },
                                                           _model.rolesState,
                                                           FFAppState().user.id,
+                                                          _model.photoLogoFile,
                                                         );
                                                       } else {
                                                         ScaffoldMessenger.of(
