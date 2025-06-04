@@ -75,7 +75,13 @@ const debugRouteLinkMap = {
   '/profilePage':
       'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=ProfilePage',
   '/welcomeConfigPage':
-      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=WelcomeConfigPage'
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=WelcomeConfigPage',
+  '/typeCuisinesPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeCuisinesPage',
+  '/typeCuisinesEditPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeCuisinesEditPage',
+  '/typeCuisinesAddPage':
+      'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=TypeCuisinesAddPage'
 };
 
 class AppStateNotifier extends ChangeNotifier {
@@ -268,6 +274,26 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: WelcomeConfigPageWidget.routeName,
           path: WelcomeConfigPageWidget.routePath,
           builder: (context, params) => WelcomeConfigPageWidget(),
+        ),
+        FFRoute(
+          name: TypeCuisinesPageWidget.routeName,
+          path: TypeCuisinesPageWidget.routePath,
+          builder: (context, params) => TypeCuisinesPageWidget(),
+        ),
+        FFRoute(
+          name: TypeCuisinesEditPageWidget.routeName,
+          path: TypeCuisinesEditPageWidget.routePath,
+          builder: (context, params) => TypeCuisinesEditPageWidget(
+            id: params.getParam(
+              'id',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: TypeCuisinesAddPageWidget.routeName,
+          path: TypeCuisinesAddPageWidget.routePath,
+          builder: (context, params) => TypeCuisinesAddPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: [routeObserver],

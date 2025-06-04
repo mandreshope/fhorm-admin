@@ -4,6 +4,7 @@ export 'auth_interceptor.dart' show authInterceptor;
 export 'reset_password_request_api_action.dart'
     show resetPasswordRequestApiAction;
 export 'add_type_chambres_api_action.dart' show addTypeChambresApiAction;
+export 'add_type_cuisines_api_action.dart' show addTypeCuisinesApiAction;
 export 'add_configuration_api_action.dart' show addConfigurationApiAction;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
 export 'add_categorie_api_action.dart' show addCategorieApiAction;
@@ -12,6 +13,7 @@ export 'add_region_api_action.dart' show addRegionApiAction;
 export 'update_user_api_action.dart' show updateUserApiAction;
 export 'add_user_api_action.dart' show addUserApiAction;
 export 'delete_type_chambres_api_action.dart' show deleteTypeChambresApiAction;
+export 'delete_type_cuisines_api_action.dart' show deleteTypeCuisinesApiAction;
 export 'delete_etablissement_api_action.dart' show deleteEtablissementApiAction;
 export 'delete_categorie_api_action.dart' show deleteCategorieApiAction;
 export 'delete_region_api_action.dart' show deleteRegionApiAction;
@@ -35,6 +37,8 @@ export 'get_type_cuisines_api_action.dart' show getTypeCuisinesApiAction;
 export 'get_regions_by_name_api_action.dart' show getRegionsByNameApiAction;
 export 'get_type_chambres_by_id_api_action.dart'
     show getTypeChambresByIdApiAction;
+export 'get_type_cuisines_by_id_api_action.dart'
+    show getTypeCuisinesByIdApiAction;
 export 'get_type_chambres_api_action.dart' show getTypeChambresApiAction;
 export 'get_roles_by_name_api_action.dart' show getRolesByNameApiAction;
 export 'get_categorie_by_id_api_action.dart' show getCategorieByIdApiAction;
@@ -52,8 +56,12 @@ export 'get_utilisateurs_by_name_api_action.dart'
 export 'add_etablissement_api_action.dart' show addEtablissementApiAction;
 export 'go_to_type_chambres_add_page_action.dart'
     show goToTypeChambresAddPageAction;
+export 'go_to_type_cuisines_add_page_action.dart'
+    show goToTypeCuisinesAddPageAction;
 export 'go_to_type_chambres_edit_page_action.dart'
     show goToTypeChambresEditPageAction;
+export 'go_to_type_cuisines_edit_page_action.dart'
+    show goToTypeCuisinesEditPageAction;
 export 'get_roles_api_action.dart' show getRolesApiAction;
 export 'go_to_establishment_add_page_action.dart'
     show goToEstablishmentAddPageAction;
@@ -75,6 +83,7 @@ export 'set_dark_color_theme_action.dart' show setDarkColorThemeAction;
 export 'images_url_to_f_f_uploaded_files_action.dart'
     show imagesUrlToFFUploadedFilesAction;
 export 'update_type_chambres_api_action.dart' show updateTypeChambresApiAction;
+export 'update_type_cuisines_api_action.dart' show updateTypeCuisinesApiAction;
 export 'update_configuration_api_action.dart' show updateConfigurationApiAction;
 export 'update_configuration_and_theme_api_action.dart'
     show updateConfigurationAndThemeApiAction;

@@ -162,8 +162,8 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFFF5963);
   late Color info = const Color(0xFFFFFFFF);
 
-  late Color navBarColor = Color(0xFFEBF3FF);
-  late Color navBarColor2 = Color(0xFFE6F0FF);
+  late Color navBarColor = const Color(0xFFEBF3FF);
+  late Color navBarColor2 = const Color(0xFFE6F0FF);
 }
 
 abstract class Typography {
@@ -351,8 +351,8 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFFF5963);
   late Color info = const Color(0xFFFFFFFF);
 
-  late Color navBarColor = Color(0xFF4B586C);
-  late Color navBarColor2 = Color(0xC14B586C);
+  late Color navBarColor = const Color(0xFF4B586C);
+  late Color navBarColor2 = const Color(0xC14B586C);
 }
 
 extension TextStyleHelper on TextStyle {

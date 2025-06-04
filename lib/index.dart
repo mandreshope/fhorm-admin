@@ -44,3 +44,9 @@ export '/pages/type_chambres_add_page/type_chambres_add_page_widget.dart'
 export '/pages/profile_page/profile_page_widget.dart' show ProfilePageWidget;
 export '/pages/welcome_config_page/welcome_config_page_widget.dart'
     show WelcomeConfigPageWidget;
+export '/pages/type_cuisines_page/type_cuisines_page_widget.dart'
+    show TypeCuisinesPageWidget;
+export '/pages/type_cuisines_edit_page/type_cuisines_edit_page_widget.dart'
+    show TypeCuisinesEditPageWidget;
+export '/pages/type_cuisines_add_page/type_cuisines_add_page_widget.dart'
+    show TypeCuisinesAddPageWidget;
