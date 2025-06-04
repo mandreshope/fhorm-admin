@@ -4,6 +4,8 @@ export 'auth_interceptor.dart' show authInterceptor;
 export 'reset_password_request_api_action.dart'
     show resetPasswordRequestApiAction;
 export 'add_type_chambres_api_action.dart' show addTypeChambresApiAction;
+export 'get_type_cuisines_by_name_api_action.dart'
+    show getTypeCuisinesByNameApiAction;
 export 'add_type_cuisines_api_action.dart' show addTypeCuisinesApiAction;
 export 'add_configuration_api_action.dart' show addConfigurationApiAction;
 export 'update_etablissement_api_action.dart' show updateEtablissementApiAction;
