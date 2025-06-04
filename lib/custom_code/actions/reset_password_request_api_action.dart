@@ -32,6 +32,11 @@ Future resetPasswordRequestApiAction(
     }
   } catch (e) {
     debugPrint('error: $e');
+    if (e is DioException) {
+      debugPrint('error: ${e.response?.data["message"]}');
+      onError?.call(e.response?.data["message"]);
+      return;
+    }
     onError?.call(e.toString());
   }
 }
