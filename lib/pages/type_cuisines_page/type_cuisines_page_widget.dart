@@ -425,8 +425,10 @@ class _TypeCuisinesPageWidgetState extends State<TypeCuisinesPageWidget>
                                                 _model.loadingState = true;
                                                 safeSetState(() {});
                                                 await actions
-                                                    .getTypeChambresByNameApiAction(
+                                                    .getTypeCuisinesByNameApiAction(
                                                   (data) async {
+                                                    _model.typeCuisinesState =
+                                                        data;
                                                     safeSetState(() {});
                                                   },
                                                   (message) async {},
