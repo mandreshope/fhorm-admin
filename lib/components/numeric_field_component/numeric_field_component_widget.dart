@@ -242,7 +242,7 @@ class _NumericFieldComponentWidgetState
               cursorColor: FlutterFlowTheme.of(context).primaryText,
               validator: _model.textControllerValidator.asValidator(context),
               inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp('^[0-9\\-,.]+\$'))
+                FilteringTextInputFormatter.allow(RegExp('^[0-9\\-.]+\$'))
               ],
             ),
           ),

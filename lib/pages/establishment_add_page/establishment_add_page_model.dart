@@ -21,7 +21,6 @@ import '/index.dart';
 import 'establishment_add_page_widget.dart' show EstablishmentAddPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -99,29 +98,29 @@ class EstablishmentAddPageModel
     debugLogWidgetClass(this);
   }
 
-  PrixMenuPageStruct? _prixMenusState;
-  set prixMenusState(PrixMenuPageStruct? value) {
+  PrixMenuStruct? _prixMenusState;
+  set prixMenusState(PrixMenuStruct? value) {
     _prixMenusState = value;
     debugLogWidgetClass(this);
   }
 
-  PrixMenuPageStruct? get prixMenusState =>
+  PrixMenuStruct? get prixMenusState =>
       _prixMenusState?..logger = () => debugLogWidgetClass(this);
-  void updatePrixMenusStateStruct(Function(PrixMenuPageStruct) updateFn) {
-    updateFn(prixMenusState ??= PrixMenuPageStruct());
+  void updatePrixMenusStateStruct(Function(PrixMenuStruct) updateFn) {
+    updateFn(prixMenusState ??= PrixMenuStruct());
     debugLogWidgetClass(this);
   }
 
-  PrixPlatPageStruct? _prixPlatsState;
-  set prixPlatsState(PrixPlatPageStruct? value) {
+  PrixPlatStruct? _prixPlatsState;
+  set prixPlatsState(PrixPlatStruct? value) {
     _prixPlatsState = value;
     debugLogWidgetClass(this);
   }
 
-  PrixPlatPageStruct? get prixPlatsState =>
+  PrixPlatStruct? get prixPlatsState =>
       _prixPlatsState?..logger = () => debugLogWidgetClass(this);
-  void updatePrixPlatsStateStruct(Function(PrixPlatPageStruct) updateFn) {
-    updateFn(prixPlatsState ??= PrixPlatPageStruct());
+  void updatePrixPlatsStateStruct(Function(PrixPlatStruct) updateFn) {
+    updateFn(prixPlatsState ??= PrixPlatStruct());
     debugLogWidgetClass(this);
   }
 
@@ -359,30 +358,12 @@ class EstablishmentAddPageModel
   late LabelFormModel labelFormModel4;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel5;
-  // State field(s) for PrixMenuMinTextField widget.
-  FocusNode? prixMenuMinTextFieldFocusNode;
-  TextEditingController? prixMenuMinTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixMenuMinTextFieldTextControllerValidator;
-  // State field(s) for PrixMenuMaxTextField widget.
-  FocusNode? prixMenuMaxTextFieldFocusNode;
-  TextEditingController? prixMenuMaxTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixMenuMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel6;
-  // State field(s) for PrixPlatMinTextField widget.
-  FocusNode? prixPlatMinTextFieldFocusNode;
-  TextEditingController? prixPlatMinTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixPlatMinTextFieldTextControllerValidator;
-  // State field(s) for PrixPlatMaxTextField widget.
-  FocusNode? prixPlatMaxTextFieldFocusNode;
-  TextEditingController? prixPlatMaxTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixPlatMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel7;
+  // Model for LabelForm component.
+  late LabelFormModel labelFormModel8;
 
   final Map<String, DebugDataField> debugGeneratorVariables = {};
   final Map<String, DebugDataField> debugBackendQueries = {};
@@ -424,6 +405,7 @@ class EstablishmentAddPageModel
     labelFormModel5 = createModel(context, () => LabelFormModel());
     labelFormModel6 = createModel(context, () => LabelFormModel());
     labelFormModel7 = createModel(context, () => LabelFormModel());
+    labelFormModel8 = createModel(context, () => LabelFormModel());
     nomTextFieldComponentModel.textControllerValidator =
         _formTextFieldValidator1;
     phoneTextFieldComponentModel.textControllerValidator =
@@ -461,20 +443,9 @@ class EstablishmentAddPageModel
     labelFormModel3.dispose();
     labelFormModel4.dispose();
     labelFormModel5.dispose();
-    prixMenuMinTextFieldFocusNode?.dispose();
-    prixMenuMinTextFieldTextController?.dispose();
-
-    prixMenuMaxTextFieldFocusNode?.dispose();
-    prixMenuMaxTextFieldTextController?.dispose();
-
     labelFormModel6.dispose();
-    prixPlatMinTextFieldFocusNode?.dispose();
-    prixPlatMinTextFieldTextController?.dispose();
-
-    prixPlatMaxTextFieldFocusNode?.dispose();
-    prixPlatMaxTextFieldTextController?.dispose();
-
     labelFormModel7.dispose();
+    labelFormModel8.dispose();
   }
 
   /// Action blocks.
@@ -513,16 +484,12 @@ class EstablishmentAddPageModel
           typeChambre: functions
               .toListTypeChambreFunction(typeChambreSelectedState.toList()),
           prixMenu: PrixMenuStruct(
-            montantMin: functions
-                .toDoubleFunction(prixMenuMinTextFieldTextController.text),
-            montantMax: functions
-                .toDoubleFunction(prixMenuMaxTextFieldTextController.text),
+            montantMin: prixMenusState?.montantMin,
+            montantMax: prixMenusState?.montantMax,
           ),
           prixPlat: PrixPlatStruct(
-            montantMin: functions
-                .toDoubleFunction(prixPlatMinTextFieldTextController.text),
-            montantMax: functions
-                .toDoubleFunction(prixPlatMaxTextFieldTextController.text),
+            montantMin: prixPlatsState?.montantMin,
+            montantMax: prixPlatsState?.montantMax,
           ),
           promotions: functions
               .toListPromotionFunction(promotionSelectedState.toList()),
@@ -710,8 +677,8 @@ class EstablishmentAddPageModel
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
             searchReference:
-                'reference=QjYKFwoOcHJpeE1lbnVzU3RhdGUSBXYzMTdychsIFCoXEhUKDFByaXhNZW51UGFnZRIFdWZzdGlQAVoOcHJpeE1lbnVzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
-            name: 'PrixMenuPage',
+                'reference=QjIKFwoOcHJpeE1lbnVzU3RhdGUSBXYzMTdychcIFCoTEhEKCFByaXhNZW51EgVweWl6ZVABWg5wcml4TWVudXNTdGF0ZWIURXN0YWJsaXNobWVudEFkZFBhZ2U=',
+            name: 'PrixMenu',
             nullable: true,
           ),
           'prixPlatsState': debugSerializeParam(
@@ -720,8 +687,8 @@ class EstablishmentAddPageModel
             link:
                 'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
             searchReference:
-                'reference=QjYKFwoOcHJpeFBsYXRzU3RhdGUSBTBlOGIychsIFCoXEhUKDFByaXhQbGF0UGFnZRIFbm1lMW9QAVoOcHJpeFBsYXRzU3RhdGViFEVzdGFibGlzaG1lbnRBZGRQYWdl',
-            name: 'PrixPlatPage',
+                'reference=QjIKFwoOcHJpeFBsYXRzU3RhdGUSBTBlOGIychcIFCoTEhEKCFByaXhQbGF0EgVnbjh0OFABWg5wcml4UGxhdHNTdGF0ZWIURXN0YWJsaXNobWVudEFkZFBhZ2U=',
+            name: 'PrixPlat',
             nullable: true,
           ),
           'promotionsState': debugSerializeParam(
@@ -840,40 +807,6 @@ class EstablishmentAddPageModel
             nullable: true,
           )
         },
-        widgetStates: {
-          'prixMenuMinTextFieldText': debugSerializeParam(
-            prixMenuMinTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'String',
-            nullable: true,
-          ),
-          'prixMenuMaxTextFieldText': debugSerializeParam(
-            prixMenuMaxTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'String',
-            nullable: true,
-          ),
-          'prixPlatMinTextFieldText': debugSerializeParam(
-            prixPlatMinTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'String',
-            nullable: true,
-          ),
-          'prixPlatMaxTextFieldText': debugSerializeParam(
-            prixPlatMaxTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentAddPage',
-            name: 'String',
-            nullable: true,
-          )
-        },
         actionOutputs: {
           'isValidate': debugSerializeParam(
             isValidate,
@@ -932,6 +865,8 @@ class EstablishmentAddPageModel
               labelFormModel6?.toWidgetClassDebugData(),
           'labelFormModel7 (LabelForm)':
               labelFormModel7?.toWidgetClassDebugData(),
+          'labelFormModel8 (LabelForm)':
+              labelFormModel8?.toWidgetClassDebugData(),
           ...widgetBuilderComponents.map(
             (key, value) => MapEntry(
               key,
