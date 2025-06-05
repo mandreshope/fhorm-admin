@@ -10,8 +10,6 @@ import 'package:flutter/material.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'index.dart'; // Imports other custom widgets
-
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -69,10 +67,20 @@ class _NumericFieldWidgetState extends State<NumericFieldWidget> {
           obscureText: false,
           decoration: InputDecoration(
             isDense: true,
-            suffix: Column(
+            suffixIcon: Column(
               children: [
-                Icon(Icons.arrow_drop_up),
-                Icon(Icons.arrow_drop_down),
+                GestureDetector(
+                    onTap: () {
+                      final val = num.parse(controller.text) + 1;
+                      controller.text = val.toStringAsFixed(0);
+                    },
+                    child: Icon(Icons.arrow_drop_up, size: 20)),
+                GestureDetector(
+                    onTap: () {
+                      final val = num.parse(controller.text) - 1;
+                      controller.text = val.toStringAsFixed(0);
+                    },
+                    child: Icon(Icons.arrow_drop_down, size: 20)),
               ],
             ),
             labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
@@ -145,7 +153,7 @@ class _NumericFieldWidgetState extends State<NumericFieldWidget> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           cursorColor: FlutterFlowTheme.of(context).primaryText,
           inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp('^[0-9\\-,.]+\$'))
+            FilteringTextInputFormatter.allow(RegExp('^[0-9\\-.]+\$'))
           ],
         ),
       ),

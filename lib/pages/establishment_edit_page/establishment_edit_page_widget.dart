@@ -20,7 +20,6 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'establishment_edit_page_model.dart';
@@ -344,24 +343,9 @@ class _EstablishmentEditPageWidgetState
                     safeSetState(() {});
                   }),
                   Future(() async {
-                    safeSetState(() {
-                      _model.prixMenuMinTextFieldTextController?.text =
-                          data.prixMenu.montantMin.toString();
-                    });
-                    safeSetState(() {
-                      _model.prixMenuMaxTextFieldTextController?.text =
-                          data.prixMenu.montantMax.toString();
-                    });
-                  }),
-                  Future(() async {
-                    safeSetState(() {
-                      _model.prixPlatMinTextFieldTextController?.text =
-                          data.prixPlat.montantMin.toString();
-                    });
-                    safeSetState(() {
-                      _model.prixPlatMaxTextFieldTextController?.text =
-                          data.prixPlat.montantMax.toString();
-                    });
+                    _model.prixMenusState = data.prixMenu;
+                    _model.prixPlatsState = data.prixPlat;
+                    safeSetState(() {});
                   }),
                 ]);
               },
@@ -395,30 +379,6 @@ class _EstablishmentEditPageWidgetState
         );
       }
     });
-
-    _model.prixMenuMinTextFieldTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
-    _model.prixMenuMinTextFieldFocusNode ??= FocusNode();
-
-    _model.prixMenuMaxTextFieldTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
-    _model.prixMenuMaxTextFieldFocusNode ??= FocusNode();
-
-    _model.prixPlatMinTextFieldTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
-    _model.prixPlatMinTextFieldFocusNode ??= FocusNode();
-
-    _model.prixPlatMaxTextFieldTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
-    _model.prixPlatMaxTextFieldFocusNode ??= FocusNode();
   }
 
   @override
@@ -1055,44 +1015,44 @@ class _EstablishmentEditPageWidgetState
                                                       safeSetState(() {});
                                                     }),
                                                     Future(() async {
-                                                      safeSetState(() {
-                                                        _model.prixMenuMinTextFieldTextController
-                                                                ?.text =
-                                                            _model
-                                                                .establishmentState!
-                                                                .prixMenu
-                                                                .montantMin
-                                                                .toString();
-                                                      });
-                                                      safeSetState(() {
-                                                        _model.prixMenuMaxTextFieldTextController
-                                                                ?.text =
-                                                            _model
-                                                                .establishmentState!
-                                                                .prixMenu
-                                                                .montantMax
-                                                                .toString();
-                                                      });
+                                                      _model
+                                                          .updatePrixMenusStateStruct(
+                                                        (e) => e
+                                                          ..montantMin = _model
+                                                              .establishmentState
+                                                              ?.prixMenu
+                                                              ?.montantMin,
+                                                      );
+                                                      safeSetState(() {});
+                                                      _model
+                                                          .updatePrixMenusStateStruct(
+                                                        (e) => e
+                                                          ..montantMax = _model
+                                                              .establishmentState
+                                                              ?.prixMenu
+                                                              ?.montantMax,
+                                                      );
+                                                      safeSetState(() {});
                                                     }),
                                                     Future(() async {
-                                                      safeSetState(() {
-                                                        _model.prixPlatMinTextFieldTextController
-                                                                ?.text =
-                                                            _model
-                                                                .establishmentState!
-                                                                .prixPlat
-                                                                .montantMin
-                                                                .toString();
-                                                      });
-                                                      safeSetState(() {
-                                                        _model.prixPlatMaxTextFieldTextController
-                                                                ?.text =
-                                                            _model
-                                                                .establishmentState!
-                                                                .prixPlat
-                                                                .montantMax
-                                                                .toString();
-                                                      });
+                                                      _model
+                                                          .updatePrixPlatsStateStruct(
+                                                        (e) => e
+                                                          ..montantMin = _model
+                                                              .establishmentState
+                                                              ?.prixPlat
+                                                              ?.montantMin,
+                                                      );
+                                                      safeSetState(() {});
+                                                      _model
+                                                          .updatePrixPlatsStateStruct(
+                                                        (e) => e
+                                                          ..montantMax = _model
+                                                              .establishmentState
+                                                              ?.prixPlat
+                                                              ?.montantMax,
+                                                      );
+                                                      safeSetState(() {});
                                                     }),
                                                   ]);
                                                 },
@@ -1221,16 +1181,12 @@ class _EstablishmentEditPageWidgetState
                                                                 .establishmentState
                                                                 ?.prixMenu
                                                                 ?.id,
-                                                            montantMin: functions
-                                                                .toDoubleFunction(
-                                                                    _model
-                                                                        .prixMenuMinTextFieldTextController
-                                                                        .text),
-                                                            montantMax: functions
-                                                                .toDoubleFunction(
-                                                                    _model
-                                                                        .prixMenuMaxTextFieldTextController
-                                                                        .text),
+                                                            montantMin: _model
+                                                                .prixMenusState
+                                                                ?.montantMin,
+                                                            montantMax: _model
+                                                                .prixMenusState
+                                                                ?.montantMax,
                                                           ),
                                                           prixPlat:
                                                               PrixPlatStruct(
@@ -1242,16 +1198,12 @@ class _EstablishmentEditPageWidgetState
                                                                 .establishmentState
                                                                 ?.prixPlat
                                                                 ?.id,
-                                                            montantMin: functions
-                                                                .toDoubleFunction(
-                                                                    _model
-                                                                        .prixPlatMinTextFieldTextController
-                                                                        .text),
-                                                            montantMax: functions
-                                                                .toDoubleFunction(
-                                                                    _model
-                                                                        .prixPlatMaxTextFieldTextController
-                                                                        .text),
+                                                            montantMin: _model
+                                                                .prixPlatsState
+                                                                ?.montantMin,
+                                                            montantMax: _model
+                                                                .prixPlatsState
+                                                                ?.montantMax,
                                                           ),
                                                           promotions: functions
                                                               .toListPromotionFunction(
@@ -3152,115 +3104,30 @@ class _EstablishmentEditPageWidgetState
                                                                         Container(
                                                                       width: double
                                                                           .infinity,
-                                                                      child:
-                                                                          TextFormField(
-                                                                        controller:
-                                                                            _model.prixMenuMinTextFieldTextController,
-                                                                        focusNode:
-                                                                            _model.prixMenuMinTextFieldFocusNode,
-                                                                        autofocus:
-                                                                            false,
-                                                                        obscureText:
-                                                                            false,
-                                                                        decoration:
-                                                                            InputDecoration(
-                                                                          isDense:
-                                                                              true,
-                                                                          labelStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          hintText:
-                                                                              'Min',
-                                                                          hintStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          enabledBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          errorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedErrorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          filled:
-                                                                              true,
-                                                                          fillColor:
-                                                                              FlutterFlowTheme.of(context).secondaryBackground,
-                                                                        ),
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .override(
-                                                                              font: GoogleFonts.poppins(
-                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                              ),
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                            ),
-                                                                        maxLines:
-                                                                            null,
-                                                                        keyboardType: const TextInputType
-                                                                            .numberWithOptions(
-                                                                            decimal:
-                                                                                true),
-                                                                        cursorColor:
-                                                                            FlutterFlowTheme.of(context).primaryText,
-                                                                        validator: _model
-                                                                            .prixMenuMinTextFieldTextControllerValidator
-                                                                            .asValidator(context),
-                                                                        inputFormatters: [
-                                                                          FilteringTextInputFormatter.allow(
-                                                                              RegExp('^[0-9\\-,.]+\$'))
-                                                                        ],
+                                                                      height:
+                                                                          40.0,
+                                                                      child: custom_widgets
+                                                                          .NumericFieldWidget(
+                                                                        width: double
+                                                                            .infinity,
+                                                                        height:
+                                                                            40.0,
+                                                                        hintText:
+                                                                            'Min',
+                                                                        value: _model
+                                                                            .prixMenusState
+                                                                            ?.montantMin
+                                                                            ?.toString(),
+                                                                        onChange:
+                                                                            (value) async {
+                                                                          _model
+                                                                              .updatePrixMenusStateStruct(
+                                                                            (e) => e
+                                                                              ..montantMin = functions.toDoubleFunction(value),
+                                                                          );
+                                                                          safeSetState(
+                                                                              () {});
+                                                                        },
                                                                       ),
                                                                     ),
                                                                   ),
@@ -3276,115 +3143,30 @@ class _EstablishmentEditPageWidgetState
                                                                         Container(
                                                                       width: double
                                                                           .infinity,
-                                                                      child:
-                                                                          TextFormField(
-                                                                        controller:
-                                                                            _model.prixMenuMaxTextFieldTextController,
-                                                                        focusNode:
-                                                                            _model.prixMenuMaxTextFieldFocusNode,
-                                                                        autofocus:
-                                                                            false,
-                                                                        obscureText:
-                                                                            false,
-                                                                        decoration:
-                                                                            InputDecoration(
-                                                                          isDense:
-                                                                              true,
-                                                                          labelStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          hintText:
-                                                                              'Max',
-                                                                          hintStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          enabledBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          errorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedErrorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          filled:
-                                                                              true,
-                                                                          fillColor:
-                                                                              FlutterFlowTheme.of(context).secondaryBackground,
-                                                                        ),
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .override(
-                                                                              font: GoogleFonts.poppins(
-                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                              ),
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                            ),
-                                                                        maxLines:
-                                                                            null,
-                                                                        keyboardType: const TextInputType
-                                                                            .numberWithOptions(
-                                                                            decimal:
-                                                                                true),
-                                                                        cursorColor:
-                                                                            FlutterFlowTheme.of(context).primaryText,
-                                                                        validator: _model
-                                                                            .prixMenuMaxTextFieldTextControllerValidator
-                                                                            .asValidator(context),
-                                                                        inputFormatters: [
-                                                                          FilteringTextInputFormatter.allow(
-                                                                              RegExp('^[0-9\\-,.]+\$'))
-                                                                        ],
+                                                                      height:
+                                                                          40.0,
+                                                                      child: custom_widgets
+                                                                          .NumericFieldWidget(
+                                                                        width: double
+                                                                            .infinity,
+                                                                        height:
+                                                                            40.0,
+                                                                        hintText:
+                                                                            'Max',
+                                                                        value: _model
+                                                                            .prixMenusState
+                                                                            ?.montantMax
+                                                                            ?.toString(),
+                                                                        onChange:
+                                                                            (value) async {
+                                                                          _model
+                                                                              .updatePrixMenusStateStruct(
+                                                                            (e) => e
+                                                                              ..montantMax = functions.toDoubleFunction(value),
+                                                                          );
+                                                                          safeSetState(
+                                                                              () {});
+                                                                        },
                                                                       ),
                                                                     ),
                                                                   ),
@@ -3452,115 +3234,30 @@ class _EstablishmentEditPageWidgetState
                                                                         Container(
                                                                       width: double
                                                                           .infinity,
-                                                                      child:
-                                                                          TextFormField(
-                                                                        controller:
-                                                                            _model.prixPlatMinTextFieldTextController,
-                                                                        focusNode:
-                                                                            _model.prixPlatMinTextFieldFocusNode,
-                                                                        autofocus:
-                                                                            false,
-                                                                        obscureText:
-                                                                            false,
-                                                                        decoration:
-                                                                            InputDecoration(
-                                                                          isDense:
-                                                                              true,
-                                                                          labelStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          hintText:
-                                                                              'Min',
-                                                                          hintStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          enabledBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          errorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedErrorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          filled:
-                                                                              true,
-                                                                          fillColor:
-                                                                              FlutterFlowTheme.of(context).secondaryBackground,
-                                                                        ),
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .override(
-                                                                              font: GoogleFonts.poppins(
-                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                              ),
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                            ),
-                                                                        maxLines:
-                                                                            null,
-                                                                        keyboardType: const TextInputType
-                                                                            .numberWithOptions(
-                                                                            decimal:
-                                                                                true),
-                                                                        cursorColor:
-                                                                            FlutterFlowTheme.of(context).primaryText,
-                                                                        validator: _model
-                                                                            .prixPlatMinTextFieldTextControllerValidator
-                                                                            .asValidator(context),
-                                                                        inputFormatters: [
-                                                                          FilteringTextInputFormatter.allow(
-                                                                              RegExp('^[0-9\\-,.]+\$'))
-                                                                        ],
+                                                                      height:
+                                                                          40.0,
+                                                                      child: custom_widgets
+                                                                          .NumericFieldWidget(
+                                                                        width: double
+                                                                            .infinity,
+                                                                        height:
+                                                                            40.0,
+                                                                        hintText:
+                                                                            'Max',
+                                                                        value: _model
+                                                                            .prixPlatsState
+                                                                            ?.montantMin
+                                                                            ?.toString(),
+                                                                        onChange:
+                                                                            (value) async {
+                                                                          _model
+                                                                              .updatePrixPlatsStateStruct(
+                                                                            (e) => e
+                                                                              ..montantMin = functions.toDoubleFunction(value),
+                                                                          );
+                                                                          safeSetState(
+                                                                              () {});
+                                                                        },
                                                                       ),
                                                                     ),
                                                                   ),
@@ -3576,115 +3273,30 @@ class _EstablishmentEditPageWidgetState
                                                                         Container(
                                                                       width: double
                                                                           .infinity,
-                                                                      child:
-                                                                          TextFormField(
-                                                                        controller:
-                                                                            _model.prixPlatMaxTextFieldTextController,
-                                                                        focusNode:
-                                                                            _model.prixPlatMaxTextFieldFocusNode,
-                                                                        autofocus:
-                                                                            false,
-                                                                        obscureText:
-                                                                            false,
-                                                                        decoration:
-                                                                            InputDecoration(
-                                                                          isDense:
-                                                                              true,
-                                                                          labelStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          hintText:
-                                                                              'Max',
-                                                                          hintStyle: FlutterFlowTheme.of(context)
-                                                                              .labelMedium
-                                                                              .override(
-                                                                                font: GoogleFonts.poppins(
-                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                                ),
-                                                                                letterSpacing: 0.0,
-                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                                                                              ),
-                                                                          enabledBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: Color(0x00000000),
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          errorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          focusedErrorBorder:
-                                                                              OutlineInputBorder(
-                                                                            borderSide:
-                                                                                BorderSide(
-                                                                              color: FlutterFlowTheme.of(context).error,
-                                                                              width: 1.0,
-                                                                            ),
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(8.0),
-                                                                          ),
-                                                                          filled:
-                                                                              true,
-                                                                          fillColor:
-                                                                              FlutterFlowTheme.of(context).secondaryBackground,
-                                                                        ),
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .override(
-                                                                              font: GoogleFonts.poppins(
-                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                              ),
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                            ),
-                                                                        maxLines:
-                                                                            null,
-                                                                        keyboardType: const TextInputType
-                                                                            .numberWithOptions(
-                                                                            decimal:
-                                                                                true),
-                                                                        cursorColor:
-                                                                            FlutterFlowTheme.of(context).primaryText,
-                                                                        validator: _model
-                                                                            .prixPlatMaxTextFieldTextControllerValidator
-                                                                            .asValidator(context),
-                                                                        inputFormatters: [
-                                                                          FilteringTextInputFormatter.allow(
-                                                                              RegExp('^[0-9\\-,.]+\$'))
-                                                                        ],
+                                                                      height:
+                                                                          40.0,
+                                                                      child: custom_widgets
+                                                                          .NumericFieldWidget(
+                                                                        width: double
+                                                                            .infinity,
+                                                                        height:
+                                                                            40.0,
+                                                                        hintText:
+                                                                            'Max',
+                                                                        value: _model
+                                                                            .prixPlatsState
+                                                                            ?.montantMax
+                                                                            ?.toString(),
+                                                                        onChange:
+                                                                            (value) async {
+                                                                          _model
+                                                                              .updatePrixPlatsStateStruct(
+                                                                            (e) => e
+                                                                              ..montantMax = functions.toDoubleFunction(value),
+                                                                          );
+                                                                          safeSetState(
+                                                                              () {});
+                                                                        },
                                                                       ),
                                                                     ),
                                                                   ),

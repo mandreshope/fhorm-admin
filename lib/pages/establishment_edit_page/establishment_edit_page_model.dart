@@ -21,7 +21,6 @@ import '/index.dart';
 import 'establishment_edit_page_widget.dart' show EstablishmentEditPageWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -319,28 +318,8 @@ class EstablishmentEditPageModel
   late LabelFormModel labelFormModel4;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel5;
-  // State field(s) for PrixMenuMinTextField widget.
-  FocusNode? prixMenuMinTextFieldFocusNode;
-  TextEditingController? prixMenuMinTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixMenuMinTextFieldTextControllerValidator;
-  // State field(s) for PrixMenuMaxTextField widget.
-  FocusNode? prixMenuMaxTextFieldFocusNode;
-  TextEditingController? prixMenuMaxTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixMenuMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel6;
-  // State field(s) for PrixPlatMinTextField widget.
-  FocusNode? prixPlatMinTextFieldFocusNode;
-  TextEditingController? prixPlatMinTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixPlatMinTextFieldTextControllerValidator;
-  // State field(s) for PrixPlatMaxTextField widget.
-  FocusNode? prixPlatMaxTextFieldFocusNode;
-  TextEditingController? prixPlatMaxTextFieldTextController;
-  String? Function(BuildContext, String?)?
-      prixPlatMaxTextFieldTextControllerValidator;
   // Model for LabelForm component.
   late LabelFormModel labelFormModel7;
 
@@ -423,19 +402,7 @@ class EstablishmentEditPageModel
     labelFormModel3.dispose();
     labelFormModel4.dispose();
     labelFormModel5.dispose();
-    prixMenuMinTextFieldFocusNode?.dispose();
-    prixMenuMinTextFieldTextController?.dispose();
-
-    prixMenuMaxTextFieldFocusNode?.dispose();
-    prixMenuMaxTextFieldTextController?.dispose();
-
     labelFormModel6.dispose();
-    prixPlatMinTextFieldFocusNode?.dispose();
-    prixPlatMinTextFieldTextController?.dispose();
-
-    prixPlatMaxTextFieldFocusNode?.dispose();
-    prixPlatMaxTextFieldTextController?.dispose();
-
     labelFormModel7.dispose();
   }
 
@@ -658,40 +625,6 @@ class EstablishmentEditPageModel
             searchReference:
                 'reference=QjsKGwoSZXN0YWJsaXNobWVudFN0YXRlEgUwMXJ4NXIcCBQqGBIWCg1FdGFibGlzc2VtZW50EgVsbnRoMVABWhJlc3RhYmxpc2htZW50U3RhdGViFUVzdGFibGlzaG1lbnRFZGl0UGFnZQ==',
             name: 'Etablissement',
-            nullable: true,
-          )
-        },
-        widgetStates: {
-          'prixMenuMinTextFieldText': debugSerializeParam(
-            prixMenuMinTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
-            name: 'String',
-            nullable: true,
-          ),
-          'prixMenuMaxTextFieldText': debugSerializeParam(
-            prixMenuMaxTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
-            name: 'String',
-            nullable: true,
-          ),
-          'prixPlatMinTextFieldText': debugSerializeParam(
-            prixPlatMinTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
-            name: 'String',
-            nullable: true,
-          ),
-          'prixPlatMaxTextFieldText': debugSerializeParam(
-            prixPlatMaxTextFieldTextController?.text,
-            ParamType.String,
-            link:
-                'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=uiBuilder&page=EstablishmentEditPage',
-            name: 'String',
             nullable: true,
           )
         },
