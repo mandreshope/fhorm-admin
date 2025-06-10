@@ -63,6 +63,9 @@ class FFAppState extends ChangeNotifier {
       _sortUsersByName =
           prefs.getBool('ff_sortUsersByName') ?? _sortUsersByName;
     });
+    _safeInit(() {
+      _refreshToken = prefs.getString('ff_refreshToken') ?? _refreshToken;
+    });
   }
 
   void update(VoidCallback callback) {
@@ -149,6 +152,14 @@ class FFAppState extends ChangeNotifier {
     debugLogAppState(this);
   }
 
+  String _refreshToken = '';
+  String get refreshToken => _refreshToken;
+  set refreshToken(String value) {
+    _refreshToken = value;
+    prefs.setString('ff_refreshToken', value);
+    debugLogAppState(this);
+  }
+
   Map<String, DebugDataField> toDebugSerializableMap() => {
         'user': debugSerializeParam(
           user,
@@ -228,6 +239,16 @@ class FFAppState extends ChangeNotifier {
           searchReference:
               'reference=CiMKGwoPc29ydFVzZXJzQnlOYW1lEghvMXk0eDBzbnICCAV6AFoPc29ydFVzZXJzQnlOYW1l',
           name: 'bool',
+          nullable: false,
+        ),
+        'refreshToken': debugSerializeParam(
+          refreshToken,
+          ParamType.String,
+          link:
+              'https://app.flutterflow.io/project/fhormadmin-4nw0px?tab=appValues&appValuesTab=state',
+          searchReference:
+              'reference=CiAKGAoMcmVmcmVzaFRva2VuEghtM2hydTlhY3ICCAN6AFoMcmVmcmVzaFRva2Vu',
+          name: 'String',
           nullable: false,
         )
       };

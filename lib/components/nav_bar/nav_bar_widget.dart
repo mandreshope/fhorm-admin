@@ -621,6 +621,7 @@ class _NavBarWidgetState extends State<NavBarWidget> with RouteAware {
             onTap: () async {
               FFAppState().token = '';
               FFAppState().user = AuthStruct();
+              FFAppState().refreshToken = '';
 
               context.goNamed(
                 SplashPageWidget.routeName,

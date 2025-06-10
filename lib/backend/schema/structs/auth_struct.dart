@@ -8,12 +8,14 @@ import '/flutter_flow/flutter_flow_util.dart';
 class AuthStruct extends BaseStruct {
   AuthStruct({
     String? token,
+    String? refreshToken,
     int? id,
     String? nomUtilisateur,
     String? email,
     String? role,
     String? imageProfil,
   })  : _token = token,
+        _refreshToken = refreshToken,
         _id = id,
         _nomUtilisateur = nomUtilisateur,
         _email = email,
@@ -29,6 +31,16 @@ class AuthStruct extends BaseStruct {
   }
 
   bool hasToken() => _token != null;
+
+  // "refreshToken" field.
+  String? _refreshToken;
+  String get refreshToken => _refreshToken ?? '';
+  set refreshToken(String? val) {
+    _refreshToken = val;
+    debugLog();
+  }
+
+  bool hasRefreshToken() => _refreshToken != null;
 
   // "id" field.
   int? _id;
@@ -84,6 +96,7 @@ class AuthStruct extends BaseStruct {
 
   static AuthStruct fromMap(Map<String, dynamic> data) => AuthStruct(
         token: data['token'] as String?,
+        refreshToken: data['refreshToken'] as String?,
         id: castToType<int>(data['id']),
         nomUtilisateur: data['nomUtilisateur'] as String?,
         email: data['email'] as String?,
@@ -96,6 +109,7 @@ class AuthStruct extends BaseStruct {
 
   Map<String, dynamic> toMap() => {
         'token': _token,
+        'refreshToken': _refreshToken,
         'id': _id,
         'nomUtilisateur': _nomUtilisateur,
         'email': _email,
@@ -107,6 +121,10 @@ class AuthStruct extends BaseStruct {
   Map<String, dynamic> toSerializableMap() => {
         'token': serializeParam(
           _token,
+          ParamType.String,
+        ),
+        'refreshToken': serializeParam(
+          _refreshToken,
           ParamType.String,
         ),
         'id': serializeParam(
@@ -135,6 +153,11 @@ class AuthStruct extends BaseStruct {
       AuthStruct(
         token: deserializeParam(
           data['token'],
+          ParamType.String,
+          false,
+        ),
+        refreshToken: deserializeParam(
+          data['refreshToken'],
           ParamType.String,
           false,
         ),
@@ -168,6 +191,12 @@ class AuthStruct extends BaseStruct {
   Map<String, DebugDataField> toDebugSerializableMap() => {
         'token': debugSerializeParam(
           token,
+          ParamType.String,
+          name: 'String',
+          nullable: false,
+        ),
+        'refreshToken': debugSerializeParam(
+          refreshToken,
           ParamType.String,
           name: 'String',
           nullable: false,
@@ -211,6 +240,7 @@ class AuthStruct extends BaseStruct {
   bool operator ==(Object other) {
     return other is AuthStruct &&
         token == other.token &&
+        refreshToken == other.refreshToken &&
         id == other.id &&
         nomUtilisateur == other.nomUtilisateur &&
         email == other.email &&
@@ -219,12 +249,13 @@ class AuthStruct extends BaseStruct {
   }
 
   @override
-  int get hashCode => const ListEquality()
-      .hash([token, id, nomUtilisateur, email, role, imageProfil]);
+  int get hashCode => const ListEquality().hash(
+      [token, refreshToken, id, nomUtilisateur, email, role, imageProfil]);
 }
 
 AuthStruct createAuthStruct({
   String? token,
+  String? refreshToken,
   int? id,
   String? nomUtilisateur,
   String? email,
@@ -233,6 +264,7 @@ AuthStruct createAuthStruct({
 }) =>
     AuthStruct(
       token: token,
+      refreshToken: refreshToken,
       id: id,
       nomUtilisateur: nomUtilisateur,
       email: email,
