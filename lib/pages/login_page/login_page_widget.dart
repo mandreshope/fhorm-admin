@@ -612,6 +612,13 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                           ?.jsonBody ??
                                                                       ''))!
                                                               .token;
+                                                          FFAppState()
+                                                                  .refreshToken =
+                                                              AuthStruct.maybeFromMap((_model
+                                                                          .apiResultxor
+                                                                          ?.jsonBody ??
+                                                                      ''))!
+                                                                  .refreshToken;
                                                           safeSetState(() {});
 
                                                           context.goNamed(
@@ -874,6 +881,13 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                 width: 93.2,
                                 height: 118.0,
                                 fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Image.asset(
+                                  'assets/images/error_image.png',
+                                  width: 93.2,
+                                  height: 118.0,
+                                  fit: BoxFit.contain,
+                                ),
                               ),
                             ),
                           Container(

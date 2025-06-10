@@ -65,40 +65,39 @@ class DioService extends FFApiInterceptor {
           // you can reject a `DioError` object eg: `handler.reject(dioError)`
         },
         onError: (DioException e, handler) async {
-          print(
+          debugPrint(
             'ERROR[$e] => PATH: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
           );
 
           if (e.response?.statusCode == 401) {
-            print("Token expired or Unauthorized !!!");
+            debugPrint("Token expired or Unauthorized !!!");
             FFAppState().token = '';
           }
 
           // Handling global errors (401 Unauthorized)
-          // if (e.response?.statusCode == 401) {
-          //   final refreshToken = await tokenProvider.getRefreshToken();
-          //   debugPrint("Token expired !!!");
-          //   try {
-          //     final response = await _dio.post(
-          //       AuthEndPoint.refreshToken,
-          //       data: {"refresh_token": refreshToken},
-          //     );
+          if (e.response?.statusCode == 401) {
+            final refreshToken = FFAppState().refreshToken;
+            debugPrint("Token expired !!!");
+            try {
+              final response = await _dio.post(
+                "/api/v2/auth/refresh",
+                data: {"refreshToken": refreshToken},
+              );
 
-          //     final newAccessToken = response.data["accessToken"];
-          //     final newRefreshToken = response.data["refreshToken"];
-          //     await tokenProvider.setToken(newAccessToken);
-          //     await tokenProvider.setRefreshToken(newRefreshToken);
+              FFAppState().token = response.data["token"];
+              FFAppState().refreshToken = response.data["refreshToken"];
 
-          //     // Réessayer la requête initiale avec le nouveau token
-          //     e.requestOptions.headers["Authorization"] =
-          //         "Bearer $newAccessToken";
-          //     final retryResponse = await _dio.fetch(e.requestOptions);
-          //     return handler.resolve(retryResponse);
-          //   } catch (e) {
-          //     // Échec du refresh, l'utilisateur doit se reconnecter
-          //     await tokenProvider.deleteToken();
-          //   }
-          // }
+              // Réessayer la requête initiale avec le nouveau token
+              e.requestOptions.headers["Authorization"] =
+                  "Bearer ${response.data["token"]}";
+              final retryResponse = await _dio.fetch(e.requestOptions);
+              return handler.resolve(retryResponse);
+            } catch (e) {
+              // Échec du refresh, l'utilisateur doit se reconnecter
+              // await tokenProvider.deleteToken();
+              debugPrint("$e");
+            }
+          }
 
           // Do something with response error
           return handler.next(e); //continue
