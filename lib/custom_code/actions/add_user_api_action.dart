@@ -23,10 +23,23 @@ Future addUserApiAction(
     final role =
         rolesState?.content.firstWhereOrNull((s) => s.id == user?.role.id);
     user?.role = RoleStruct(id: role?.id, nom: role?.nom);
+    if (user?.motDePasse.isEmpty == true) {
+      user?.motDePasse = null;
+    }
+    var data = FormData.fromMap({
+      'utilisateur': MultipartFile.fromString(
+        jsonEncode(user?.toMap()),
+        contentType: DioMediaType("application", "json"),
+      ),
+    });
     debugPrint('data: ${jsonEncode(user?.toMap())}');
-    final res = await DioService.instance.post(
-      path: '/api/v1/${FFAppConstants.utilisateursEndpoint}',
-      data: user?.toMap(),
+    final res = await DioService.instance.uploadPost(
+      '/api/v1/${FFAppConstants.utilisateursEndpoint}',
+      data: data,
+      onSendProgress: (sent, total) {
+        final progress = sent.toDouble() / total.toDouble();
+        debugPrint('upload progress: $progress ($sent/$total)');
+      },
     );
     if ((res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300) {
       debugPrint('success');
