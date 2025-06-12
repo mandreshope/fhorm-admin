@@ -1242,7 +1242,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                     width:
                                                                         324.0,
                                                                     height:
-                                                                        247.0,
+                                                                        180.0,
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       borderRadius:
@@ -1332,7 +1332,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                             Padding(
                                                                               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
                                                                               child: Text(
-                                                                                'Couleur principale de l’application, utilisée pour les boutons, les liens, les éléments interactifs et les accents visuels.',
+                                                                                'Couleur primaire clair : utilisée pour les boutons principaux et les liens',
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       font: GoogleFonts.poppins(
                                                                                         fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
@@ -1349,7 +1349,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                             Padding(
                                                                               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
                                                                               child: Text(
-                                                                                'Couleur secondaire utilisée pour compléter la couleur principale, souvent pour les boutons secondaires ou les mises en avant moins prioritaires.',
+                                                                                'Couleur secondaire clair : utilisée pour les boutons secondaires',
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       font: GoogleFonts.poppins(
                                                                                         fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
@@ -1366,7 +1366,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                             Padding(
                                                                               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
                                                                               child: Text(
-                                                                                'Couleur de fond de la barre de navigation. La version claire assure de la légèreté et de la lisibilité, tandis que la version sombre garantit un contraste optimal en mode nuit.',
+                                                                                'NavBar  clair : couleur de la barre de navigation',
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       font: GoogleFonts.poppins(
                                                                                         fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
@@ -1426,7 +1426,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                     width:
                                                                         324.0,
                                                                     height:
-                                                                        247.0,
+                                                                        180.0,
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       borderRadius:
@@ -1516,7 +1516,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                             Padding(
                                                                               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
                                                                               child: Text(
-                                                                                'Couleur principale de l’application, utilisée pour les boutons, les liens, les éléments interactifs et les accents visuels.',
+                                                                                'Couleur primaire sombre : utilisée pour les boutons principaux et les liens',
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       font: GoogleFonts.poppins(
                                                                                         fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
@@ -1533,7 +1533,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                             Padding(
                                                                               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
                                                                               child: Text(
-                                                                                'Couleur secondaire utilisée pour compléter la couleur principale, souvent pour les boutons secondaires ou les mises en avant moins prioritaires.',
+                                                                                'Couleur secondaire sombre : utilisée pour les boutons secondaires',
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       font: GoogleFonts.poppins(
                                                                                         fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
@@ -1550,7 +1550,7 @@ class _ThemesPageWidgetState extends State<ThemesPageWidget> with RouteAware {
                                                                             Padding(
                                                                               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
                                                                               child: Text(
-                                                                                'Couleur de fond de la barre de navigation. La version claire assure de la légèreté et de la lisibilité, tandis que la version sombre garantit un contraste optimal en mode nuit.',
+                                                                                'NavBar Sombre : couleur de la barre de navigation',
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       font: GoogleFonts.poppins(
                                                                                         fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
