@@ -1560,7 +1560,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> with RouteAware {
                                                                         hidesUnderline:
                                                                             true,
                                                                         disabled:
-                                                                            false,
+                                                                            FFAppState().user.role !=
+                                                                                'SuperAdmin',
                                                                         isOverButton:
                                                                             false,
                                                                         isSearchable:
