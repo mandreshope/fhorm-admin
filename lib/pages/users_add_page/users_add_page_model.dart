@@ -172,38 +172,44 @@ class UsersAddPageModel extends FlutterFlowModel<UsersAddPageWidget> {
 
   String? _formTextFieldValidator1(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     if (!RegExp(kTextValidatorUsernameRegex).hasMatch(val)) {
-      return 'Must start with a letter and can only contain letters, digits and - or _.';
+      return 'Ce champ est un format invalide';
     }
     return null;
   }
 
   String? _formTextFieldValidator2(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
+    if (!RegExp('^[A-Za-zÀ-ÖØ-öø-ÿ\' -]{2,50}\$').hasMatch(val)) {
+      return 'Ce champ est un format invalide';
+    }
     return null;
   }
 
   String? _formTextFieldValidator3(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
+    if (!RegExp('^[A-Za-zÀ-ÖØ-öø-ÿ\' -]{2,50}\$').hasMatch(val)) {
+      return 'Ce champ est un format invalide';
+    }
     return null;
   }
 
   String? _formTextFieldValidator4(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'hintText is required';
+      return 'Ce champ est obligatoire';
     }
 
     if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
-      return 'Has to be a valid email address.';
+      return 'Ce champ est un format invalide';
     }
     return null;
   }
