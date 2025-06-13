@@ -129,3 +129,37 @@ EtablissementPageStruct sortEtablissementsByNameFunction(
 
   return data;
 }
+
+String formatDateRangeFunction(
+  DateTime? startDate,
+  DateTime? endDate,
+) {
+  if (startDate == null || endDate == null) return "";
+// Check if the dates are in the same month and year
+  if (startDate.month == endDate.month && startDate.year == endDate.year) {
+    // Format: "25 - 30 mars"
+    final dayStart = startDate.day;
+    final dayEnd = endDate.day;
+    final monthFormatter = DateFormat.MMMM('fr_FR'); // Month name in French
+    final month = monthFormatter.format(startDate);
+    return '$dayStart - $dayEnd $month';
+  } else if (startDate.year == endDate.year) {
+    // Different months, same year: "25 mars - 30 avril"
+    final startFormatter = DateFormat('d MMMM', 'fr_FR');
+    final endFormatter = DateFormat('d MMMM', 'fr_FR');
+    final start = startFormatter.format(startDate);
+    final end = endFormatter.format(endDate);
+    return '$start - $end';
+  } else {
+    // Different years: "25 mars 2023 - 30 avril 2024"
+    final startFormatter = DateFormat('d MMMM yyyy', 'fr_FR');
+    final endFormatter = DateFormat('d MMMM yyyy', 'fr_FR');
+    final start = startFormatter.format(startDate);
+    final end = endFormatter.format(endDate);
+    return '$start - $end';
+  }
+}
+
+DateTime? parseDateFunction(String? stringDate) {
+  return DateTime.tryParse(stringDate ?? '');
+}

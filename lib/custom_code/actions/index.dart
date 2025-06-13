@@ -1,6 +1,7 @@
 export 'check_internet_connexion_action.dart' show checkInternetConnexionAction;
 export 'get_regions_api_action.dart' show getRegionsApiAction;
 export 'auth_interceptor.dart' show authInterceptor;
+export 'delete_promotion_api_action.dart' show deletePromotionApiAction;
 export 'reset_password_request_api_action.dart'
     show resetPasswordRequestApiAction;
 export 'add_type_chambres_api_action.dart' show addTypeChambresApiAction;
