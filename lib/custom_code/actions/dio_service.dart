@@ -69,10 +69,10 @@ class DioService extends FFApiInterceptor {
             'ERROR[$e] => PATH: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
           );
 
-          if (e.response?.statusCode == 401) {
-            debugPrint("Token expired or Unauthorized !!!");
-            FFAppState().token = '';
-          }
+          //if (e.response?.statusCode == 401) {
+          //  debugPrint("Token expired or Unauthorized !!!");
+          //  FFAppState().token = '';
+          //}
 
           // Handling global errors (401 Unauthorized)
           if (e.response?.statusCode == 401) {
