@@ -1078,28 +1078,29 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget>
                                                       ],
                                                     ),
                                                   ),
-                                                  wrapWithModel(
-                                                    model: _model
-                                                        .primaryIconButtonModel,
-                                                    updateCallback: () =>
-                                                        safeSetState(() {}),
-                                                    child:
-                                                        Builder(builder: (_) {
-                                                      return DebugFlutterFlowModelContext(
-                                                        rootModel:
-                                                            _model.rootModel,
-                                                        child:
-                                                            PrimaryIconButtonWidget(
-                                                          text:
-                                                              'Ajouter une promotion',
-                                                          icon: Icon(
-                                                            Icons.add_rounded,
+                                                  if (true == false)
+                                                    wrapWithModel(
+                                                      model: _model
+                                                          .primaryIconButtonModel,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child:
+                                                          Builder(builder: (_) {
+                                                        return DebugFlutterFlowModelContext(
+                                                          rootModel:
+                                                              _model.rootModel,
+                                                          child:
+                                                              PrimaryIconButtonWidget(
+                                                            text:
+                                                                'Ajouter une promotion',
+                                                            icon: Icon(
+                                                              Icons.add_rounded,
+                                                            ),
+                                                            onTap: () async {},
                                                           ),
-                                                          onTap: () async {},
-                                                        ),
-                                                      );
-                                                    }),
-                                                  ),
+                                                        );
+                                                      }),
+                                                    ),
                                                 ],
                                               ),
                                               Padding(

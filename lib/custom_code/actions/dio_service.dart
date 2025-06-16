@@ -94,7 +94,8 @@ class DioService extends FFApiInterceptor {
               return handler.resolve(retryResponse);
             } catch (e) {
               // Échec du refresh, l'utilisateur doit se reconnecter
-              // await tokenProvider.deleteToken();
+              FFAppState().token = '';
+              FFAppState().refreshToken = '';
               debugPrint("$e");
             }
           }
